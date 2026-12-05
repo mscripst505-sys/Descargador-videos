@@ -24,6 +24,10 @@
   <img src="docs/capturas/lista.jpg" width="260" alt="Descargar una lista de reproducción completa">
 </p>
 <p align="center">
+  <img src="docs/capturas/descargas.jpg" width="260" alt="Mis descargas con filtros y espacio libre">
+  <img src="docs/capturas/recientes.jpg" width="260" alt="Inicio con descargas recientes y otro color de tema">
+</p>
+<p align="center">
   <img src="docs/capturas/notificacion.jpg" width="420" alt="Descarga en segundo plano desde la notificación">
 </p>
 
