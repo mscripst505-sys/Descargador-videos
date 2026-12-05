@@ -39,6 +39,11 @@ class DescargaService : Service() {
             else ctx.startService(i)
         }
 
+        /** Cancela todas las descargas pendientes y la que está en curso */
+        fun cancelarTodas() {
+            Cola.tareas.value.filter { it.activa }.forEach { cancelar(it.id) }
+        }
+
         /** Cancela una tarea (en espera o descargando) */
         fun cancelar(id: String) {
             val t = Cola.buscar(id) ?: return

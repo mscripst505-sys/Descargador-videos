@@ -109,6 +109,15 @@ class MainActivity : AppCompatActivity() {
         btnBuscar.setOnClickListener { buscarCalidades() }
         btnDescargar.setOnClickListener { agregarALaCola(it) }
         findViewById<Button>(R.id.btnLimpiar).setOnClickListener { Cola.limpiarTerminadas() }
+        findViewById<Button>(R.id.btnCancelarTodo).setOnClickListener {
+            val n = Cola.tareas.value.count { it.activa }
+            MaterialAlertDialogBuilder(this)
+                .setTitle("¿Cancelar todo?")
+                .setMessage("Se cancelarán $n descargas pendientes. Lo que ya terminó no se borra.")
+                .setPositiveButton("Cancelar todo") { _, _ -> DescargaService.cancelarTodas() }
+                .setNegativeButton("Seguir descargando", null)
+                .show()
+        }
 
         navegacion.setOnItemSelectedListener { item ->
             if (Efectos.activo) navegacion.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
@@ -397,9 +406,9 @@ class MainActivity : AppCompatActivity() {
             .setMessage("Se descargarán con tu calidad favorita: ${nombreCalidad(clave)}.\n\n$muestra")
             .setPositiveButton("Descargar todos") { _, _ ->
                 val args = argsDeClave(clave)
-                urls.forEach { u ->
-                    Cola.agregar(Tarea(id = Cola.nuevoId(), url = u, titulo = Enlaces.corto(u), args = args))
-                }
+                Cola.agregarVarias(urls.map { u ->
+                    Tarea(id = Cola.nuevoId(), url = u, titulo = Enlaces.corto(u), args = args)
+                })
                 DescargaService.iniciar(this)
                 lanzarParticulas(btnBuscar)
                 enlace.setText("")
@@ -461,9 +470,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun agregarLista(entradas: List<Entrada>, clave: String) {
         val args = argsDeClave(clave)
-        entradas.forEach { e ->
-            Cola.agregar(Tarea(id = Cola.nuevoId(), url = e.url, titulo = e.titulo, args = args))
-        }
+        Cola.agregarVarias(entradas.map { e ->
+            Tarea(id = Cola.nuevoId(), url = e.url, titulo = e.titulo, args = args)
+        })
         DescargaService.iniciar(this)
         enlace.setText("")
         estado.text = "Se agregaron ${entradas.size} videos a la cola."
@@ -614,40 +623,93 @@ class MainActivity : AppCompatActivity() {
         estado.text = "Agregado a la cola. Puedes pegar otro enlace o salir de la app."
     }
 
+    /** Vistas de la cola que ya están en pantalla, para no redibujarlas en cada % de avance */
+    private val filasCola = LinkedHashMap<String, View>()
+    private var firmaCola = ""
+
+    /**
+     * Muestra un resumen de la cola. Con listas enormes (cientos de videos) solo se dibujan
+     * las filas importantes: la descarga en curso, las siguientes en espera y las últimas terminadas.
+     */
     private fun mostrarCola(tareas: List<Tarea>) {
         panelCola.visibility = if (tareas.isEmpty()) View.GONE else View.VISIBLE
-        listaCola.removeAllViews()
-        val inflador = LayoutInflater.from(this)
-        tareas.asReversed().forEach { t ->
-            val v = inflador.inflate(R.layout.item_cola, listaCola, false)
-            v.findViewById<TextView>(R.id.colaTitulo).text = t.titulo
-            v.findViewById<TextView>(R.id.colaEstado).text = when (t.estado) {
-                Estado.EN_ESPERA -> "En espera"
-                Estado.DESCARGANDO -> "Descargando · ${t.mensaje}"
-                Estado.LISTO -> "✓ Descargado"
-                Estado.ERROR -> "✗ ${t.mensaje}"
-                Estado.CANCELADO -> "Cancelada"
-            }
-            val barra = v.findViewById<LinearProgressIndicator>(R.id.colaProgreso)
-            barra.visibility = if (t.estado == Estado.DESCARGANDO) View.VISIBLE else View.GONE
-            barra.progress = t.progreso
-            val reintentar = v.findViewById<ImageButton>(R.id.colaReintentar)
-            reintentar.visibility =
-                if (t.estado == Estado.ERROR || t.estado == Estado.CANCELADO) View.VISIBLE else View.GONE
-            reintentar.setOnClickListener {
-                Cola.reintentar(t.id)
-                DescargaService.iniciar(this)
-            }
-            Efectos.rebote(reintentar)
-            val cancelar = v.findViewById<ImageButton>(R.id.colaCancelar)
-            cancelar.visibility = if (t.activa) View.VISIBLE else View.GONE
-            cancelar.setOnClickListener { DescargaService.cancelar(t.id) }
-            Efectos.rebote(cancelar)
-            if (t.estado == Estado.LISTO) {
-                v.setOnClickListener { navegacion.selectedItemId = R.id.nav_buscar }
-            }
-            listaCola.addView(v)
+        val descargando = tareas.filter { it.estado == Estado.DESCARGANDO }
+        val enEspera = tareas.filter { it.estado == Estado.EN_ESPERA }
+        val terminadas = tareas.filter { !it.activa }
+
+        val partes = mutableListOf<String>()
+        if (descargando.isNotEmpty()) partes += "${descargando.size} descargando"
+        if (enEspera.isNotEmpty()) partes += "${enEspera.size} en espera"
+        val listas = terminadas.count { it.estado == Estado.LISTO }
+        if (listas > 0) partes += "$listas listas"
+        val errores = terminadas.count { it.estado == Estado.ERROR }
+        if (errores > 0) partes += "$errores con error"
+        findViewById<TextView>(R.id.resumenCola).text = partes.joinToString(" · ")
+        findViewById<View>(R.id.btnCancelarTodo).visibility =
+            if (descargando.size + enEspera.size > 1) View.VISIBLE else View.GONE
+
+        // Qué filas se muestran (máximo ~13)
+        val visibles = descargando + enEspera.take(6) +
+            terminadas.takeLast(6).asReversed()
+        val ocultas = enEspera.size - enEspera.take(6).size
+        val firma = visibles.joinToString("|") { it.id + it.estado } + "#$ocultas"
+
+        if (firma == firmaCola) {
+            // Misma estructura: solo se actualiza el texto y la barra de lo que avanza
+            visibles.forEach { t -> filasCola[t.id]?.let { llenarFila(it, t) } }
+            return
         }
+        firmaCola = firma
+        listaCola.removeAllViews()
+        filasCola.clear()
+        val inflador = LayoutInflater.from(this)
+        visibles.forEachIndexed { indice, t ->
+            val v = inflador.inflate(R.layout.item_cola, listaCola, false)
+            llenarFila(v, t)
+            filasCola[t.id] = v
+            listaCola.addView(v)
+            // Después de las que esperan, un aviso de cuántas más hay
+            if (ocultas > 0 && indice == descargando.size + enEspera.take(6).size - 1) {
+                listaCola.addView(TextView(this).apply {
+                    text = "… y $ocultas más en espera"
+                    alpha = 0.7f
+                    setPadding(0, 8, 0, 16)
+                })
+            }
+        }
+    }
+
+    private fun llenarFila(v: View, t: Tarea) {
+        v.findViewById<TextView>(R.id.colaTitulo).text = t.titulo
+        v.findViewById<TextView>(R.id.colaEstado).text = when (t.estado) {
+            Estado.EN_ESPERA -> if (t.mensaje.isNotBlank()) t.mensaje else "En espera"
+            Estado.DESCARGANDO -> "Descargando · ${t.mensaje}"
+            Estado.LISTO -> "✓ Descargado"
+            Estado.ERROR -> "✗ ${t.mensaje}"
+            Estado.CANCELADO -> "Cancelada"
+        }
+        val barra = v.findViewById<LinearProgressIndicator>(R.id.colaProgreso)
+        barra.visibility = if (t.estado == Estado.DESCARGANDO) View.VISIBLE else View.GONE
+        barra.progress = t.progreso
+        val reintentar = v.findViewById<ImageButton>(R.id.colaReintentar)
+        reintentar.visibility =
+            if (t.estado == Estado.ERROR || t.estado == Estado.CANCELADO) View.VISIBLE else View.GONE
+        reintentar.setOnClickListener {
+            Cola.reintentar(t.id)
+            DescargaService.iniciar(this)
+        }
+        val cancelar = v.findViewById<ImageButton>(R.id.colaCancelar)
+        cancelar.visibility = if (t.activa) View.VISIBLE else View.GONE
+        cancelar.setOnClickListener { DescargaService.cancelar(t.id) }
+        if (v.getTag(R.id.colaTitulo) == null) {
+            v.setTag(R.id.colaTitulo, true)
+            Efectos.rebote(reintentar)
+            Efectos.rebote(cancelar)
+        }
+        v.setOnClickListener(if (t.estado == Estado.LISTO) View.OnClickListener {
+            navegacion.selectedItemId = R.id.nav_buscar
+        } else null)
+        v.isClickable = t.estado == Estado.LISTO
     }
 
     // ---------- Actualizar yt-dlp ----------

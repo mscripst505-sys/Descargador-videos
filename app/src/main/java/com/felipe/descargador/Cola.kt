@@ -30,6 +30,9 @@ object Cola {
 
     fun agregar(t: Tarea) = _tareas.update { it + t }
 
+    /** Agrega muchas de una sola vez (listas grandes) */
+    fun agregarVarias(ts: List<Tarea>) = _tareas.update { it + ts }
+
     fun actualizar(id: String, cambio: (Tarea) -> Tarea) =
         _tareas.update { lista -> lista.map { if (it.id == id) cambio(it) else it } }
 

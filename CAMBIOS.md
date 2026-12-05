@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## NeonFox 5.4.5
+- Listas enormes (cientos de videos) ya no cierran la app: la cola muestra un resumen y las filas importantes.
+- Botón "Cancelar todo" para detener toda la cola.
+
 ## NeonFox 5.4.4
 - Arregla la tarjeta "Acerca de" en Opciones (filas desacomodadas y espacios enormes).
 

@@ -34,4 +34,10 @@ class ColaTest {
         assertEquals(listOf("-x"), recuperadas[0].args)
         assertEquals(Estado.LISTO, recuperadas[1].estado)
     }
+
+    @Test fun agregarMuchasDeGolpe() {
+        val antes = Cola.tareas.value.size
+        Cola.agregarVarias((1..300).map { Tarea(Cola.nuevoId(), "https://x/$it", "v$it", emptyList()) })
+        assertEquals(antes + 300, Cola.tareas.value.size)
+    }
 }

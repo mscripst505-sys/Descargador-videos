@@ -1,12 +1,7 @@
-## ¡Kitsu ahora se llama NeonFox! 🦊⚡
+## NeonFox 5.4.5
 
-**5.4.4:** corrige el cierre de la app al abrirla, el texto cortado de los botones de tema y la tarjeta "Acerca de".
+- **Listas enormes sin cierres:** al descargar una lista o un mix con cientos de videos, la app ya no se cierra. La cola muestra un resumen ("1 descargando · 243 en espera") y solo las filas importantes.
+- **Cancelar todo:** un botón para detener toda la cola de una vez.
+- Incluye las correcciones anteriores: la app abre correctamente, botones de tema completos y la tarjeta "Acerca de" arreglada.
 
-Mismo zorrito, mismas funciones y el mismo diseño: solo cambió el nombre, para no confundirse con otras apps.
-
-- Las descargas nuevas se guardan en **Descargas/NeonFox** (Videos y Música).
-- Tus descargas anteriores siguen apareciendo en tu biblioteca.
-- Se instala encima de Kitsu, sin perder nada.
-- Nueva pantalla de errores: si la app falla, muestra el detalle para poder reportarlo.
-
-**Instalar:** descarga **NeonFox-arm64.apk** (o **NeonFox-armv7.apk** si tu celular es antiguo).
+**Instalar:** descarga **NeonFox-arm64.apk** (o **NeonFox-armv7.apk** si tu celular es antiguo). Se instala encima de la versión anterior.
