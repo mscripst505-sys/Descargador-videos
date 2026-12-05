@@ -17,6 +17,10 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="29" />
 
+    <!-- Para que NeonFox instale sus propias actualizaciones -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+
     <!-- Para abrir las apps oficiales desde los recuadros de Inicio -->
     <queries>
         <package android:name="com.zhiliaoapp.musically" />
@@ -100,5 +104,16 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/rutas" />
         </provider>
+        <receiver
+            android:name=".ReceptorInstalacion"
+            android:exported="false" />
+
+        <receiver
+            android:name=".ReceptorActualizado"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

@@ -78,6 +78,7 @@ class MainActivity : AppCompatActivity() {
     private var ocupado = false
 
     private val prefs by lazy { getSharedPreferences("ajustes", MODE_PRIVATE) }
+    private val avisoVersion by lazy { AvisoActualizacion(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -98,7 +99,8 @@ class MainActivity : AppCompatActivity() {
         historial = HistorialSeccion(this, findViewById(R.id.seccionHistorial)) {
             navegacion.selectedItemId = R.id.nav_inicio
         }
-        opciones = OpcionesSeccion(this, findViewById(R.id.seccionOpciones)) { actualizarMotor(manual = true) }
+        opciones = OpcionesSeccion(this, findViewById(R.id.seccionOpciones),
+            alBuscarVersion = { avisoVersion.revisar(manual = true) }) { actualizarMotor(manual = true) }
         progreso = findViewById(R.id.progreso)
         estado = findViewById(R.id.estado)
         panelCola = findViewById(R.id.panelCola)
@@ -183,6 +185,8 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         actualizarInicio()
         actualizarSiToca()
+        avisoVersion.alVolver()
+        avisoVersion.revisar(manual = false)
         if (navegacion.selectedItemId == R.id.nav_buscar) historial.recargar()
     }
 

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## NeonFox 5.7
+- Actualizaciones desde la app: al abrir NeonFox, si hay una versión nueva aparece una ventana con "Actualizar" o "Ahora no". La app descarga e instala la nueva versión encima, sin borrar nada.
+- Nueva opción "Buscar actualizaciones de NeonFox" en Opciones → Acerca de.
+- Al terminar de actualizarse, una notificación avisa para volver a abrir la app.
+
 ## NeonFox 5.6
 - Sitios propios: agrega tus propios accesos directos en Inicio con "＋ Agregar sitio" (nombre y dirección). Mantén presionado uno para editarlo o borrarlo.
 

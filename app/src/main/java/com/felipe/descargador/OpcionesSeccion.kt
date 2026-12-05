@@ -23,6 +23,7 @@ import java.util.Date
 class OpcionesSeccion(
     private val act: AppCompatActivity,
     raiz: View,
+    private val alBuscarVersion: () -> Unit = {},
     private val alActualizarMotor: () -> Unit
 ) {
     private val prefs = act.getSharedPreferences("ajustes", Context.MODE_PRIVATE)
@@ -158,6 +159,7 @@ class OpcionesSeccion(
                 .show()
         }
         raiz.findViewById<View>(R.id.filaCodigo).setOnClickListener { abrirEnlace(repo) }
+        raiz.findViewById<View>(R.id.filaVersion).setOnClickListener { alBuscarVersion() }
         raiz.findViewById<View>(R.id.filaReportar).setOnClickListener { abrirEnlace("$repo/issues/new") }
 
         refrescarMotor()
