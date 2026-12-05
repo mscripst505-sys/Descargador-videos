@@ -44,6 +44,12 @@
         </activity>
 
         <activity
+            android:name=".ErrorActivity"
+            android:exported="false"
+            android:process=":error"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
+        <activity
             android:name=".ReproductorActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:exported="false"

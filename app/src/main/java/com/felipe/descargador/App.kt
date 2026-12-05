@@ -18,6 +18,9 @@ class App : Application() {
     @OptIn(FlowPreview::class)
     override fun onCreate() {
         super.onCreate()
+        // En el proceso de la pantalla de errores no se inicia nada más
+        if (esProcesoDeError()) return
+        AtrapaErrores.instalar(this)
         Tema.aplicarModo(this)
         // La cola se guarda en el teléfono y se recupera si Android cerró la app
         ColaGuardado.restaurar(this)
@@ -31,4 +34,10 @@ class App : Application() {
             Log.e("Descargador", "No se pudo iniciar el motor", e)
         }
     }
+
+    private fun esProcesoDeError(): Boolean = try {
+        val nombre = if (android.os.Build.VERSION.SDK_INT >= 28) android.app.Application.getProcessName()
+        else java.io.File("/proc/self/cmdline").readText().trim { it <= ' ' || it == '\u0000' }
+        nombre.endsWith(":error")
+    } catch (e: Exception) { false }
 }
