@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## NeonFox 5.4.6
+- La paleta de colores ahora se recoge: una fila compacta "Color de la app" que se despliega al tocarla.
+
 ## NeonFox 5.4.5
 - Listas enormes (cientos de videos) ya no cierran la app: la cola muestra un resumen y las filas importantes.
 - Botón "Cancelar todo" para detener toda la cola.

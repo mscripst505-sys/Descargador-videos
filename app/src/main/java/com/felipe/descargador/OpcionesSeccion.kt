@@ -30,6 +30,8 @@ class OpcionesSeccion(
     private val switchFondo: MaterialSwitch = raiz.findViewById(R.id.switchFondo)
     private val paleta: GridLayout = raiz.findViewById(R.id.paleta)
     private val nombreColor: TextView = raiz.findViewById(R.id.nombreColor)
+    private val puntoColor: View = raiz.findViewById(R.id.puntoColor)
+    private val flechaColor: View = raiz.findViewById(R.id.flechaColor)
     private val infoMotor: TextView = raiz.findViewById(R.id.infoMotor)
     private val version: TextView = raiz.findViewById(R.id.version)
     private val calidadActual: TextView = raiz.findViewById(R.id.calidadActual)
@@ -76,6 +78,14 @@ class OpcionesSeccion(
             raiz.findViewById<View>(R.id.filaFondo).visibility = View.GONE
         }
         construirPaleta()
+        // La paleta se despliega y se recoge al tocar "Color de la app"
+        raiz.findViewById<View>(R.id.filaColor).setOnClickListener {
+            val abrir = paleta.visibility != View.VISIBLE
+            android.transition.TransitionManager.beginDelayedTransition(raiz as android.view.ViewGroup)
+            paleta.visibility = if (abrir) View.VISIBLE else View.GONE
+            flechaColor.animate()
+                .rotation(if (abrir) 270f else 90f).setDuration(200).start()
+        }
 
         // ---- Descargas ----
         mostrarCalidad()
@@ -216,8 +226,17 @@ class OpcionesSeccion(
         val tam = (40 * d).toInt()
         val margen = (6 * d).toInt()
         val actual = if (Tema.usaFondo(act)) -1 else Tema.indiceColor(act)
-        nombreColor.text = if (actual >= 0) "Color: ${Paleta.colores[actual].nombre}"
-        else "Usando los colores de tu fondo de pantalla"
+        nombreColor.text = if (actual >= 0) Paleta.colores[actual].nombre else "Fondo de pantalla"
+        val punto = puntoColor
+        if (actual >= 0) {
+            punto.visibility = View.VISIBLE
+            punto.background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor(Paleta.colores[actual].hex))
+            }
+        } else {
+            punto.visibility = View.GONE
+        }
 
         paleta.removeAllViews()
         Paleta.colores.forEachIndexed { i, c ->
