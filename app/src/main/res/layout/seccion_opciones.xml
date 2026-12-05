@@ -119,13 +119,10 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:paddingStart="4dp"
-                        android:paddingEnd="4dp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
                         android:text="Auto"
-                        android:textSize="13sp"
-                        app:icon="@drawable/ic_celular"
-                        app:iconPadding="4dp"
-                        app:iconSize="16dp" />
+                        android:textSize="13sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/modoClaro"
@@ -136,10 +133,7 @@
                         android:paddingStart="4dp"
                         android:paddingEnd="4dp"
                         android:text="Claro"
-                        android:textSize="13sp"
-                        app:icon="@drawable/ic_sol"
-                        app:iconPadding="4dp"
-                        app:iconSize="16dp" />
+                        android:textSize="13sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/modoOscuro"
@@ -150,10 +144,7 @@
                         android:paddingStart="4dp"
                         android:paddingEnd="4dp"
                         android:text="Oscuro"
-                        android:textSize="13sp"
-                        app:icon="@drawable/ic_luna"
-                        app:iconPadding="4dp"
-                        app:iconSize="16dp" />
+                        android:textSize="13sp" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
 
                 <GridLayout

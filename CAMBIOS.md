@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## NeonFox 5.4.3
+- Los botones Auto, Claro y Oscuro ya muestran el texto completo.
+
 ## NeonFox 5.4.2
 - Corrige el cierre de la app al abrirla (desde la 5.3).
 
