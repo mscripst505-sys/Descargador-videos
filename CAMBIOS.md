@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## NeonFox 5.4.4
+- Arregla la tarjeta "Acerca de" en Opciones (filas desacomodadas y espacios enormes).
+
 ## NeonFox 5.4.3
 - Los botones Auto, Claro y Oscuro ya muestran el texto completo.
 

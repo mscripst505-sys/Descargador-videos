@@ -1,6 +1,6 @@
 ## ¡Kitsu ahora se llama NeonFox! 🦊⚡
 
-**5.4.3:** corrige el cierre de la app al abrirla y el texto cortado de los botones de tema.
+**5.4.4:** corrige el cierre de la app al abrirla, el texto cortado de los botones de tema y la tarjeta "Acerca de".
 
 Mismo zorrito, mismas funciones y el mismo diseño: solo cambió el nombre, para no confundirse con otras apps.
 

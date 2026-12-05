@@ -748,6 +748,13 @@
                             android:textSize="15sp" />
                     </LinearLayout>
 
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:alpha="0.6"
+                        android:src="@drawable/ic_flecha" />
+                </LinearLayout>
                 <LinearLayout
                     android:id="@+id/filaPrivacidad"
                     android:layout_width="match_parent"
@@ -832,13 +839,6 @@
                         android:layout_weight="1"
                         android:text="Reportar un problema"
                         android:textSize="15sp" />
-
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:alpha="0.6"
-                        android:src="@drawable/ic_flecha" />
-                </LinearLayout>
 
                     <ImageView
                         android:layout_width="22dp"
