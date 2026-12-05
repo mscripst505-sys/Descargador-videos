@@ -25,6 +25,9 @@
 </p>
 <p align="center">
   <img src="docs/capturas/descargas.jpg" width="260" alt="Mis descargas con filtros y espacio libre">
+  <img src="docs/capturas/opciones.jpg" width="260" alt="Opciones con la paleta de 20 colores desplegada">
+</p>
+<p align="center">
   <img src="docs/capturas/recientes.jpg" width="260" alt="Inicio con descargas recientes y otro color de tema">
 </p>
 <p align="center">
