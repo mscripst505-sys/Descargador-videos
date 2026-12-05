@@ -1,0 +1,54 @@
+name: Prueba de arranque
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+  workflow_dispatch:
+jobs:
+  arranque:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Activar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Preparar llave de firma
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > app/kitsu.jks
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Compilar
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: gradle :app:assembleRelease --no-daemon
+      - name: Abrir la app en un teléfono virtual
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            adb install -r -g app/build/outputs/apk/release/*x86_64*.apk
+            adb logcat -c
+            adb shell am start -W -n com.felipe.descargador/.MainActivity
+            sleep 25
+            echo "=========== ERRORES ==========="
+            adb logcat -d -b crash || true
+            adb logcat -d -s AndroidRuntime:E || true
+            echo "=========== ¿SIGUE ABIERTA? ==========="
+            adb shell pidof com.felipe.descargador && echo "ARRANQUE_OK" || (echo "ARRANQUE_FALLO"; exit 1)
