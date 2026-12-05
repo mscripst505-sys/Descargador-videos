@@ -130,7 +130,7 @@ class HistorialSeccion(
         }
         if (todos.isEmpty()) {
             vacioTitulo.text = "Aquí aparecerán tus descargas"
-            vacioTexto.text = "Pega un enlace en Inicio y Kitsu se encarga del resto."
+            vacioTexto.text = "Pega un enlace en Inicio y NeonFox se encarga del resto."
         } else {
             vacioTitulo.text = "Sin resultados"
             vacioTexto.text = "Prueba con otro nombre o cambia el filtro de fecha."
@@ -142,7 +142,7 @@ class HistorialSeccion(
 
     private fun uriDe(f: File): Uri = FileProvider.getUriForFile(act, "${act.packageName}.archivos", f)
 
-    /** Abre en el reproductor de Kitsu. La música se reproduce en lista, desde la canción tocada. */
+    /** Abre en el reproductor de NeonFox. La música se reproduce en lista, desde la canción tocada. */
     private fun abrir(f: File) {
         if (Archivos.esAudio(f)) {
             val musica = archivos.filter { Archivos.esAudio(it) }

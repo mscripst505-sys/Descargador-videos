@@ -204,7 +204,7 @@ class MainActivity : AppCompatActivity() {
         if (url == ultimoSugerido || juntos == ultimoSugerido || url == enlaceConsultado || juntos == enlace.text?.toString()) return
         ultimoSugerido = juntos
         prefs.edit().putString("ultimoSugerido", juntos).apply()
-        // Ventana al centro: así no la tapa el aviso de Android "Kitsu pegó información del portapapeles"
+        // Ventana al centro: así no la tapa el aviso de Android "NeonFox pegó información del portapapeles"
         val (titulo, mensaje) = if (urls.size > 1)
             "¿Descargar estos enlaces?" to "Copiaste ${urls.size} enlaces."
         else "¿Descargar este enlace?" to "Copiaste un enlace:\n\n${Enlaces.corto(url, 60)}"
@@ -226,7 +226,7 @@ class MainActivity : AppCompatActivity() {
         recibirCompartido(intent)
     }
 
-    /** Aviso de uso: se muestra una sola vez, al abrir Kitsu por primera vez */
+    /** Aviso de uso: se muestra una sola vez, al abrir NeonFox por primera vez */
     private fun mostrarAvisoSiFalta() {
         if (prefs.getBoolean("avisoAceptado", false)) return
         MaterialAlertDialogBuilder(this)
@@ -653,7 +653,7 @@ class MainActivity : AppCompatActivity() {
     // ---------- Actualizar yt-dlp ----------
 
     /** Actualiza yt-dlp en silencio como máximo una vez al día */
-    /** Número de versión de Kitsu instalado */
+    /** Número de versión de NeonFox instalado */
     private fun versionApp(): Long = try {
         val info = packageManager.getPackageInfo(packageName, 0)
         if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else @Suppress("DEPRECATION") info.versionCode.toLong()
@@ -661,7 +661,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun actualizarSiToca() {
         val ultima = prefs.getLong("ultimaActualizacion", 0L)
-        // Al instalar una versión nueva de Kitsu, el motor vuelve al que trae el APK: hay que actualizarlo
+        // Al instalar una versión nueva de NeonFox, el motor vuelve al que trae el APK: hay que actualizarlo
         val mismaVersion = prefs.getLong("motorVersionApp", -1L) == versionApp()
         if (mismaVersion && System.currentTimeMillis() - ultima < 24L * 60 * 60 * 1000) return
         if (Cola.hayActivas() || trabajoActualizacion?.isActive == true) return

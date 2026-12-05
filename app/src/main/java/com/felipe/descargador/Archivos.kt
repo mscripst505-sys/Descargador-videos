@@ -14,12 +14,17 @@ object Archivos {
     private val descargasSistema: File
         get() = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
 
-    /** Descargas/Kitsu/Videos y Descargas/Kitsu/Música */
-    val carpetaVideos: File get() = File(descargasSistema, "Kitsu/Videos")
-    val carpetaMusica: File get() = File(descargasSistema, "Kitsu/Música")
-    /** Carpeta de las primeras versiones (se sigue leyendo para no perder el historial) */
-    val carpetaVieja: File get() = File(descargasSistema, "Descargador")
-    val carpetas: List<File> get() = listOf(carpetaVideos, carpetaMusica, carpetaVieja)
+    /** Descargas/NeonFox/Videos y Descargas/NeonFox/Música */
+    val carpetaVideos: File get() = File(descargasSistema, "NeonFox/Videos")
+    val carpetaMusica: File get() = File(descargasSistema, "NeonFox/Música")
+    /** Carpetas de versiones anteriores (se siguen leyendo para no perder el historial) */
+    private val carpetasViejas: List<File>
+        get() = listOf(
+            File(descargasSistema, "Kitsu/Videos"),
+            File(descargasSistema, "Kitsu/Música"),
+            File(descargasSistema, "Descargador")
+        )
+    val carpetas: List<File> get() = listOf(carpetaVideos, carpetaMusica) + carpetasViejas
 
     fun carpetaPara(soloAudio: Boolean): File = if (soloAudio) carpetaMusica else carpetaVideos
 

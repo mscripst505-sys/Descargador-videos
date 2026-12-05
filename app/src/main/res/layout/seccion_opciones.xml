@@ -51,7 +51,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Kitsu"
+                        android:text="NeonFox"
                         android:textColor="?attr/colorOnPrimaryContainer"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -303,7 +303,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="Te pregunta al abrir Kitsu"
+                            android:text="Te pregunta al abrir NeonFox"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -482,7 +482,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="Descargas/Kitsu (Videos y Música)"
+                            android:text="Descargas/NeonFox (Videos y Música)"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -562,7 +562,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="El zorrito te saluda al abrir Kitsu"
+                            android:text="El zorrito te saluda al abrir NeonFox"
                             android:textSize="12sp" />
                     </LinearLayout>
 

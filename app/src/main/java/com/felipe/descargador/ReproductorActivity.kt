@@ -21,7 +21,7 @@ import androidx.media3.ui.PlayerView
 import com.google.common.util.concurrent.ListenableFuture
 import java.io.File
 
-/** Reproductor de Kitsu: videos a pantalla completa y música (que sigue sonando en segundo plano) */
+/** Reproductor de NeonFox: videos a pantalla completa y música (que sigue sonando en segundo plano) */
 class ReproductorActivity : AppCompatActivity() {
 
     companion object {

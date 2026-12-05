@@ -236,7 +236,7 @@
             android:layout_marginTop="4dp"
             android:alpha="0.75"
             android:gravity="center"
-            android:text="Pega un enlace en Inicio y Kitsu se encarga del resto." />
+            android:text="Pega un enlace en Inicio y NeonFox se encarga del resto." />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnIrDescargar"

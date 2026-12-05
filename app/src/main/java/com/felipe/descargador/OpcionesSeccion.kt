@@ -101,9 +101,9 @@ class OpcionesSeccion(
             MaterialAlertDialogBuilder(act)
                 .setTitle("Licencia GPL-3.0")
                 .setMessage(
-                    "Kitsu es software libre. Puedes usarlo, estudiarlo, modificarlo y compartirlo. " +
+                    "NeonFox es software libre. Puedes usarlo, estudiarlo, modificarlo y compartirlo. " +
                         "Si distribuyes una versión modificada, debe publicarse también con licencia GPL-3.0 " +
-                        "y con su código disponible.\n\nKitsu se ofrece sin garantía de ningún tipo."
+                        "y con su código disponible.\n\nNeonFox se ofrece sin garantía de ningún tipo."
                 )
                 .setNeutralButton("Ver texto completo") { _, _ ->
                     try {
@@ -118,9 +118,9 @@ class OpcionesSeccion(
             MaterialAlertDialogBuilder(act)
                 .setTitle("Política de privacidad")
                 .setMessage(
-                    "Kitsu no recopila ningún dato: no tiene cuentas, anuncios, rastreadores ni estadísticas.\n\n" +
+                    "NeonFox no recopila ningún dato: no tiene cuentas, anuncios, rastreadores ni estadísticas.\n\n" +
                         "Tus descargas, miniaturas y ajustes se guardan solo en tu teléfono.\n\n" +
-                        "Kitsu solo se conecta a internet para descargar lo que tú pides y para actualizar " +
+                        "NeonFox solo se conecta a internet para descargar lo que tú pides y para actualizar " +
                         "su motor de descarga desde GitHub."
                 )
                 .setNeutralButton("Leer completa") { _, _ -> abrirEnlace("$repo/blob/main/PRIVACIDAD.md") }
@@ -131,7 +131,7 @@ class OpcionesSeccion(
             MaterialAlertDialogBuilder(act)
                 .setTitle("Créditos")
                 .setMessage(
-                    "Kitsu fue creado por Felipe.\n\n" +
+                    "NeonFox fue creado por Felipe.\n\n" +
                         "Hecho con software libre:\n" +
                         "• yt-dlp: motor de descarga\n" +
                         "• youtubedl-android: yt-dlp en Android\n" +

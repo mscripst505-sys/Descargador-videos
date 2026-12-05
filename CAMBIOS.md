@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## NeonFox 5.4
+- **Kitsu ahora se llama NeonFox.** Mismo zorro, mismas funciones, nombre nuevo para no confundirse con otras apps.
+- Las descargas nuevas se guardan en Descargas/NeonFox (Videos y Música). Tus descargas anteriores siguen apareciendo.
+
 ## Kitsu 5.3
 - Pega o comparte varios enlaces a la vez y se agregan todos a la cola.
 - Saltar patrocinios en YouTube con SponsorBlock (opcional).

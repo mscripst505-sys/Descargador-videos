@@ -5,7 +5,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
-/** Guarda la cola en el teléfono para que sobreviva si Android cierra Kitsu */
+/** Guarda la cola en el teléfono para que sobreviva si Android cierra NeonFox */
 object ColaGuardado {
 
     private fun archivo(ctx: Context) = File(ctx.filesDir, "cola.json")

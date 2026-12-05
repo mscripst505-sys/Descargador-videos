@@ -1,11 +1,12 @@
 <p align="center">
-  <img src="docs/logo.png" width="140" alt="Kitsu">
+  <img src="docs/logo.png" width="140" alt="NeonFox">
 </p>
 
-<h1 align="center">Kitsu</h1>
+<h1 align="center">NeonFox</h1>
 
 <p align="center">
   Descarga videos y música sin anuncios, sin suscripciones y sin marcas de agua, solo pegando el enlace.
+  <br><sub>(Antes llamada Kitsu)</sub>
 </p>
 
 <p align="center">
@@ -35,15 +36,15 @@
 
 ## Instalar
 
-1. Ve a [**Releases**](https://github.com/mscripst505-sys/Descargador-videos/releases/latest) y descarga **Kitsu-arm64.apk** (sirve en casi todos los celulares actuales; si no instala, usa **Kitsu-armv7.apk**).
-2. Ábrelo. Como Kitsu no viene de la Play Store, Android te pedirá **permitir instalar apps de esta fuente**: acéptalo solo para tu navegador o tu app de archivos.
+1. Ve a [**Releases**](https://github.com/mscripst505-sys/Descargador-videos/releases/latest) y descarga **NeonFox-arm64.apk** (sirve en casi todos los celulares actuales; si no instala, usa **NeonFox-armv7.apk**).
+2. Ábrelo. Como NeonFox no viene de la Play Store, Android te pedirá **permitir instalar apps de esta fuente**: acéptalo solo para tu navegador o tu app de archivos.
 3. Si aparece un aviso de Play Protect, toca **Más detalles → Instalar de todas formas**.
 
 Las actualizaciones se instalan encima de la versión anterior, sin perder nada.
 
 ## Privacidad
 
-Kitsu **no recopila ningún dato**: no tiene cuentas, anuncios, rastreadores ni estadísticas. Todo se guarda en tu teléfono. Lee la [política de privacidad](PRIVACIDAD.md).
+NeonFox **no recopila ningún dato**: no tiene cuentas, anuncios, rastreadores ni estadísticas. Todo se guarda en tu teléfono. Lee la [política de privacidad](PRIVACIDAD.md).
 
 ## ¿Algo no funciona?
 
@@ -70,8 +71,8 @@ Consulta [CAMBIOS.md](CAMBIOS.md).
 
 ## Aviso de uso
 
-Kitsu es una herramienta para descargar contenido al que tienes derecho de acceder. El usuario es el único responsable del uso que le dé y de respetar los derechos de autor y los términos de cada plataforma. Los creadores de Kitsu no se hacen responsables del uso indebido de la aplicación.
+NeonFox es una herramienta para descargar contenido al que tienes derecho de acceder. El usuario es el único responsable del uso que le dé y de respetar los derechos de autor y los términos de cada plataforma. Los creadores de NeonFox no se hacen responsables del uso indebido de la aplicación.
 
 ## Licencia
 
-Kitsu es software libre bajo la licencia [GPL-3.0](LICENSE).
+NeonFox es software libre bajo la licencia [GPL-3.0](LICENSE).

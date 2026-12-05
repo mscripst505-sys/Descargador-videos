@@ -39,12 +39,12 @@ jobs:
       - name: Preparar APK
         run: |
           mkdir salida
-          cp app/build/outputs/apk/release/*arm64-v8a*.apk salida/Kitsu-arm64.apk
-          cp app/build/outputs/apk/release/*armeabi-v7a*.apk salida/Kitsu-armv7.apk
+          cp app/build/outputs/apk/release/*arm64-v8a*.apk salida/NeonFox-arm64.apk
+          cp app/build/outputs/apk/release/*armeabi-v7a*.apk salida/NeonFox-armv7.apk
       - name: Publicar
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.nombre }}
-          name: Kitsu ${{ steps.version.outputs.nombre }}
+          name: NeonFox ${{ steps.version.outputs.nombre }}
           body_path: NOTAS.md
           files: salida/*.apk
