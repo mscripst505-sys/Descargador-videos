@@ -53,6 +53,8 @@
 
 ## Instalar
 
+**Página de descarga:** https://mscripst505-sys.github.io/Descargador-videos/
+
 1. Ve a [**Releases**](https://github.com/mscripst505-sys/Descargador-videos/releases/latest) y descarga **NeonFox-arm64.apk** (sirve en casi todos los celulares actuales; si no instala, usa **NeonFox-armv7.apk**).
 2. Ábrelo. Como NeonFox no viene de la Play Store, Android te pedirá **permitir instalar apps de esta fuente**: acéptalo solo para tu navegador o tu app de archivos.
 3. Si aparece un aviso de Play Protect, toca **Más detalles → Instalar de todas formas**.
