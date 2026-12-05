@@ -17,6 +17,16 @@
 
 ---
 
+## Capturas
+
+<p align="center">
+  <img src="docs/capturas/inicio.jpg" width="260" alt="Pantalla de inicio con la cola de descargas">
+  <img src="docs/capturas/lista.jpg" width="260" alt="Descargar una lista de reproducción completa">
+</p>
+<p align="center">
+  <img src="docs/capturas/notificacion.jpg" width="420" alt="Descarga en segundo plano desde la notificación">
+</p>
+
 ## Funciones
 
 - **Descarga desde más de 1000 sitios:** TikTok, YouTube, Instagram, Facebook, X y muchos más.
