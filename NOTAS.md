@@ -1,5 +1,7 @@
 ## ¡Kitsu ahora se llama NeonFox! 🦊⚡
 
+**5.4.2:** corrige el cierre de la app al abrirla.
+
 Mismo zorrito, mismas funciones y el mismo diseño: solo cambió el nombre, para no confundirse con otras apps.
 
 - Las descargas nuevas se guardan en **Descargas/NeonFox** (Videos y Música).

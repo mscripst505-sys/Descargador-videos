@@ -34,6 +34,10 @@ class OpcionesSeccion(
     private val version: TextView = raiz.findViewById(R.id.version)
     private val calidadActual: TextView = raiz.findViewById(R.id.calidadActual)
 
+    // Ojo: las listas deben declararse ANTES del bloque init, porque init las usa
+    private val limites = listOf(0L to "Nunca avisar", 100L to "100 MB", 250L to "250 MB",
+        500L to "500 MB", 1024L to "1 GB", 2048L to "2 GB")
+
     private val calidades = listOf(
         "mejor" to "Mejor disponible",
         "h2160" to "4K (2160p)",
@@ -168,9 +172,6 @@ class OpcionesSeccion(
             act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (e: Exception) { }
     }
-
-    private val limites = listOf(0L to "Nunca avisar", 100L to "100 MB", 250L to "250 MB",
-        500L to "500 MB", 1024L to "1 GB", 2048L to "2 GB")
 
     private fun mostrarLimite() {
         val mb = prefs.getLong("limiteAviso", 500L)

@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## NeonFox 5.4.2
+- Corrige el cierre de la app al abrirla (desde la 5.3).
+
 ## NeonFox 5.4.1
 - Pantalla de errores: si la app falla, muestra el detalle con botones para copiarlo o reportarlo.
 
