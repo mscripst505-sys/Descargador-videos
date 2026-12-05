@@ -369,9 +369,35 @@ class MainActivity : AppCompatActivity() {
             Triple(R.id.chipX, listOf("com.twitter.android"), "https://x.com")
         )
         for ((id, paquetes, web) in redes) {
-            findViewById<View>(id)?.setOnClickListener { abrirRed(paquetes, web) }
+            val chip = findViewById<com.google.android.material.chip.Chip>(id) ?: continue
+            chip.setOnClickListener { abrirRed(paquetes, web) }
+            ponerIcono(chip, chip.text.toString(), paquetes, web)
         }
         construirSitios()
+    }
+
+    /**
+     * Ícono del recuadro: el de la app instalada; si no está, el que publica el sitio (guardado o descargado);
+     * mientras tanto, la inicial del nombre en un círculo de color.
+     */
+    private fun ponerIcono(chip: com.google.android.material.chip.Chip, nombre: String, paquetes: List<String>, url: String) {
+        fun mostrar(d: android.graphics.drawable.Drawable) {
+            chip.chipIcon = d
+            chip.chipIconTint = null
+            chip.isChipIconVisible = true
+            chip.chipIconSize = 20 * resources.displayMetrics.density
+        }
+        val deApp = paquetes.firstNotNullOfOrNull { p ->
+            try { packageManager.getApplicationIcon(p) } catch (e: Exception) { null }
+        }
+        if (deApp != null) { mostrar(deApp); return }
+        val guardado = Iconos.guardado(this, url)
+        if (guardado != null) { mostrar(guardado); return }
+        mostrar(Iconos.inicial(this, nombre))
+        lifecycleScope.launch {
+            val d = withContext(Dispatchers.IO) { Iconos.descargar(this@MainActivity, url) }
+            if (d != null && chip.isAttachedToWindow) mostrar(d)
+        }
     }
 
     // ---------- Sitios propios del usuario ----------
@@ -402,6 +428,7 @@ class MainActivity : AppCompatActivity() {
         lista.forEachIndexed { i, sitio ->
             nuevoChip(sitio.nombre).apply {
                 setOnClickListener { abrirRed(emptyList(), sitio.url) }
+                ponerIcono(this, sitio.nombre, emptyList(), sitio.url)
                 setOnLongClickListener { opcionesSitio(i); true }
             }
         }

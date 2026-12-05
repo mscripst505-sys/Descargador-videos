@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## NeonFox 5.8
+- Los recuadros de Inicio muestran el ícono de cada sitio: el de la app instalada o el que publica el propio sitio. Mientras carga, se ve la inicial en un círculo de color.
+
 ## NeonFox 5.7
 - Actualizaciones desde la app: al abrir NeonFox, si hay una versión nueva aparece una ventana con "Actualizar" o "Ahora no". La app descarga e instala la nueva versión encima, sin borrar nada.
 - Nueva opción "Buscar actualizaciones de NeonFox" en Opciones → Acerca de.
