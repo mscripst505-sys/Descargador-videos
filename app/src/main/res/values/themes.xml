@@ -11,6 +11,15 @@
         <item name="cornerSize">12dp</item>
     </style>
 
+    <!-- Pantalla transparente: solo se ve la hoja de "Video / Solo audio" encima de la otra app -->
+    <style name="TemaHoja" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
     <style name="TemaReproductor" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:windowBackground">@android:color/black</item>
         <item name="android:statusBarColor">@android:color/black</item>

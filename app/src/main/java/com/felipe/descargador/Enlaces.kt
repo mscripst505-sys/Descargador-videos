@@ -15,6 +15,10 @@ object Enlaces {
             .toList()
     }
 
+    /** ¿El enlace parece una lista de reproducción, álbum o canal? */
+    fun esLista(url: String) =
+        Regex("list=|/playlist|/sets/|/album|/channel/|/@[^/]+/videos", RegexOption.IGNORE_CASE).containsMatchIn(url)
+
     /** Versión corta y legible de un enlace: "youtube.com/watch?v=abc…" */
     fun corto(url: String, max: Int = 45): String {
         val sinProtocolo = url.substringAfter("://").removePrefix("www.").removePrefix("m.")

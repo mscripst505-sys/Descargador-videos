@@ -150,14 +150,22 @@
                 android:layout_height="wrap_content"
                 app:singleLine="true">
 
-                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="false" android:text="TikTok" />
-                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="false" android:text="YouTube" />
-                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="false" android:text="Instagram" />
-                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="false" android:text="Facebook" />
-                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="false" android:text="X" />
+                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipTiktok" android:text="TikTok" />
+                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipYoutube" android:text="YouTube" />
+                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipInstagram" android:text="Instagram" />
+                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipFacebook" android:text="Facebook" />
+                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipX" android:text="X" />
                 <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="false" android:text="y más de 1000 sitios" />
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:alpha="0.6"
+            android:text="Toca una red social, comparte la publicación con NeonFox y elige video o audio."
+            android:textSize="12sp" />
 
         <LinearLayout
             android:id="@+id/panelVideo"

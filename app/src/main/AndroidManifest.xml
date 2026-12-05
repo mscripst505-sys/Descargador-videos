@@ -17,6 +17,16 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="29" />
 
+    <!-- Para abrir las apps oficiales desde los recuadros de Inicio -->
+    <queries>
+        <package android:name="com.zhiliaoapp.musically" />
+        <package android:name="com.ss.android.ugc.trill" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.instagram.android" />
+        <package android:name="com.facebook.katana" />
+        <package android:name="com.twitter.android" />
+    </queries>
+
     <application
         android:name=".App"
         android:allowBackup="false"
@@ -27,6 +37,22 @@
         android:label="@string/app_name"
         android:theme="@style/Tema">
 
+        <!-- Al compartir un enlace a NeonFox: hoja rápida "Video / Solo audio" encima de la otra app -->
+        <activity
+            android:name=".CompartirActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="NeonFox"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/TemaHoja">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -35,11 +61,6 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
 

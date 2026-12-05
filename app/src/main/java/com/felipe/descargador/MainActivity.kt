@@ -91,6 +91,7 @@ class MainActivity : AppCompatActivity() {
         titulo = findViewById(R.id.titulo)
         calidades = findViewById(R.id.calidades)
         btnBuscar = findViewById(R.id.btnBuscar)
+        enlazarRedes()
         btnDescargar = findViewById(R.id.btnDescargar)
         navegacion = findViewById(R.id.navegacion)
         particulas = findViewById(R.id.particulas)
@@ -352,6 +353,37 @@ class MainActivity : AppCompatActivity() {
         particulas.explotar(x, y, colores)
     }
 
+    // ---------- Recuadros de redes sociales ----------
+
+    /** Cada recuadro abre la app oficial (con tu sesión); si no está instalada, abre la página web */
+    private fun enlazarRedes() {
+        val redes = listOf(
+            Triple(R.id.chipTiktok, listOf("com.zhiliaoapp.musically", "com.ss.android.ugc.trill"), "https://www.tiktok.com"),
+            Triple(R.id.chipYoutube, listOf("com.google.android.youtube"), "https://m.youtube.com"),
+            Triple(R.id.chipInstagram, listOf("com.instagram.android"), "https://www.instagram.com"),
+            Triple(R.id.chipFacebook, listOf("com.facebook.katana"), "https://m.facebook.com"),
+            Triple(R.id.chipX, listOf("com.twitter.android"), "https://x.com")
+        )
+        for ((id, paquetes, web) in redes) {
+            findViewById<View>(id)?.setOnClickListener { abrirRed(paquetes, web) }
+        }
+    }
+
+    private fun abrirRed(paquetes: List<String>, web: String) {
+        val app = paquetes.firstNotNullOfOrNull { packageManager.getLaunchIntentForPackage(it) }
+        try {
+            startActivity(app ?: Intent(Intent.ACTION_VIEW, android.net.Uri.parse(web)))
+            if (!prefs.getBoolean("consejoCompartir", false)) {
+                prefs.edit().putBoolean("consejoCompartir", true).apply()
+                android.widget.Toast.makeText(this,
+                    "Cuando veas algo que quieras guardar: Compartir → NeonFox",
+                    android.widget.Toast.LENGTH_LONG).show()
+            }
+        } catch (e: Exception) {
+            estado.text = "No pude abrir la app."
+        }
+    }
+
     // ---------- Entrada del enlace ----------
 
     private fun extraerEnlace(texto: String?): String? = Enlaces.extraer(texto).firstOrNull()
@@ -422,8 +454,7 @@ class MainActivity : AppCompatActivity() {
 
     private data class Entrada(val url: String, val titulo: String)
 
-    private fun pareceLista(url: String) =
-        Regex("list=|/playlist|/sets/|/album|/channel/|/@[^/]+/videos", RegexOption.IGNORE_CASE).containsMatchIn(url)
+    private fun pareceLista(url: String) = Enlaces.esLista(url)
 
     private fun revisarLista(url: String) {
         ponerOcupado(true, "Revisando la lista…")

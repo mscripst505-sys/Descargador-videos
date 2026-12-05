@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## NeonFox 5.5
+- Descarga rápida al compartir: comparte una publicación con NeonFox y aparece una hoja a media pantalla, encima de la otra app, para elegir "Video" o "Solo audio".
+- Los recuadros de TikTok, YouTube, Instagram, Facebook y X ahora abren la app oficial (o su página web si no está instalada).
+
 ## NeonFox 5.4.6
 - La paleta de colores ahora se recoge: una fila compacta "Color de la app" que se despliega al tocarla.
 
