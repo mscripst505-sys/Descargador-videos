@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeonFox · Descarga videos y música sin anuncios</title>
+<meta name="description" content="NeonFox es una app gratuita para Android que descarga videos y música pegando un enlace. Sin anuncios, sin suscripciones y sin marcas de agua.">
+<meta property="og:title" content="NeonFox · Descarga videos y música sin anuncios">
+<meta property="og:description" content="App gratuita para Android. Pega un enlace y descarga. Sin anuncios, sin suscripciones, sin marcas de agua.">
+<meta property="og:image" content="https://mscripst505-sys.github.io/Descargador-videos/logo.png">
+<meta name="theme-color" content="#0b0f0c">
+<link rel="icon" href="logo.png">
+<style>
+  :root {
+    --fondo: #0b0f0c;
+    --tarjeta: #151b17;
+    --borde: #243028;
+    --texto: #e8efe9;
+    --suave: #9aa89e;
+    --neon: #00e63d;
+    --neon-oscuro: #00b830;
+    --violeta: #8b5cf6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+  }
+  a { color: var(--neon); }
+  .contenedor { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  /* Portada */
+  .portada {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 56px 0 48px;
+  }
+  .portada::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20% auto;
+    height: 420px;
+    background: radial-gradient(circle, rgba(0,230,61,.22), transparent 60%),
+                radial-gradient(circle at 70% 40%, rgba(139,92,246,.22), transparent 55%);
+    filter: blur(20px);
+    z-index: 0;
+  }
+  .portada > * { position: relative; z-index: 1; }
+  .logo {
+    width: 128px; height: 128px; border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(0,230,61,.35), 0 0 48px rgba(0,230,61,.35);
+  }
+  h1 { font-size: clamp(2.4rem, 8vw, 3.6rem); line-height: 1.1; margin-top: 20px; letter-spacing: -1px; }
+  h1 span { color: var(--neon); text-shadow: 0 0 24px rgba(0,230,61,.5); }
+  .lema { color: var(--suave); font-size: 1.15rem; margin: 12px auto 0; max-width: 520px; }
+  .sellos { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
+  .sello {
+    border: 1px solid var(--borde); background: var(--tarjeta);
+    border-radius: 999px; padding: 6px 14px; font-size: .9rem;
+  }
+  .boton {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--neon); color: #03140a;
+    font-weight: 700; font-size: 1.2rem; text-decoration: none;
+    padding: 16px 34px; border-radius: 999px; margin-top: 28px;
+    box-shadow: 0 8px 32px rgba(0,230,61,.35);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .boton:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,230,61,.5); }
+  .boton:active { transform: scale(.97); }
+  .boton svg { width: 24px; height: 24px; }
+  .detalle { color: var(--suave); font-size: .9rem; margin-top: 12px; }
+  .detalle a { color: var(--suave); }
+
+  /* Secciones */
+  section { padding: 40px 0; }
+  h2 { font-size: 1.7rem; margin-bottom: 20px; text-align: center; }
+
+  .capturas {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+  .capturas img {
+    height: 460px; border-radius: 18px; border: 1px solid var(--borde);
+    scroll-snap-align: center; flex-shrink: 0;
+  }
+
+  .funciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .funcion {
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    border-radius: 18px; padding: 18px;
+  }
+  .funcion b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .funcion p { color: var(--suave); font-size: .95rem; }
+  .icono { font-size: 1.6rem; margin-bottom: 6px; }
+
+  .pasos { counter-reset: paso; max-width: 620px; margin: 0 auto; list-style: none; }
+  .pasos li {
+    counter-increment: paso; position: relative;
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    border-radius: 18px; padding: 16px 18px 16px 64px; margin-bottom: 12px;
+  }
+  .pasos li::before {
+    content: counter(paso);
+    position: absolute; left: 16px; top: 14px;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--neon); color: #03140a; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pasos small { color: var(--suave); display: block; margin-top: 4px; }
+
+  .preguntas { max-width: 620px; margin: 0 auto; }
+  details {
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    border-radius: 14px; padding: 14px 18px; margin-bottom: 10px;
+  }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--suave); margin-top: 8px; }
+
+  .aviso {
+    max-width: 620px; margin: 0 auto; font-size: .9rem; color: var(--suave);
+    border-left: 3px solid var(--violeta); padding: 8px 16px;
+  }
+  footer {
+    text-align: center; color: var(--suave); font-size: .9rem;
+    padding: 32px 0 48px; border-top: 1px solid var(--borde); margin-top: 24px;
+  }
+  footer a { color: var(--suave); }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="contenedor">
+    <img class="logo" src="logo.png" alt="Logo de NeonFox">
+    <h1>Neon<span>Fox</span></h1>
+    <p class="lema">Pega un enlace y descarga tus videos y música. Así de fácil.</p>
+    <div class="sellos">
+      <span class="sello">🚫 Sin anuncios</span>
+      <span class="sello">💸 Gratis</span>
+      <span class="sello">💧 Sin marcas de agua</span>
+      <span class="sello">🔓 Código abierto</span>
+    </div>
+    <a class="boton" id="descargar" href="https://github.com/mscripst505-sys/Descargador-videos/releases/latest/download/NeonFox-arm64.apk">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+      Descargar para Android
+    </a>
+    <p class="detalle"><span id="version">Última versión</span> · Android 7.0 o superior</p>
+    <p class="detalle">¿Celular muy antiguo? <a href="https://github.com/mscripst505-sys/Descargador-videos/releases/latest/download/NeonFox-armv7.apk">Descarga esta versión</a></p>
+  </div>
+</header>
+
+<section>
+  <div class="contenedor">
+    <h2>Así se ve</h2>
+    <div class="capturas">
+      <img src="capturas/inicio.jpg" alt="Pantalla de inicio con la cola de descargas" loading="lazy">
+      <img src="capturas/lista.jpg" alt="Descargar una lista de reproducción" loading="lazy">
+      <img src="capturas/descargas.jpg" alt="Mis descargas con filtros" loading="lazy">
+      <img src="capturas/opciones.jpg" alt="Opciones con 20 colores" loading="lazy">
+      <img src="capturas/recientes.jpg" alt="Inicio con descargas recientes" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <h2>Todo lo que puede hacer</h2>
+    <div class="funciones">
+      <div class="funcion"><div class="icono">🌐</div><b>Más de 1000 sitios</b><p>TikTok, Instagram, Facebook, X y muchos más.</p></div>
+      <div class="funcion"><div class="icono">🎚️</div><b>Elige la calidad</b><p>Y mira cuánto pesará antes de descargar.</p></div>
+      <div class="funcion"><div class="icono">🎵</div><b>Música en MP3</b><p>Con portada, título y artista incluidos.</p></div>
+      <div class="funcion"><div class="icono">📋</div><b>Listas completas</b><p>Cola de descargas y varios enlaces a la vez.</p></div>
+      <div class="funcion"><div class="icono">🔔</div><b>En segundo plano</b><p>Sal de la app y sigue el avance en la notificación.</p></div>
+      <div class="funcion"><div class="icono">📶</div><b>Solo con Wi-Fi</b><p>Opcional, para no gastar tus datos.</p></div>
+      <div class="funcion"><div class="icono">▶️</div><b>Reproductor integrado</b><p>La música sigue sonando con la pantalla apagada.</p></div>
+      <div class="funcion"><div class="icono">🎨</div><b>A tu gusto</b><p>Modo claro u oscuro y 20 colores.</p></div>
+      <div class="funcion"><div class="icono">🔄</div><b>Siempre al día</b><p>El motor se actualiza solo cuando los sitios cambian.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="contenedor">
+    <h2>Cómo instalarla</h2>
+    <ol class="pasos">
+      <li>Toca <b>Descargar para Android</b>.<small>El archivo pesa unos 38 MB.</small></li>
+      <li>Abre el archivo descargado.<small>Lo encuentras en la notificación o en la carpeta Descargas.</small></li>
+      <li>Permite <b>instalar apps de esta fuente</b>.<small>Android lo pide porque NeonFox no viene de la Play Store. Actívalo solo para tu navegador.</small></li>
+      <li>Si aparece Play Protect, toca <b>Más detalles → Instalar de todas formas</b>.<small>Es un aviso normal para apps fuera de la Play Store.</small></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <h2>Preguntas frecuentes</h2>
+    <div class="preguntas">
+      <details><summary>¿Es gratis de verdad?</summary><p>Sí. No tiene anuncios, suscripciones ni compras dentro de la app.</p></details>
+      <details><summary>¿Por qué no está en la Play Store?</summary><p>Google no permite apps que descarguen contenido de ciertos sitios. Por eso NeonFox se distribuye desde aquí, como muchas otras apps.</p></details>
+      <details><summary>¿Es segura?</summary><p>Su código es abierto y cualquiera puede revisarlo en GitHub. No pide cuentas ni recopila tus datos, y cada versión está firmada por su creador.</p></details>
+      <details><summary>¿Cómo la actualizo?</summary><p>Descarga la nueva versión desde esta página e instálala encima. No pierdes tus descargas ni tus ajustes. También puedes usar la app Obtainium para recibir las actualizaciones automáticamente.</p></details>
+      <details><summary>¿Quién la hizo?</summary><p>NeonFox fue creada por Felipe, con ayuda de inteligencia artificial para programarla.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="contenedor">
+    <p class="aviso"><b>Aviso de uso:</b> NeonFox es una herramienta para descargar contenido al que tienes derecho de acceder. El usuario es el único responsable del uso que le dé y de respetar los derechos de autor y los términos de cada plataforma. Los creadores de NeonFox no se hacen responsables del uso indebido de la aplicación.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <p>NeonFox · Licencia GPL-3.0 · <a href="https://github.com/mscripst505-sys/Descargador-videos">Código en GitHub</a> · <a href="https://github.com/mscripst505-sys/Descargador-videos/blob/main/PRIVACIDAD.md">Privacidad</a></p>
+  </div>
+</footer>
+
+<script>
+  // Muestra el número de la versión más nueva publicada en GitHub
+  fetch("https://api.github.com/repos/mscripst505-sys/Descargador-videos/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.tag_name) return;
+      document.getElementById("version").textContent = "Versión " + d.tag_name.replace(/^v/, "");
+      var apk = (d.assets || []).find(function (a) { return /arm64/.test(a.name); });
+      if (apk) {
+        var mb = Math.round(apk.size / 1048576);
+        document.querySelector(".pasos small").textContent = "El archivo pesa unos " + mb + " MB.";
+      }
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
