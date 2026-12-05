@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Morado -->
+    <style name="Color_0" parent="">
+        <item name="colorPrimary">#AFA5FA</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#2C2562</item>
+        <item name="colorOnPrimaryContainer">#E5E2FD</item>
+        <item name="colorSecondary">#AFA5FA</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#2C2562</item>
+        <item name="colorOnSecondaryContainer">#E5E2FD</item>
+        <item name="colorTertiary">#AFA5FA</item>
+        <item name="colorTertiaryContainer">#2C2562</item>
+    </style>
+    <!-- Índigo -->
+    <style name="Color_1" parent="">
+        <item name="colorPrimary">#959FD6</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#192048</item>
+        <item name="colorOnPrimaryContainer">#DCE0F2</item>
+        <item name="colorSecondary">#959FD6</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#192048</item>
+        <item name="colorOnSecondaryContainer">#DCE0F2</item>
+        <item name="colorTertiary">#959FD6</item>
+        <item name="colorTertiaryContainer">#192048</item>
+    </style>
+    <!-- Azul -->
+    <style name="Color_2" parent="">
+        <item name="colorPrimary">#83BEF1</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#0C365C</item>
+        <item name="colorOnPrimaryContainer">#D6EAFA</item>
+        <item name="colorSecondary">#83BEF1</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#0C365C</item>
+        <item name="colorOnSecondaryContainer">#D6EAFA</item>
+        <item name="colorTertiary">#83BEF1</item>
+        <item name="colorTertiaryContainer">#0C365C</item>
+    </style>
+    <!-- Celeste -->
+    <style name="Color_3" parent="">
+        <item name="colorPrimary">#74C8F1</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#013E5C</item>
+        <item name="colorOnPrimaryContainer">#D2EDFA</item>
+        <item name="colorSecondary">#74C8F1</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#013E5C</item>
+        <item name="colorOnSecondaryContainer">#D2EDFA</item>
+        <item name="colorTertiary">#74C8F1</item>
+        <item name="colorTertiaryContainer">#013E5C</item>
+    </style>
+    <!-- Cian -->
+    <style name="Color_4" parent="">
+        <item name="colorPrimary">#73D1DD</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#00454D</item>
+        <item name="colorOnPrimaryContainer">#D1F0F4</item>
+        <item name="colorSecondary">#73D1DD</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#00454D</item>
+        <item name="colorOnSecondaryContainer">#D1F0F4</item>
+        <item name="colorTertiary">#73D1DD</item>
+        <item name="colorTertiaryContainer">#00454D</item>
+    </style>
+    <!-- Turquesa -->
+    <style name="Color_5" parent="">
+        <item name="colorPrimary">#73BEB6</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#003731</item>
+        <item name="colorOnPrimaryContainer">#D1EAE7</item>
+        <item name="colorSecondary">#73BEB6</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#003731</item>
+        <item name="colorOnSecondaryContainer">#D1EAE7</item>
+        <item name="colorTertiary">#73BEB6</item>
+        <item name="colorTertiaryContainer">#003731</item>
+    </style>
+    <!-- Menta -->
+    <style name="Color_6" parent="">
+        <item name="colorPrimary">#88CEC7</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#0F423E</item>
+        <item name="colorOnPrimaryContainer">#D8EFED</item>
+        <item name="colorSecondary">#88CEC7</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#0F423E</item>
+        <item name="colorOnSecondaryContainer">#D8EFED</item>
+        <item name="colorTertiary">#88CEC7</item>
+        <item name="colorTertiaryContainer">#0F423E</item>
+    </style>
+    <!-- Verde -->
+    <style name="Color_7" parent="">
+        <item name="colorPrimary">#98CB9A</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#1B401C</item>
+        <item name="colorOnPrimaryContainer">#DDEEDE</item>
+        <item name="colorSecondary">#98CB9A</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#1B401C</item>
+        <item name="colorOnSecondaryContainer">#DDEEDE</item>
+        <item name="colorTertiary">#98CB9A</item>
+        <item name="colorTertiaryContainer">#1B401C</item>
+    </style>
+    <!-- Lima -->
+    <style name="Color_8" parent="">
+        <item name="colorPrimary">#B7D597</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#32481A</item>
+        <item name="colorOnPrimaryContainer">#E7F1DD</item>
+        <item name="colorSecondary">#B7D597</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#32481A</item>
+        <item name="colorOnSecondaryContainer">#E7F1DD</item>
+        <item name="colorTertiary">#B7D597</item>
+        <item name="colorTertiaryContainer">#32481A</item>
+    </style>
+    <!-- Oliva -->
+    <style name="Color_9" parent="">
+        <item name="colorPrimary">#BAB47F</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#343009</item>
+        <item name="colorOnPrimaryContainer">#E8E7D5</item>
+        <item name="colorSecondary">#BAB47F</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#343009</item>
+        <item name="colorOnSecondaryContainer">#E8E7D5</item>
+        <item name="colorTertiary">#BAB47F</item>
+        <item name="colorTertiaryContainer">#343009</item>
+    </style>
+    <!-- Amarillo -->
+    <style name="Color_10" parent="">
+        <item name="colorPrimary">#FCCF87</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#64430F</item>
+        <item name="colorOnPrimaryContainer">#FEEFD8</item>
+        <item name="colorSecondary">#FCCF87</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#64430F</item>
+        <item name="colorOnSecondaryContainer">#FEEFD8</item>
+        <item name="colorTertiary">#FCCF87</item>
+        <item name="colorTertiaryContainer">#64430F</item>
+    </style>
+    <!-- Ámbar -->
+    <style name="Color_11" parent="">
+        <item name="colorPrimary">#FFD573</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#664800</item>
+        <item name="colorOnPrimaryContainer">#FFF1D1</item>
+        <item name="colorSecondary">#FFD573</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#664800</item>
+        <item name="colorOnSecondaryContainer">#FFF1D1</item>
+        <item name="colorTertiary">#FFD573</item>
+        <item name="colorTertiaryContainer">#664800</item>
+    </style>
+    <!-- Naranja -->
+    <style name="Color_12" parent="">
+        <item name="colorPrimary">#FDC073</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#643800</item>
+        <item name="colorOnPrimaryContainer">#FEEAD1</item>
+        <item name="colorSecondary">#FDC073</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#643800</item>
+        <item name="colorOnSecondaryContainer">#FEEAD1</item>
+        <item name="colorTertiary">#FDC073</item>
+        <item name="colorTertiaryContainer">#643800</item>
+    </style>
+    <!-- Coral -->
+    <style name="Color_13" parent="">
+        <item name="colorPrimary">#FFB098</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#662D1B</item>
+        <item name="colorOnPrimaryContainer">#FFE5DD</item>
+        <item name="colorSecondary">#FFB098</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#662D1B</item>
+        <item name="colorOnSecondaryContainer">#FFE5DD</item>
+        <item name="colorTertiary">#FFB098</item>
+        <item name="colorTertiaryContainer">#662D1B</item>
+    </style>
+    <!-- Rojo -->
+    <style name="Color_14" parent="">
+        <item name="colorPrimary">#F19290</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#5C1715</item>
+        <item name="colorOnPrimaryContainer">#FADBDB</item>
+        <item name="colorSecondary">#F19290</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#5C1715</item>
+        <item name="colorOnSecondaryContainer">#FADBDB</item>
+        <item name="colorTertiary">#F19290</item>
+        <item name="colorTertiaryContainer">#5C1715</item>
+    </style>
+    <!-- Rosa -->
+    <style name="Color_15" parent="">
+        <item name="colorPrimary">#F596B6</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#5E1A31</item>
+        <item name="colorOnPrimaryContainer">#FCDDE7</item>
+        <item name="colorSecondary">#F596B6</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#5E1A31</item>
+        <item name="colorOnSecondaryContainer">#FCDDE7</item>
+        <item name="colorTertiary">#F596B6</item>
+        <item name="colorTertiaryContainer">#5E1A31</item>
+    </style>
+    <!-- Fucsia -->
+    <style name="Color_16" parent="">
+        <item name="colorPrimary">#EA82A8</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#560B26</item>
+        <item name="colorOnPrimaryContainer">#F8D6E2</item>
+        <item name="colorSecondary">#EA82A8</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#560B26</item>
+        <item name="colorOnSecondaryContainer">#F8D6E2</item>
+        <item name="colorTertiary">#EA82A8</item>
+        <item name="colorTertiaryContainer">#560B26</item>
+    </style>
+    <!-- Lavanda -->
+    <style name="Color_17" parent="">
+        <item name="colorPrimary">#C5B3E4</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#3C2F52</item>
+        <item name="colorOnPrimaryContainer">#ECE6F6</item>
+        <item name="colorSecondary">#C5B3E4</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#3C2F52</item>
+        <item name="colorOnSecondaryContainer">#ECE6F6</item>
+        <item name="colorTertiary">#C5B3E4</item>
+        <item name="colorTertiaryContainer">#3C2F52</item>
+    </style>
+    <!-- Café -->
+    <style name="Color_18" parent="">
+        <item name="colorPrimary">#AF9D96</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#2C1E1A</item>
+        <item name="colorOnPrimaryContainer">#E5DFDD</item>
+        <item name="colorSecondary">#AF9D96</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#2C1E1A</item>
+        <item name="colorOnSecondaryContainer">#E5DFDD</item>
+        <item name="colorTertiary">#AF9D96</item>
+        <item name="colorTertiaryContainer">#2C1E1A</item>
+    </style>
+    <!-- Grafito -->
+    <style name="Color_19" parent="">
+        <item name="colorPrimary">#A1AFB6</item>
+        <item name="colorOnPrimary">#1B1B1F</item>
+        <item name="colorPrimaryContainer">#222C31</item>
+        <item name="colorOnPrimaryContainer">#E0E5E7</item>
+        <item name="colorSecondary">#A1AFB6</item>
+        <item name="colorOnSecondary">#1B1B1F</item>
+        <item name="colorSecondaryContainer">#222C31</item>
+        <item name="colorOnSecondaryContainer">#E0E5E7</item>
+        <item name="colorTertiary">#A1AFB6</item>
+        <item name="colorTertiaryContainer">#222C31</item>
+    </style>
+</resources>

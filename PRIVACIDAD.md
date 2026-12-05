@@ -1,0 +1,46 @@
+# Política de privacidad de Kitsu
+
+*Última actualización: 5 de diciembre de 2026*
+
+Kitsu está hecho para respetar tu privacidad. Esta página explica, en palabras sencillas, qué hace la app con tu información.
+
+## Lo que Kitsu NO hace
+
+- No tiene cuentas ni inicio de sesión.
+- No muestra anuncios.
+- No usa rastreadores, estadísticas ni herramientas de análisis.
+- No recopila, vende ni comparte datos personales.
+- No envía tu historial ni tus archivos a ningún servidor de los creadores de Kitsu (no existe tal servidor).
+
+## Lo que se guarda en tu teléfono
+
+- **Tus descargas**, en la carpeta *Descargas/Kitsu* (Videos y Música).
+- **Miniaturas** de tus descargas, en la memoria privada de la app.
+- **Tus ajustes** (color, modo, calidad favorita, interruptores).
+
+Todo esto se queda en tu teléfono. Si desinstalas Kitsu, se borran las miniaturas y los ajustes; tus videos y música permanecen en tu carpeta de Descargas.
+
+## Conexiones a internet
+
+Kitsu solo se conecta a internet para:
+
+- **Descargar el contenido** del sitio cuyo enlace tú pegaste o compartiste (por ejemplo, YouTube o TikTok). Esos sitios tienen sus propias políticas de privacidad.
+- **Actualizar el motor de descarga** (yt-dlp) desde GitHub, como máximo una vez al día.
+
+## Permisos
+
+| Permiso | Para qué se usa |
+| --- | --- |
+| Internet | Descargar contenido y actualizar el motor. |
+| Notificaciones | Mostrar el avance de las descargas y los controles del reproductor. |
+| Fotos, videos y audio | Mostrar en tu biblioteca los archivos que descargaste. |
+| Servicio en primer plano | Seguir descargando o reproduciendo música con la app cerrada. |
+| Estado de la red | Saber si hay Wi-Fi cuando activas "Descargar solo con Wi-Fi". |
+
+## Portapapeles
+
+Si tienes activada la opción **Detectar enlaces copiados**, al abrir Kitsu se revisa si copiaste un enlace para ofrecerte descargarlo. Ese texto no se guarda ni se envía a ningún lado. Puedes desactivarlo en *Opciones → Descargas*.
+
+## Contacto
+
+Si tienes dudas, abre un reporte en el [repositorio de Kitsu](https://github.com/mscripst505-sys/Descargador-videos/issues).

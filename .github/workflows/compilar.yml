@@ -2,6 +2,10 @@ name: Compilar APK
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,8 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descomprimir proyecto
-        run: unzip -o proyecto.zip
+      - name: Leer la versión
+        id: version
+        run: echo "nombre=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
       - name: Preparar llave de firma
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
@@ -35,6 +40,7 @@ jobs:
       - name: Publicar
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Kitsu v1.0.${{ github.run_number }}
+          tag_name: v${{ steps.version.outputs.nombre }}
+          name: Kitsu ${{ steps.version.outputs.nombre }}
+          body_path: NOTAS.md
           files: salida/*.apk

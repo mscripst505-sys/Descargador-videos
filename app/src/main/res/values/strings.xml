@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Kitsu</string>
+    <string name="aviso_uso">Kitsu es una herramienta para descargar contenido al que tienes derecho de acceder. El usuario es el único responsable del uso que le dé y de respetar los derechos de autor y los términos de cada plataforma. Los creadores de Kitsu no se hacen responsables del uso indebido de la aplicación.</string>
+</resources>

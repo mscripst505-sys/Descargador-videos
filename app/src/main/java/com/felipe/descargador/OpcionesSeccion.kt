@@ -1,0 +1,252 @@
+package com.felipe.descargador
+
+import android.content.Context
+import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.net.Uri
+import android.text.format.DateFormat
+import android.text.format.DateUtils
+import android.view.Gravity
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.GridLayout
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.button.MaterialButtonToggleGroup
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.materialswitch.MaterialSwitch
+import java.util.Date
+
+/** Pestaña "Opciones": apariencia, descargas, efectos y acerca de */
+class OpcionesSeccion(
+    private val act: AppCompatActivity,
+    raiz: View,
+    private val alActualizarMotor: () -> Unit
+) {
+    private val prefs = act.getSharedPreferences("ajustes", Context.MODE_PRIVATE)
+    private val grupoModo: MaterialButtonToggleGroup = raiz.findViewById(R.id.grupoModo)
+    private val switchFondo: MaterialSwitch = raiz.findViewById(R.id.switchFondo)
+    private val paleta: GridLayout = raiz.findViewById(R.id.paleta)
+    private val nombreColor: TextView = raiz.findViewById(R.id.nombreColor)
+    private val infoMotor: TextView = raiz.findViewById(R.id.infoMotor)
+    private val version: TextView = raiz.findViewById(R.id.version)
+    private val calidadActual: TextView = raiz.findViewById(R.id.calidadActual)
+
+    private val calidades = listOf(
+        "mejor" to "Mejor disponible",
+        "h2160" to "4K (2160p)",
+        "h1080" to "1080p",
+        "h720" to "720p",
+        "h480" to "480p",
+        "h360" to "360p",
+        "audio" to "Solo audio (MP3)"
+    )
+
+    init {
+        // ---- Apariencia ----
+        grupoModo.check(
+            when (Tema.modo(act)) {
+                "claro" -> R.id.modoClaro
+                "oscuro" -> R.id.modoOscuro
+                else -> R.id.modoSistema
+            }
+        )
+        grupoModo.addOnButtonCheckedListener { _, id, marcado ->
+            if (!marcado) return@addOnButtonCheckedListener
+            val nuevo = when (id) {
+                R.id.modoClaro -> "claro"
+                R.id.modoOscuro -> "oscuro"
+                else -> "sistema"
+            }
+            if (nuevo != Tema.modo(act)) Tema.guardarModo(act, nuevo)
+        }
+        if (Tema.fondoDisponible()) {
+            switchFondo.isChecked = Tema.usaFondo(act)
+            switchFondo.setOnCheckedChangeListener { _, si ->
+                Tema.guardarFondo(act, si)
+                act.recreate()
+            }
+        } else {
+            raiz.findViewById<View>(R.id.filaFondo).visibility = View.GONE
+        }
+        construirPaleta()
+
+        // ---- Descargas ----
+        mostrarCalidad()
+        raiz.findViewById<View>(R.id.filaCalidad).setOnClickListener { elegirCalidad() }
+        enlazarInterruptor(raiz, R.id.filaPortapapeles, R.id.switchPortapapeles, "portapapeles")
+        enlazarInterruptor(raiz, R.id.filaWifi, R.id.switchWifi, "soloWifi", porDefecto = false)
+        enlazarInterruptor(raiz, R.id.filaSubtitulos, R.id.switchSubtitulos, "subtitulos")
+
+        // ---- Efectos ----
+        enlazarInterruptor(raiz, R.id.filaEfectos, R.id.switchEfectos, "efectos") { Efectos.activo = it }
+        enlazarInterruptor(raiz, R.id.filaBienvenida, R.id.switchBienvenida, "bienvenida")
+        enlazarInterruptor(raiz, R.id.filaParticulas, R.id.switchParticulas, "particulas")
+
+        // ---- Acerca de ----
+        raiz.findViewById<MaterialButton>(R.id.btnActualizarAhora).setOnClickListener { alActualizarMotor() }
+        raiz.findViewById<View>(R.id.filaAviso).setOnClickListener {
+            MaterialAlertDialogBuilder(act)
+                .setTitle("Aviso de uso")
+                .setMessage(R.string.aviso_uso)
+                .setPositiveButton("Entendido", null)
+                .show()
+        }
+        raiz.findViewById<View>(R.id.filaLicencia).setOnClickListener {
+            MaterialAlertDialogBuilder(act)
+                .setTitle("Licencia GPL-3.0")
+                .setMessage(
+                    "Kitsu es software libre. Puedes usarlo, estudiarlo, modificarlo y compartirlo. " +
+                        "Si distribuyes una versión modificada, debe publicarse también con licencia GPL-3.0 " +
+                        "y con su código disponible.\n\nKitsu se ofrece sin garantía de ningún tipo."
+                )
+                .setNeutralButton("Ver texto completo") { _, _ ->
+                    try {
+                        act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.gnu.org/licenses/gpl-3.0.html")))
+                    } catch (e: Exception) { }
+                }
+                .setPositiveButton("Cerrar", null)
+                .show()
+        }
+        val repo = "https://github.com/mscripst505-sys/Descargador-videos"
+        raiz.findViewById<View>(R.id.filaPrivacidad).setOnClickListener {
+            MaterialAlertDialogBuilder(act)
+                .setTitle("Política de privacidad")
+                .setMessage(
+                    "Kitsu no recopila ningún dato: no tiene cuentas, anuncios, rastreadores ni estadísticas.\n\n" +
+                        "Tus descargas, miniaturas y ajustes se guardan solo en tu teléfono.\n\n" +
+                        "Kitsu solo se conecta a internet para descargar lo que tú pides y para actualizar " +
+                        "su motor de descarga desde GitHub."
+                )
+                .setNeutralButton("Leer completa") { _, _ -> abrirEnlace("$repo/blob/main/PRIVACIDAD.md") }
+                .setPositiveButton("Cerrar", null)
+                .show()
+        }
+        raiz.findViewById<View>(R.id.filaCreditos).setOnClickListener {
+            MaterialAlertDialogBuilder(act)
+                .setTitle("Créditos")
+                .setMessage(
+                    "Kitsu fue creado por Felipe.\n\n" +
+                        "Hecho con software libre:\n" +
+                        "• yt-dlp: motor de descarga\n" +
+                        "• youtubedl-android: yt-dlp en Android\n" +
+                        "• FFmpeg: unión y conversión de audio y video\n" +
+                        "• AndroidX Media3: reproductor\n" +
+                        "• Material Components: diseño\n\n" +
+                        "Gracias a todas las personas que mantienen estos proyectos."
+                )
+                .setPositiveButton("Cerrar", null)
+                .show()
+        }
+        raiz.findViewById<View>(R.id.filaCodigo).setOnClickListener { abrirEnlace(repo) }
+        raiz.findViewById<View>(R.id.filaReportar).setOnClickListener { abrirEnlace("$repo/issues/new") }
+
+        refrescarMotor()
+        Efectos.aplicarATodo(raiz)
+    }
+
+    private fun enlazarInterruptor(
+        raiz: View, filaId: Int, switchId: Int, clave: String,
+        porDefecto: Boolean = true, alCambiar: (Boolean) -> Unit = {}
+    ) {
+        val sw = raiz.findViewById<MaterialSwitch>(switchId)
+        sw.isChecked = prefs.getBoolean(clave, porDefecto)
+        sw.setOnCheckedChangeListener { _, si ->
+            prefs.edit().putBoolean(clave, si).apply()
+            alCambiar(si)
+        }
+        raiz.findViewById<View>(filaId).setOnClickListener { sw.toggle() }
+    }
+
+    private fun abrirEnlace(url: String) {
+        try {
+            act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (e: Exception) { }
+    }
+
+    private fun mostrarCalidad() {
+        val clave = prefs.getString("calidad", "mejor") ?: "mejor"
+        calidadActual.text = calidades.firstOrNull { it.first == clave }?.second
+            ?: (if (clave.startsWith("h")) "${clave.drop(1)}p" else "Mejor disponible")
+    }
+
+    private fun elegirCalidad() {
+        val clave = prefs.getString("calidad", "mejor") ?: "mejor"
+        val actual = calidades.indexOfFirst { it.first == clave }.coerceAtLeast(0)
+        MaterialAlertDialogBuilder(act)
+            .setTitle("Calidad favorita")
+            .setSingleChoiceItems(calidades.map { it.second }.toTypedArray(), actual) { d, i ->
+                prefs.edit().putString("calidad", calidades[i].first).apply()
+                mostrarCalidad()
+                d.dismiss()
+            }
+            .show()
+    }
+
+    private fun construirPaleta() {
+        val d = act.resources.displayMetrics.density
+        val tam = (40 * d).toInt()
+        val margen = (6 * d).toInt()
+        val actual = if (Tema.usaFondo(act)) -1 else Tema.indiceColor(act)
+        nombreColor.text = if (actual >= 0) "Color: ${Paleta.colores[actual].nombre}"
+        else "Usando los colores de tu fondo de pantalla"
+
+        paleta.removeAllViews()
+        Paleta.colores.forEachIndexed { i, c ->
+            val circulo = FrameLayout(act)
+            circulo.background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.parseColor(c.hex))
+                if (i == actual) setStroke((3 * d).toInt(), Color.WHITE)
+            }
+            circulo.elevation = if (i == actual) 6 * d else 1 * d
+            if (i == actual) {
+                circulo.addView(TextView(act).apply {
+                    text = "✓"
+                    setTextColor(Color.WHITE)
+                    textSize = 18f
+                    gravity = Gravity.CENTER
+                }, FrameLayout.LayoutParams(tam, tam))
+            }
+            circulo.contentDescription = c.nombre
+            circulo.isClickable = true
+            Efectos.rebote(circulo)
+            circulo.setOnClickListener {
+                if (i != actual) {
+                    Tema.guardarColor(act, i)
+                    act.recreate()
+                }
+            }
+            paleta.addView(circulo, GridLayout.LayoutParams().apply {
+                width = tam; height = tam
+                setMargins(margen, margen, margen, margen)
+                columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
+                setGravity(Gravity.CENTER)
+            })
+        }
+    }
+
+    fun refrescarMotor() {
+        val ultima = prefs.getLong("ultimaActualizacion", 0L)
+        val nombreVersion = try {
+            act.packageManager.getPackageInfo(act.packageName, 0).versionName
+        } catch (e: Exception) { "" }
+        if (ultima == 0L) {
+            infoMotor.text = "Se actualiza solo una vez al día"
+            version.text = "Versión $nombreVersion"
+        } else {
+            val cuando = if (DateUtils.isToday(ultima))
+                "hoy " + DateFormat.format("HH:mm", Date(ultima))
+            else DateFormat.format("dd/MM/yyyy HH:mm", Date(ultima)).toString()
+            infoMotor.text = "Actualizado $cuando"
+            val alDia = System.currentTimeMillis() - ultima < 24L * 60 * 60 * 1000
+            version.text = "Versión $nombreVersion · " + if (alDia) "Motor al día" else "Motor por actualizar"
+        }
+    }
+
+    fun mostrarEstadoMotor(texto: String) {
+        infoMotor.text = texto
+    }
+}

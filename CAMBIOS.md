@@ -1,0 +1,35 @@
+# Historial de cambios
+
+## Kitsu 5.1
+- El código fuente se publica en el repositorio con cada versión.
+- Nueva política de privacidad.
+- Opciones → Acerca de: créditos, código fuente, reportar un problema y privacidad.
+- Las versiones en GitHub llevan el número real de la app.
+
+## Kitsu 5.0
+- Descargar solo con Wi-Fi.
+- Videos y música en carpetas separadas (Descargas/Kitsu/Videos y Música) y filtro por tipo.
+- Subtítulos en español incluidos en el video.
+- Reproductor integrado; la música sigue sonando en segundo plano.
+- Pantalla de bienvenida animada.
+- Firma con llave privada.
+
+## Kitsu 4.x
+- Rediseño de Inicio, Mis descargas y Opciones.
+- Peso estimado de cada calidad.
+- Detección de enlaces copiados.
+- Listas de reproducción completas y MP3 con portada y artista.
+- Selección múltiple, orden y espacio libre en el historial.
+- Aviso de uso.
+- Barra inferior, buscador con filtros de fecha, 20 colores y modo claro/oscuro.
+- El motor se actualiza solo, también después de instalar una versión nueva.
+
+## Kitsu 3.0
+- Descargas en segundo plano con notificación y cola.
+- Miniaturas, calidad favorita y compartir.
+
+## Kitsu 2.0
+- Historial de descargas, botón de cancelar y actualización automática del motor.
+
+## Kitsu 1.0
+- Primera versión: pegar enlace, elegir calidad y descargar.
