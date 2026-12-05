@@ -1,7 +1,7 @@
-## NeonFox 5.5
+## NeonFox 5.6
 
-- **Descarga rápida al compartir:** en TikTok, Instagram, Facebook, X o cualquier app, toca **Compartir → NeonFox**. Aparece una hoja a media pantalla con dos opciones: **Video** o **Solo audio**. Eliges, la descarga empieza en segundo plano y tú sigues donde estabas.
-- **Abre tus redes desde NeonFox:** los recuadros de TikTok, YouTube, Instagram, Facebook y X en Inicio ahora abren la app oficial, con tu sesión de siempre. Si no la tienes instalada, se abre su página web.
-- Las listas de reproducción y los varios enlaces a la vez siguen abriéndose dentro de NeonFox, con sus propias ventanas.
+- **Agrega tus propios sitios:** en Inicio, junto a TikTok, Instagram y los demás, ahora hay un recuadro **"＋ Agregar sitio"**. Escribe un nombre y la dirección (por ejemplo, *Pinterest* y *pinterest.com*) y se crea su propio acceso directo.
+- Al tocarlo se abre la app de ese sitio o tu navegador. Desde ahí, **Compartir → NeonFox** y eliges Video o Solo audio, igual que con las demás redes.
+- **Mantén presionado** uno de tus sitios para editarlo o borrarlo. Puedes guardar hasta 12.
 
-**Instalar:** descarga **NeonFox-arm64.apk** (o **NeonFox-armv7.apk** si tu celular es antiguo), o entra a la página https://mscripst505-sys.github.io/Descargador-videos/. Se instala encima de la versión anterior.
+**Instalar:** entra a https://mscripst505-sys.github.io/Descargador-videos/ o descarga **NeonFox-arm64.apk** (o **NeonFox-armv7.apk** si tu celular es antiguo). Se instala encima de la versión anterior.

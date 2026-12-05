@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## NeonFox 5.6
+- Sitios propios: agrega tus propios accesos directos en Inicio con "＋ Agregar sitio" (nombre y dirección). Mantén presionado uno para editarlo o borrarlo.
+
 ## NeonFox 5.5
 - Descarga rápida al compartir: comparte una publicación con NeonFox y aparece una hoja a media pantalla, encima de la otra app, para elegir "Video" o "Solo audio".
 - Los recuadros de TikTok, YouTube, Instagram, Facebook y X ahora abren la app oficial (o su página web si no está instalada).

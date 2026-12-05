@@ -367,6 +367,88 @@ class MainActivity : AppCompatActivity() {
         for ((id, paquetes, web) in redes) {
             findViewById<View>(id)?.setOnClickListener { abrirRed(paquetes, web) }
         }
+        construirSitios()
+    }
+
+    // ---------- Sitios propios del usuario ----------
+
+    private fun leerSitios() = Sitios.deJson(prefs.getString("sitios", null))
+
+    private fun guardarSitios(lista: List<Sitio>) {
+        prefs.edit().putString("sitios", Sitios.aJson(lista)).apply()
+        construirSitios()
+    }
+
+    /** Pone los recuadros propios y el de "＋ Agregar sitio" antes de "y más de 1000 sitios" */
+    private fun construirSitios() {
+        val grupo = findViewById<com.google.android.material.chip.ChipGroup>(R.id.grupoRedes) ?: return
+        val mas = findViewById<View>(R.id.chipMas)
+        for (i in grupo.childCount - 1 downTo 0) {
+            val v = grupo.getChildAt(i)
+            if (v.tag == "sitio") grupo.removeViewAt(i)
+        }
+        fun nuevoChip(texto: String): com.google.android.material.chip.Chip {
+            val c = layoutInflater.inflate(R.layout.chip_sitio, grupo, false) as com.google.android.material.chip.Chip
+            c.text = texto
+            c.tag = "sitio"
+            grupo.addView(c, grupo.indexOfChild(mas).coerceAtLeast(0))
+            return c
+        }
+        val lista = leerSitios()
+        lista.forEachIndexed { i, sitio ->
+            nuevoChip(sitio.nombre).apply {
+                setOnClickListener { abrirRed(emptyList(), sitio.url) }
+                setOnLongClickListener { opcionesSitio(i); true }
+            }
+        }
+        if (lista.size < Sitios.MAXIMO) {
+            nuevoChip("＋ Agregar sitio").setOnClickListener { editarSitio(null) }
+        }
+    }
+
+    private fun opcionesSitio(i: Int) {
+        val sitio = leerSitios().getOrNull(i) ?: return
+        MaterialAlertDialogBuilder(this)
+            .setTitle(sitio.nombre)
+            .setMessage(sitio.url)
+            .setPositiveButton("Editar") { _, _ -> editarSitio(i) }
+            .setNegativeButton("Borrar") { _, _ ->
+                guardarSitios(leerSitios().filterIndexed { j, _ -> j != i })
+                estado.text = "Se borró \"${sitio.nombre}\"."
+            }
+            .setNeutralButton("Cancelar", null)
+            .show()
+    }
+
+    /** Agregar (i = null) o editar un sitio propio */
+    private fun editarSitio(i: Int?) {
+        val actual = i?.let { leerSitios().getOrNull(it) }
+        val vista = layoutInflater.inflate(R.layout.dialogo_sitio, null)
+        val nombre = vista.findViewById<android.widget.EditText>(R.id.nombreSitio)
+        val direccion = vista.findViewById<android.widget.EditText>(R.id.direccionSitio)
+        val campoNombre = vista.findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.campoNombreSitio)
+        val campoDireccion = vista.findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.campoDireccionSitio)
+        actual?.let { nombre.setText(it.nombre); direccion.setText(it.url) }
+
+        val dialogo = MaterialAlertDialogBuilder(this)
+            .setTitle(if (actual == null) "Agregar sitio" else "Editar sitio")
+            .setView(vista)
+            .setPositiveButton("Guardar", null)
+            .setNegativeButton("Cancelar", null)
+            .show()
+        // Se valida antes de cerrar para poder mostrar el error en el campo
+        dialogo.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val n = nombre.text?.toString()?.trim().orEmpty()
+            val u = Enlaces.normalizarSitio(direccion.text?.toString())
+            campoNombre.error = if (n.isEmpty()) "Escribe un nombre" else null
+            campoDireccion.error = if (u == null) "Escribe una dirección válida, como pinterest.com" else null
+            if (n.isEmpty() || u == null) return@setOnClickListener
+            val lista = leerSitios().toMutableList()
+            if (i != null && i < lista.size) lista[i] = Sitio(n, u) else lista.add(Sitio(n, u))
+            guardarSitios(lista)
+            estado.text = if (actual == null) "Listo: \"$n\" ya está en tus sitios. Mantenlo presionado para editarlo." else "Se guardaron los cambios."
+            dialogo.dismiss()
+        }
     }
 
     private fun abrirRed(paquetes: List<String>, web: String) {
