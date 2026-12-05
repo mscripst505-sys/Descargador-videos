@@ -21,7 +21,9 @@
 - **Descarga desde más de 1000 sitios:** TikTok, YouTube, Instagram, Facebook, X y muchos más.
 - **Elige la calidad** y ve cuánto pesará cada opción antes de descargar.
 - **Música en MP3** con portada, título y artista incluidos.
-- **Listas de reproducción completas** y cola de descargas.
+- **Listas de reproducción completas**, cola de descargas y **varios enlaces a la vez**.
+- **Saltar patrocinios** en YouTube (opcional) y capítulos incluidos en el video.
+- **Aviso de archivos pesados** antes de descargar.
 - **Descargas en segundo plano:** puedes salir de la app y seguir el avance en la notificación.
 - **Solo con Wi-Fi** (opcional), para no gastar tus datos móviles.
 - **Subtítulos en español** incluidos en el video cuando existen.

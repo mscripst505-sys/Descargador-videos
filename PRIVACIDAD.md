@@ -1,6 +1,6 @@
 # Política de privacidad de Kitsu
 
-*Última actualización: 5 de diciembre de 2026*
+*Última actualización: 5 de diciembre de 2026 (versión 5.3)*
 
 Kitsu está hecho para respetar tu privacidad. Esta página explica, en palabras sencillas, qué hace la app con tu información.
 
@@ -26,6 +26,7 @@ Kitsu solo se conecta a internet para:
 
 - **Descargar el contenido** del sitio cuyo enlace tú pegaste o compartiste (por ejemplo, YouTube o TikTok). Esos sitios tienen sus propias políticas de privacidad.
 - **Actualizar el motor de descarga** (yt-dlp) desde GitHub, como máximo una vez al día.
+- **Saltar patrocinios** (solo si activas esta opción): al descargar de YouTube, Kitsu consulta el servicio público y anónimo [SponsorBlock](https://sponsor.ajay.app) para saber qué segmentos quitar. Solo se envía un fragmento del identificador del video, nunca datos tuyos.
 
 ## Permisos
 

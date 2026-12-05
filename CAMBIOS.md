@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## Kitsu 5.3
+- Pega o comparte varios enlaces a la vez y se agregan todos a la cola.
+- Saltar patrocinios en YouTube con SponsorBlock (opcional).
+- Los videos conservan sus capítulos.
+- Aviso antes de descargar archivos pesados, con límite configurable.
+- En descargas por lote, la cola muestra el título real al terminar.
+
 ## Kitsu 5.2
 - La cola de descargas se guarda: si Android cierra la app, las descargas se retoman al abrirla.
 - Botón Reintentar en descargas fallidas o canceladas.

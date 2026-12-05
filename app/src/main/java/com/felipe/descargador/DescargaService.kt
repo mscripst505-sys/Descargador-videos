@@ -152,12 +152,15 @@ class DescargaService : Service() {
                 return
             }
             MediaScannerConnection.scanFile(this, nuevos.toTypedArray(), null, null)
+            // El título real sale del archivo descargado (útil en descargas por lote)
+            val titulo = nuevos.map { File(it) }.firstOrNull { Archivos.esMedia(it) }
+                ?.let { Archivos.nombreBonito(it) } ?: t.titulo
             Cola.actualizar(t.id) {
                 if (it.estado == Estado.DESCARGANDO)
-                    it.copy(estado = Estado.LISTO, progreso = 100, mensaje = "Descargado")
+                    it.copy(estado = Estado.LISTO, progreso = 100, mensaje = "Descargado", titulo = titulo)
                 else it
             }
-            avisoTerminado("Descarga lista", t.titulo)
+            avisoTerminado("Descarga lista", titulo)
         } catch (e: Exception) {
             Archivos.limpiarTemporales()
             guardarMiniaturas(carpeta, antes)

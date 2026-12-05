@@ -79,6 +79,9 @@ class OpcionesSeccion(
         enlazarInterruptor(raiz, R.id.filaPortapapeles, R.id.switchPortapapeles, "portapapeles")
         enlazarInterruptor(raiz, R.id.filaWifi, R.id.switchWifi, "soloWifi", porDefecto = false)
         enlazarInterruptor(raiz, R.id.filaSubtitulos, R.id.switchSubtitulos, "subtitulos")
+        enlazarInterruptor(raiz, R.id.filaPatrocinios, R.id.switchPatrocinios, "patrocinios", porDefecto = false)
+        mostrarLimite()
+        raiz.findViewById<View>(R.id.filaLimite).setOnClickListener { elegirLimite() }
 
         // ---- Efectos ----
         enlazarInterruptor(raiz, R.id.filaEfectos, R.id.switchEfectos, "efectos") { Efectos.activo = it }
@@ -164,6 +167,28 @@ class OpcionesSeccion(
         try {
             act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         } catch (e: Exception) { }
+    }
+
+    private val limites = listOf(0L to "Nunca avisar", 100L to "100 MB", 250L to "250 MB",
+        500L to "500 MB", 1024L to "1 GB", 2048L to "2 GB")
+
+    private fun mostrarLimite() {
+        val mb = prefs.getLong("limiteAviso", 500L)
+        act.findViewById<TextView>(R.id.limiteActual).text =
+            limites.firstOrNull { it.first == mb }?.second ?: "$mb MB"
+    }
+
+    private fun elegirLimite() {
+        val mb = prefs.getLong("limiteAviso", 500L)
+        val actual = limites.indexOfFirst { it.first == mb }.coerceAtLeast(0)
+        MaterialAlertDialogBuilder(act)
+            .setTitle("Avisar si un archivo pesa más de")
+            .setSingleChoiceItems(limites.map { it.second }.toTypedArray(), actual) { d, i ->
+                prefs.edit().putLong("limiteAviso", limites[i].first).apply()
+                mostrarLimite()
+                d.dismiss()
+            }
+            .show()
     }
 
     private fun mostrarCalidad() {

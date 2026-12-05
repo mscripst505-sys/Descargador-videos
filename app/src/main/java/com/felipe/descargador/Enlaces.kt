@@ -1,0 +1,23 @@
+package com.felipe.descargador
+
+/** Utilidades para encontrar y mostrar enlaces */
+object Enlaces {
+
+    private val patron = Regex("https?://[^\\s<>\"']+")
+
+    /** Todos los enlaces distintos que haya en un texto, en orden */
+    fun extraer(texto: String?): List<String> {
+        if (texto.isNullOrBlank()) return emptyList()
+        return patron.findAll(texto)
+            .map { it.value.trimEnd('.', ',', ';', ')', ']', '!', '?') }
+            .filter { it.length > 10 }
+            .distinct()
+            .toList()
+    }
+
+    /** Versión corta y legible de un enlace: "youtube.com/watch?v=abc…" */
+    fun corto(url: String, max: Int = 45): String {
+        val sinProtocolo = url.substringAfter("://").removePrefix("www.").removePrefix("m.")
+        return if (sinProtocolo.length > max) sinProtocolo.take(max - 1) + "…" else sinProtocolo
+    }
+}

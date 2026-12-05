@@ -1,8 +1,8 @@
-## Novedades de Kitsu 5.2
+## Novedades de Kitsu 5.3
 
-- **Tus descargas ya no se pierden:** si Android cierra Kitsu o reinicias el teléfono, la cola se retoma al abrir la app.
-- **Botón Reintentar** en las descargas que fallaron o cancelaste.
-- **Errores en español claro**, por ejemplo "Este video es privado" o "No hay conexión a internet".
-- Correcciones internas y pruebas automáticas antes de cada versión.
+- **Varios enlaces a la vez:** pega o comparte una lista de enlaces y Kitsu los agrega todos a la cola con tu calidad favorita.
+- **Saltar patrocinios (YouTube):** quita los anuncios dentro de los videos y, en música, las intros y partes habladas. Actívalo en Opciones → Descargas.
+- **Capítulos:** los videos que los tienen los conservan.
+- **Aviso de archivos pesados:** Kitsu te pregunta antes de bajar algo muy grande. Elige el límite en Opciones.
 
 **Instalar:** descarga **Kitsu-arm64.apk** (o **Kitsu-armv7.apk** si tu celular es antiguo). Se instala encima de la versión anterior.

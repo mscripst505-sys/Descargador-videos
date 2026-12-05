@@ -4,27 +4,34 @@ package com.felipe.descargador
 object Formatos {
 
     /** Video MP4 con la altura máxima indicada (null = la mejor disponible) */
-    fun video(altura: Int?, subtitulos: Boolean): List<String> {
+    fun video(altura: Int?, subtitulos: Boolean, sinPatrocinios: Boolean = false): List<String> {
         val f = if (altura == null) "bv*+ba/b"
         else "bv*[height<=$altura]+ba/b[height<=$altura]/b"
-        val base = listOf("-f", f, "--merge-output-format", "mp4", "--no-playlist")
+        val a = mutableListOf("-f", f, "--merge-output-format", "mp4", "--no-playlist", "--embed-chapters")
         // Subtítulos en español (solo los que subió el autor), incrustados en el MP4
-        return if (subtitulos) base + listOf("--write-subs", "--sub-langs", "es.*,es", "--embed-subs")
-        else base
+        if (subtitulos) a += listOf("--write-subs", "--sub-langs", "es.*,es", "--embed-subs")
+        // SponsorBlock: quita segmentos patrocinados (solo YouTube)
+        if (sinPatrocinios) a += listOf("--sponsorblock-remove", "sponsor,selfpromo,interaction")
+        return a
     }
 
     /** MP3 con portada, título y artista incrustados */
-    fun audio(): List<String> = listOf(
-        "-f", "ba/b", "-x", "--audio-format", "mp3", "--audio-quality", "0",
-        "--embed-thumbnail", "--convert-thumbnails", "jpg",
-        "--embed-metadata", "--no-playlist"
-    )
+    fun audio(sinPatrocinios: Boolean = false): List<String> {
+        val a = mutableListOf(
+            "-f", "ba/b", "-x", "--audio-format", "mp3", "--audio-quality", "0",
+            "--embed-thumbnail", "--convert-thumbnails", "jpg",
+            "--embed-metadata", "--no-playlist"
+        )
+        // En música, también quita intros, partes habladas y segmentos sin música
+        if (sinPatrocinios) a += listOf("--sponsorblock-remove", "sponsor,selfpromo,interaction,intro,outro,music_offtopic")
+        return a
+    }
 
     /** Argumentos a partir de la clave de calidad guardada ("mejor", "h720", "audio"…) */
-    fun deClave(clave: String, subtitulos: Boolean): List<String> = when {
-        clave == "audio" -> audio()
-        clave.startsWith("h") -> video(clave.drop(1).toIntOrNull(), subtitulos)
-        else -> video(null, subtitulos)
+    fun deClave(clave: String, subtitulos: Boolean, sinPatrocinios: Boolean = false): List<String> = when {
+        clave == "audio" -> audio(sinPatrocinios)
+        clave.startsWith("h") -> video(clave.drop(1).toIntOrNull(), subtitulos, sinPatrocinios)
+        else -> video(null, subtitulos, sinPatrocinios)
     }
 
     fun esSoloAudio(args: List<String>) = args.contains("-x")

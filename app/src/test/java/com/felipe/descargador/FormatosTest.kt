@@ -25,4 +25,11 @@ class FormatosTest {
         assertTrue(Formatos.deClave("h480", false).any { it.contains("height<=480") })
         assertFalse(Formatos.esSoloAudio(Formatos.deClave("mejor", false)))
     }
+
+    @Test fun capitulosYPatrocinios() {
+        assertTrue(Formatos.video(null, false).contains("--embed-chapters"))
+        assertFalse(Formatos.video(null, false).contains("--sponsorblock-remove"))
+        assertTrue(Formatos.video(null, false, sinPatrocinios = true).contains("--sponsorblock-remove"))
+        assertTrue(Formatos.audio(sinPatrocinios = true).any { it.contains("music_offtopic") })
+    }
 }

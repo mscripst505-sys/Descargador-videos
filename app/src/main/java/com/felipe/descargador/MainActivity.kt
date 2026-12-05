@@ -48,7 +48,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** Opción de calidad: texto visible, clave para recordarla y argumentos para yt-dlp */
-    private data class Opcion(val texto: String, val clave: String, val altura: Int, val args: List<String>) {
+    private data class Opcion(
+        val texto: String, val clave: String, val altura: Int, val args: List<String>, val bytes: Long = 0L
+    ) {
         override fun toString() = texto
     }
 
@@ -105,10 +107,7 @@ class MainActivity : AppCompatActivity() {
             .setEndIconOnClickListener { pegar() }
         findViewById<Button>(R.id.btnVerTodo).setOnClickListener { navegacion.selectedItemId = R.id.nav_buscar }
         btnBuscar.setOnClickListener { buscarCalidades() }
-        btnDescargar.setOnClickListener {
-            lanzarParticulas(it)
-            agregarALaCola()
-        }
+        btnDescargar.setOnClickListener { agregarALaCola(it) }
         findViewById<Button>(R.id.btnLimpiar).setOnClickListener { Cola.limpiarTerminadas() }
 
         navegacion.setOnItemSelectedListener { item ->
@@ -198,19 +197,23 @@ class MainActivity : AppCompatActivity() {
             }
             cm.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()
         } catch (e: Exception) { null }
-        val url = extraerEnlace(texto) ?: return
+        val urls = Enlaces.extraer(texto)
+        val url = urls.firstOrNull() ?: return
+        val juntos = urls.joinToString(" ")
         if (ultimoSugerido == null) ultimoSugerido = prefs.getString("ultimoSugerido", null)
-        if (url == ultimoSugerido || url == enlaceConsultado || url == enlace.text?.toString()) return
-        ultimoSugerido = url
-        prefs.edit().putString("ultimoSugerido", url).apply()
+        if (url == ultimoSugerido || juntos == ultimoSugerido || url == enlaceConsultado || juntos == enlace.text?.toString()) return
+        ultimoSugerido = juntos
+        prefs.edit().putString("ultimoSugerido", juntos).apply()
         // Ventana al centro: así no la tapa el aviso de Android "Kitsu pegó información del portapapeles"
-        val corto = if (url.length > 60) url.take(57) + "…" else url
+        val (titulo, mensaje) = if (urls.size > 1)
+            "¿Descargar estos enlaces?" to "Copiaste ${urls.size} enlaces."
+        else "¿Descargar este enlace?" to "Copiaste un enlace:\n\n${Enlaces.corto(url, 60)}"
         MaterialAlertDialogBuilder(this)
             .setIcon(R.drawable.ic_enlace)
-            .setTitle("¿Descargar este enlace?")
-            .setMessage("Copiaste un enlace:\n\n$corto")
+            .setTitle(titulo)
+            .setMessage(mensaje)
             .setPositiveButton("Descargar") { _, _ ->
-                enlace.setText(url)
+                enlace.setText(juntos)
                 buscarCalidades()
             }
             .setNegativeButton("Ahora no", null)
@@ -342,16 +345,13 @@ class MainActivity : AppCompatActivity() {
 
     // ---------- Entrada del enlace ----------
 
-    private fun extraerEnlace(texto: String?): String? {
-        if (texto == null) return null
-        return Regex("https?://\\S+").find(texto)?.value
-    }
+    private fun extraerEnlace(texto: String?): String? = Enlaces.extraer(texto).firstOrNull()
 
     private fun recibirCompartido(intent: Intent?) {
         if (intent?.action == Intent.ACTION_SEND) {
-            val url = extraerEnlace(intent.getStringExtra(Intent.EXTRA_TEXT))
-            if (url != null) {
-                enlace.setText(url)
+            val urls = Enlaces.extraer(intent.getStringExtra(Intent.EXTRA_TEXT))
+            if (urls.isNotEmpty()) {
+                enlace.setText(urls.joinToString(" "))
                 buscarCalidades()
             }
             intent.action = null
@@ -361,9 +361,9 @@ class MainActivity : AppCompatActivity() {
     private fun pegar() {
         val cm = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
         val texto = cm.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()
-        val url = extraerEnlace(texto)
-        if (url != null) {
-            enlace.setText(url)
+        val urls = Enlaces.extraer(texto)
+        if (urls.isNotEmpty()) {
+            enlace.setText(urls.joinToString(" "))
             buscarCalidades()
         } else {
             estado.text = "No hay ningún enlace copiado."
@@ -381,7 +381,32 @@ class MainActivity : AppCompatActivity() {
         }
         panelVideo.visibility = View.GONE
         ultimoSugerido = url
+        val todos = Enlaces.extraer(enlace.text?.toString())
+        if (todos.size > 1) { confirmarLote(todos); return }
         if (pareceLista(url)) revisarLista(url) else consultarVideo(url)
+    }
+
+    // ---------- Varios enlaces a la vez ----------
+
+    private fun confirmarLote(urls: List<String>) {
+        val clave = prefs.getString("calidad", "mejor") ?: "mejor"
+        val muestra = urls.take(5).joinToString("\n") { "• " + Enlaces.corto(it) } +
+            if (urls.size > 5) "\n… y ${urls.size - 5} más" else ""
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Encontré ${urls.size} enlaces")
+            .setMessage("Se descargarán con tu calidad favorita: ${nombreCalidad(clave)}.\n\n$muestra")
+            .setPositiveButton("Descargar todos") { _, _ ->
+                val args = argsDeClave(clave)
+                urls.forEach { u ->
+                    Cola.agregar(Tarea(id = Cola.nuevoId(), url = u, titulo = Enlaces.corto(u), args = args))
+                }
+                DescargaService.iniciar(this)
+                lanzarParticulas(btnBuscar)
+                enlace.setText("")
+                estado.text = "Se agregaron ${urls.size} enlaces a la cola."
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
     }
 
     // ---------- Listas de reproducción ----------
@@ -431,7 +456,8 @@ class MainActivity : AppCompatActivity() {
         else -> "la mejor disponible"
     }
 
-    private fun argsDeClave(clave: String) = Formatos.deClave(clave, prefs.getBoolean("subtitulos", true))
+    private fun argsDeClave(clave: String) =
+        Formatos.deClave(clave, prefs.getBoolean("subtitulos", true), prefs.getBoolean("patrocinios", false))
 
     private fun agregarLista(entradas: List<Entrada>, clave: String) {
         val args = argsDeClave(clave)
@@ -473,13 +499,14 @@ class MainActivity : AppCompatActivity() {
                     if (bytes > 0) "$texto · ~${Archivos.tamano(bytes)}" else texto
 
                 val opciones = mutableListOf(
-                    Opcion(conPeso("Mejor calidad disponible", alturas.firstOrNull()?.let { pesoVideo(it) } ?: 0L),
-                        "mejor", Int.MAX_VALUE, argsVideo(null))
+                    alturas.firstOrNull()?.let { pesoVideo(it) }.let { b ->
+                        Opcion(conPeso("Mejor calidad disponible", b ?: 0L), "mejor", Int.MAX_VALUE, argsVideo(null), b ?: 0L)
+                    }
                 )
-                alturas.forEach { h -> opciones.add(Opcion(conPeso("Video ${h}p", pesoVideo(h)), "h$h", h, argsVideo(h))) }
+                alturas.forEach { h -> pesoVideo(h).let { b -> opciones.add(Opcion(conPeso("Video ${h}p", b), "h$h", h, argsVideo(h), b)) } }
                 // MP3 a máxima calidad ≈ 256 kbps
                 val pesoMp3 = if (duracion > 0) (256_000 / 8 * duracion).toLong() else 0L
-                opciones.add(Opcion(conPeso("Solo audio (MP3)", pesoMp3), "audio", -1, argsAudio()))
+                opciones.add(Opcion(conPeso("Solo audio (MP3)", pesoMp3), "audio", -1, argsAudio(), pesoMp3))
 
                 calidades.adapter = ArrayAdapter(
                     this@MainActivity, android.R.layout.simple_spinner_dropdown_item, opciones
@@ -539,15 +566,35 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun argsVideo(altura: Int?) = Formatos.video(altura, prefs.getBoolean("subtitulos", true))
+    private fun argsVideo(altura: Int?) =
+        Formatos.video(altura, prefs.getBoolean("subtitulos", true), prefs.getBoolean("patrocinios", false))
 
-    private fun argsAudio() = Formatos.audio()
+    private fun argsAudio() = Formatos.audio(prefs.getBoolean("patrocinios", false))
 
     // ---------- Cola ----------
 
-    private fun agregarALaCola() {
-        val url = enlaceConsultado ?: return
+    private fun agregarALaCola(boton: View) {
         val opcion = calidades.selectedItem as? Opcion ?: return
+        // Aviso de archivos pesados (el límite se elige en Opciones; 0 = nunca avisar)
+        val limiteMb = prefs.getLong("limiteAviso", 500L)
+        if (limiteMb > 0 && opcion.bytes > limiteMb * 1024 * 1024) {
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Archivo pesado")
+                .setMessage(
+                    "Este archivo pesará aproximadamente ${Archivos.tamano(opcion.bytes)}.\n\n" +
+                        "Asegúrate de tener espacio y, de preferencia, Wi-Fi. ¿Descargar de todas formas?"
+                )
+                .setPositiveButton("Descargar") { _, _ -> confirmarDescarga(boton, opcion) }
+                .setNegativeButton("Elegir otra calidad", null)
+                .show()
+        } else {
+            confirmarDescarga(boton, opcion)
+        }
+    }
+
+    private fun confirmarDescarga(boton: View, opcion: Opcion) {
+        val url = enlaceConsultado ?: return
+        lanzarParticulas(boton)
         prefs.edit().putString("calidad", opcion.clave).apply()
 
         Cola.agregar(
