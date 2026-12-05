@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## Kitsu 5.2
+- La cola de descargas se guarda: si Android cierra la app, las descargas se retoman al abrirla.
+- Botón Reintentar en descargas fallidas o canceladas.
+- Mensajes de error claros en español.
+- Si cancelas justo cuando una descarga termina, se respeta la cancelación.
+- Pruebas automáticas antes de publicar cada versión.
+
 ## Kitsu 5.1
 - El código fuente se publica en el repositorio con cada versión.
 - Nueva política de privacidad.

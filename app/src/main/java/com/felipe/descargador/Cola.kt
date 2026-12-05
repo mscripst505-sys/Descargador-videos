@@ -40,4 +40,14 @@ object Cola {
     fun hayActivas(): Boolean = _tareas.value.any { it.activa }
 
     fun limpiarTerminadas() = _tareas.update { lista -> lista.filter { it.activa } }
+
+    /** Vuelve a poner en la cola una descarga que falló o se canceló */
+    fun reintentar(id: String) = actualizar(id) {
+        if (it.estado == Estado.ERROR || it.estado == Estado.CANCELADO)
+            it.copy(estado = Estado.EN_ESPERA, progreso = 0, mensaje = "")
+        else it
+    }
+
+    /** Carga la cola guardada (solo si todavía no hay nada en memoria) */
+    fun restaurar(tareas: List<Tarea>) = _tareas.update { actual -> if (actual.isEmpty()) tareas else actual }
 }

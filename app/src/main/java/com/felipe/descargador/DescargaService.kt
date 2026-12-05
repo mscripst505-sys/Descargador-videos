@@ -112,7 +112,7 @@ class DescargaService : Service() {
         Cola.actualizar(t.id) { it.copy(estado = Estado.DESCARGANDO, progreso = 0, mensaje = "Iniciando…") }
         mostrarProgreso(t.titulo, 0, true, t.id, forzar = true)
 
-        val carpeta = Archivos.carpetaPara(t.args.contains("-x"))
+        val carpeta = Archivos.carpetaPara(Formatos.esSoloAudio(t.args))
         carpeta.mkdirs()
         val antes = carpeta.listFiles()?.map { it.name }?.toSet() ?: emptySet()
 
@@ -146,8 +146,17 @@ class DescargaService : Service() {
                 mostrarProgreso(t.titulo, if (p >= 0) p else 0, p < 0, t.id)
             }
             val nuevos = guardarMiniaturas(carpeta, antes)
+            // Si la cancelaste justo cuando terminaba, se respeta la cancelación
+            if (Cola.buscar(t.id)?.estado == Estado.CANCELADO) {
+                nuevos.forEach { File(it).delete() }
+                return
+            }
             MediaScannerConnection.scanFile(this, nuevos.toTypedArray(), null, null)
-            Cola.actualizar(t.id) { it.copy(estado = Estado.LISTO, progreso = 100, mensaje = "Descargado") }
+            Cola.actualizar(t.id) {
+                if (it.estado == Estado.DESCARGANDO)
+                    it.copy(estado = Estado.LISTO, progreso = 100, mensaje = "Descargado")
+                else it
+            }
             avisoTerminado("Descarga lista", t.titulo)
         } catch (e: Exception) {
             Archivos.limpiarTemporales()
@@ -293,8 +302,4 @@ class DescargaService : Service() {
         if (seg >= 60) "${seg / 60} min ${seg % 60} s" else "$seg s"
 }
 
-fun resumenError(e: Exception): String {
-    val m = e.message ?: e.toString()
-    val linea = m.lines().lastOrNull { it.contains("ERROR") } ?: m.lines().firstOrNull() ?: m
-    return linea.take(300)
-}
+fun resumenError(e: Exception): String = Errores.amigable(e.message ?: e.toString())

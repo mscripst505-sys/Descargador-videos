@@ -128,7 +128,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         pedirPermisos()
-        if (!Cola.hayActivas()) Archivos.limpiarTemporales()
+        // Si quedaron descargas pendientes de antes (Android cerró la app), se retoman
+        if (Cola.hayActivas()) DescargaService.iniciar(this) else Archivos.limpiarTemporales()
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -430,11 +431,7 @@ class MainActivity : AppCompatActivity() {
         else -> "la mejor disponible"
     }
 
-    private fun argsDeClave(clave: String): List<String> = when {
-        clave == "audio" -> argsAudio()
-        clave.startsWith("h") -> argsVideo(clave.drop(1).toIntOrNull())
-        else -> argsVideo(null)
-    }
+    private fun argsDeClave(clave: String) = Formatos.deClave(clave, prefs.getBoolean("subtitulos", true))
 
     private fun agregarLista(entradas: List<Entrada>, clave: String) {
         val args = argsDeClave(clave)
@@ -542,22 +539,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun argsVideo(altura: Int?): List<String> {
-        val f = if (altura == null) "bv*+ba/b"
-        else "bv*[height<=$altura]+ba/b[height<=$altura]/b"
-        val base = listOf("-f", f, "--merge-output-format", "mp4", "--no-playlist")
-        // Subtítulos en español (solo los que subió el autor), incrustados en el MP4
-        return if (prefs.getBoolean("subtitulos", true))
-            base + listOf("--write-subs", "--sub-langs", "es.*,es", "--embed-subs")
-        else base
-    }
+    private fun argsVideo(altura: Int?) = Formatos.video(altura, prefs.getBoolean("subtitulos", true))
 
-    /** MP3 con portada, título y artista incrustados */
-    private fun argsAudio(): List<String> = listOf(
-        "-f", "ba/b", "-x", "--audio-format", "mp3", "--audio-quality", "0",
-        "--embed-thumbnail", "--convert-thumbnails", "jpg",
-        "--embed-metadata", "--no-playlist"
-    )
+    private fun argsAudio() = Formatos.audio()
 
     // ---------- Cola ----------
 
@@ -594,12 +578,20 @@ class MainActivity : AppCompatActivity() {
                 Estado.EN_ESPERA -> "En espera"
                 Estado.DESCARGANDO -> "Descargando · ${t.mensaje}"
                 Estado.LISTO -> "✓ Descargado"
-                Estado.ERROR -> "✗ Error: ${t.mensaje}"
+                Estado.ERROR -> "✗ ${t.mensaje}"
                 Estado.CANCELADO -> "Cancelada"
             }
             val barra = v.findViewById<LinearProgressIndicator>(R.id.colaProgreso)
             barra.visibility = if (t.estado == Estado.DESCARGANDO) View.VISIBLE else View.GONE
             barra.progress = t.progreso
+            val reintentar = v.findViewById<ImageButton>(R.id.colaReintentar)
+            reintentar.visibility =
+                if (t.estado == Estado.ERROR || t.estado == Estado.CANCELADO) View.VISIBLE else View.GONE
+            reintentar.setOnClickListener {
+                Cola.reintentar(t.id)
+                DescargaService.iniciar(this)
+            }
+            Efectos.rebote(reintentar)
             val cancelar = v.findViewById<ImageButton>(R.id.colaCancelar)
             cancelar.visibility = if (t.activa) View.VISIBLE else View.GONE
             cancelar.setOnClickListener { DescargaService.cancelar(t.id) }

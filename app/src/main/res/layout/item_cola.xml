@@ -38,6 +38,15 @@
     </LinearLayout>
 
     <ImageButton
+        android:id="@+id/colaReintentar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Reintentar"
+        android:src="@drawable/ic_reintentar"
+        android:visibility="gone" />
+
+    <ImageButton
         android:id="@+id/colaCancelar"
         android:layout_width="48dp"
         android:layout_height="48dp"
