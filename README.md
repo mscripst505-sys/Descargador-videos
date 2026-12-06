@@ -4,94 +4,103 @@
 
 <h1 align="center">NeonFox</h1>
 
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
 <p align="center">
-  Descarga videos y música sin anuncios, sin suscripciones y sin marcas de agua, solo pegando el enlace.
-  <br><sub>(Antes llamada Kitsu)</sub>
+  Download videos and music with no ads, no subscriptions and no watermarks, just by pasting a link.
+  <br><sub>(Formerly called Kitsu)</sub>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/v/release/mscripst505-sys/Descargador-videos?label=versi%C3%B3n" alt="Versión">
-  <img src="https://img.shields.io/github/license/mscripst505-sys/Descargador-videos?label=licencia" alt="Licencia">
-  <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84" alt="Android 7.0 o superior">
+  <img src="https://img.shields.io/github/v/release/mscripst505-sys/Descargador-videos?label=version" alt="Version">
+  <img src="https://img.shields.io/github/license/mscripst505-sys/Descargador-videos?label=license" alt="License">
+  <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84" alt="Android 7.0 or newer">
 </p>
 
 ---
 
-## Capturas
+## Screenshots
 
 <p align="center">
-  <img src="docs/capturas/inicio.jpg" width="260" alt="Pantalla de inicio con la cola de descargas">
-  <img src="docs/capturas/lista.jpg" width="260" alt="Descargar una lista de reproducción completa">
+  <img src="docs/capturas/inicio.jpg" width="260" alt="Home screen with the download queue">
+  <img src="docs/capturas/lista.jpg" width="260" alt="Downloading a whole playlist">
 </p>
 <p align="center">
-  <img src="docs/capturas/descargas.jpg" width="260" alt="Mis descargas con filtros y espacio libre">
-  <img src="docs/capturas/opciones.jpg" width="260" alt="Opciones con la paleta de 20 colores desplegada">
+  <img src="docs/capturas/descargas.jpg" width="260" alt="My downloads with filters and free space">
+  <img src="docs/capturas/opciones.jpg" width="260" alt="Settings with the 20-color palette open">
 </p>
 <p align="center">
-  <img src="docs/capturas/recientes.jpg" width="260" alt="Inicio con descargas recientes y otro color de tema">
+  <img src="docs/capturas/recientes.jpg" width="260" alt="Home with recent downloads and another color theme">
 </p>
 <p align="center">
-  <img src="docs/capturas/notificacion.jpg" width="420" alt="Descarga en segundo plano desde la notificación">
+  <img src="docs/capturas/notificacion.jpg" width="420" alt="Background download in the notification">
 </p>
 
-## Funciones
+<sub>Screenshots show the app in Spanish; it switches to English automatically when your phone is in English.</sub>
 
-- **Descarga desde más de 1000 sitios:** TikTok, YouTube, Instagram, Facebook, X y muchos más.
-- **Elige la calidad** y ve cuánto pesará cada opción antes de descargar.
-- **Música en MP3** con portada, título y artista incluidos.
-- **Listas de reproducción completas**, cola de descargas y **varios enlaces a la vez**.
-- **Saltar patrocinios** en YouTube (opcional) y capítulos incluidos en el video.
-- **Aviso de archivos pesados** antes de descargar.
-- **Descargas en segundo plano:** puedes salir de la app y seguir el avance en la notificación.
-- **Solo con Wi-Fi** (opcional), para no gastar tus datos móviles.
-- **Subtítulos en español** incluidos en el video cuando existen.
-- **Reproductor integrado:** videos a pantalla completa y música que sigue sonando con la pantalla apagada.
-- **Biblioteca** con miniaturas, buscador, filtros por fecha y tipo, orden y selección múltiple.
-- **Detecta enlaces copiados** y los que compartes desde otras apps.
-- **Personalización:** modo claro u oscuro y 20 colores.
-- **Motor siempre al día:** se actualiza solo para seguir funcionando cuando los sitios cambian.
+## Features
 
-## Instalar
+- **Download from 1000+ sites:** TikTok, YouTube, Instagram, Facebook, X and many more.
+- **Pick the quality** and see how big each option will be before downloading.
+- **Music as MP3** with cover art, title and artist included.
+- **Quick download when sharing:** from any app, Share → NeonFox and choose Video or Audio only in a half-screen sheet.
+- **Shortcuts** to TikTok, Instagram, Facebook, X and **your own sites**, with their icons.
+- **Whole playlists**, a download queue and **several links at once**.
+- **Skip sponsors** on YouTube (optional), with chapters embedded in the video.
+- **Large file warning** before downloading.
+- **Background downloads:** leave the app and follow the progress in the notification.
+- **Wi-Fi only** (optional), to save your mobile data.
+- **Subtitles in your language** embedded in the video when available.
+- **Built-in player:** full-screen videos and music that keeps playing with the screen off.
+- **Library** with thumbnails, search, date and type filters, sorting and multi-select.
+- **Detects copied links** and links shared from other apps.
+- **Make it yours:** light or dark mode and 20 colors.
+- **Always up-to-date engine:** it updates itself to keep working when sites change.
+- **In-app updates:** NeonFox tells you when a new version is out and installs it over the old one.
+- **English and Spanish**, following your phone's language or the one you choose.
 
-**Página de descarga:** https://mscripst505-sys.github.io/Descargador-videos/
+## Install
 
-1. Ve a [**Releases**](https://github.com/mscripst505-sys/Descargador-videos/releases/latest) y descarga **NeonFox-arm64.apk** (sirve en casi todos los celulares actuales; si no instala, usa **NeonFox-armv7.apk**).
-2. Ábrelo. Como NeonFox no viene de la Play Store, Android te pedirá **permitir instalar apps de esta fuente**: acéptalo solo para tu navegador o tu app de archivos.
-3. Si aparece un aviso de Play Protect, toca **Más detalles → Instalar de todas formas**.
+**Download page:** https://mscripst505-sys.github.io/Descargador-videos/
 
-Las actualizaciones se instalan encima de la versión anterior, sin perder nada.
+1. Go to [**Releases**](https://github.com/mscripst505-sys/Descargador-videos/releases/latest) and download **NeonFox-arm64.apk** (works on almost every modern phone; if it won't install, use **NeonFox-armv7.apk**).
+2. Open it. Since NeonFox doesn't come from the Play Store, Android will ask you to **allow installing apps from this source**: allow it only for your browser or file manager.
+3. If a Play Protect warning appears, tap **More details → Install anyway**.
 
-## Privacidad
+Updates install over the previous version without losing anything.
 
-NeonFox **no recopila ningún dato**: no tiene cuentas, anuncios, rastreadores ni estadísticas. Todo se guarda en tu teléfono. Lee la [política de privacidad](PRIVACIDAD.md).
+## Privacy
 
-## ¿Algo no funciona?
+NeonFox **collects no data at all**: no accounts, ads, trackers or analytics. Everything stays on your phone. Read the [privacy policy](PRIVACIDAD.md) (in Spanish).
 
-[Reporta un problema](https://github.com/mscripst505-sys/Descargador-videos/issues/new) indicando el sitio, el enlace (si se puede compartir) y una captura del error. Antes, prueba **Opciones → Motor de descarga → Actualizar**: la mayoría de los fallos se deben a que un sitio cambió.
+## Something not working?
 
-## Cómo está hecho
+[Report a problem](https://github.com/mscripst505-sys/Descargador-videos/issues/new) with the site, the link (if it can be shared) and a screenshot of the error. First, try **Settings → Download engine → Update**: most failures happen because a site changed.
 
-- **Lenguaje:** Kotlin, con vistas XML y Material Design 3.
-- **Motor de descarga:** [yt-dlp](https://github.com/yt-dlp/yt-dlp) mediante [youtubedl-android](https://github.com/yausername/youtubedl-android), con FFmpeg para unir video y audio.
-- **Reproductor:** AndroidX Media3 (ExoPlayer).
-- **Compilación:** GitHub Actions compila y firma cada versión automáticamente (ver `.github/workflows`).
+## How it's made
 
-Para compilar por tu cuenta necesitas JDK 17 y Gradle 8.7:
+- **Language:** Kotlin, with XML views and Material Design 3.
+- **Download engine:** [yt-dlp](https://github.com/yt-dlp/yt-dlp) through [youtubedl-android](https://github.com/yausername/youtubedl-android), with FFmpeg to merge video and audio.
+- **Player:** AndroidX Media3 (ExoPlayer).
+- **Made with AI:** the code was written by Claude (Anthropic) from Felipe's ideas, testing and decisions, working entirely from an Android phone.
+- **Builds:** GitHub Actions builds, tests and signs every version automatically (see `.github/workflows`).
+
+To build it yourself you need JDK 17 and Gradle 8.7:
 
 ```bash
 gradle :app:assembleRelease
 ```
 
-La versión publicada se firma con una llave privada que no forma parte del repositorio.
+Published versions are signed with a private key that is not part of the repository.
 
-## Historial de cambios
+## Changelog
 
-Consulta [CAMBIOS.md](CAMBIOS.md).
+See [CAMBIOS.md](CAMBIOS.md) (in Spanish).
 
-## Aviso de uso
+## Usage notice
 
-NeonFox es una herramienta para descargar contenido al que tienes derecho de acceder. El usuario es el único responsable del uso que le dé y de respetar los derechos de autor y los términos de cada plataforma. Los creadores de NeonFox no se hacen responsables del uso indebido de la aplicación.
+NeonFox is a tool for downloading content you have the right to access. Users are solely responsible for how they use it and for respecting copyright and each platform's terms. The creators of NeonFox are not responsible for misuse of the app.
 
-## Licencia
+## License
 
-NeonFox es software libre bajo la licencia [GPL-3.0](LICENSE).
+NeonFox is free software under the [GPL-3.0](LICENSE) license.

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeonFox · Descarga videos y música sin anuncios</title>
-<meta name="description" content="NeonFox es una app gratuita para Android que descarga videos y música pegando un enlace. Sin anuncios, sin suscripciones y sin marcas de agua.">
-<meta property="og:title" content="NeonFox · Descarga videos y música sin anuncios">
-<meta property="og:description" content="App gratuita para Android. Pega un enlace y descarga. Sin anuncios, sin suscripciones, sin marcas de agua.">
+<title>NeonFox · Download videos and music, no ads</title>
+<meta name="description" content="NeonFox is a free Android app that downloads videos and music from a link. No ads, no subscriptions, no watermarks.">
+<meta property="og:title" content="NeonFox · Download videos and music, no ads">
+<meta property="og:description" content="Free Android app. Paste a link and download. No ads, no subscriptions, no watermarks.">
 <meta property="og:image" content="https://mscripst505-sys.github.io/Descargador-videos/logo.png">
 <meta name="theme-color" content="#0b0f0c">
 <link rel="icon" href="logo.png">
@@ -130,109 +130,201 @@
     padding: 32px 0 48px; border-top: 1px solid var(--borde); margin-top: 24px;
   }
   footer a { color: var(--suave); }
+
+  .idioma {
+    position: absolute; top: 16px; right: 16px; z-index: 2;
+    display: flex; border: 1px solid var(--borde); border-radius: 999px; overflow: hidden;
+    background: var(--tarjeta);
+  }
+  .idioma button {
+    background: none; border: 0; color: var(--suave); font: inherit; font-size: .85rem;
+    font-weight: 600; padding: 6px 12px; cursor: pointer;
+  }
+  .idioma button.activo { background: var(--neon); color: #03140a; }
 </style>
 </head>
 <body>
 
+<div class="idioma" role="group" aria-label="Language">
+  <button type="button" data-lang="en">EN</button>
+  <button type="button" data-lang="es">ES</button>
+</div>
+
 <header class="portada">
   <div class="contenedor">
-    <img class="logo" src="logo.png" alt="Logo de NeonFox">
+    <img class="logo" src="logo.png" alt="NeonFox logo">
     <h1>Neon<span>Fox</span></h1>
-    <p class="lema">Pega un enlace y descarga tus videos y música. Así de fácil.</p>
+    <p class="lema" data-i18n="lema">Paste a link and download your videos and music. It's that easy.</p>
     <div class="sellos">
-      <span class="sello">🚫 Sin anuncios</span>
-      <span class="sello">💸 Gratis</span>
-      <span class="sello">💧 Sin marcas de agua</span>
-      <span class="sello">🔓 Código abierto</span>
+      <span class="sello" data-i18n="s1">🚫 No ads</span>
+      <span class="sello" data-i18n="s2">💸 Free</span>
+      <span class="sello" data-i18n="s3">💧 No watermarks</span>
+      <span class="sello" data-i18n="s4">🔓 Open source</span>
     </div>
     <a class="boton" id="descargar" href="https://github.com/mscripst505-sys/Descargador-videos/releases/latest/download/NeonFox-arm64.apk">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
-      Descargar para Android
+      <span data-i18n="boton">Download for Android</span>
     </a>
-    <p class="detalle"><span id="version">Última versión</span> · Android 7.0 o superior</p>
-    <p class="detalle">¿Celular muy antiguo? <a href="https://github.com/mscripst505-sys/Descargador-videos/releases/latest/download/NeonFox-armv7.apk">Descarga esta versión</a></p>
+    <p class="detalle"><span id="version" data-i18n="ultima">Latest version</span> · <span data-i18n="android">Android 7.0 or newer</span></p>
+    <p class="detalle"><span data-i18n="antiguo">Very old phone?</span> <a href="https://github.com/mscripst505-sys/Descargador-videos/releases/latest/download/NeonFox-armv7.apk" data-i18n="antiguoEnlace">Get this version</a></p>
   </div>
 </header>
 
 <section>
   <div class="contenedor">
-    <h2>Así se ve</h2>
+    <h2 data-i18n="tSe">See it in action</h2>
     <div class="capturas">
-      <img src="capturas/inicio.jpg" alt="Pantalla de inicio con la cola de descargas" loading="lazy">
-      <img src="capturas/lista.jpg" alt="Descargar una lista de reproducción" loading="lazy">
-      <img src="capturas/descargas.jpg" alt="Mis descargas con filtros" loading="lazy">
-      <img src="capturas/opciones.jpg" alt="Opciones con 20 colores" loading="lazy">
-      <img src="capturas/recientes.jpg" alt="Inicio con descargas recientes" loading="lazy">
+      <img src="capturas/inicio.jpg" alt="Home screen with the download queue" loading="lazy">
+      <img src="capturas/lista.jpg" alt="Downloading a playlist" loading="lazy">
+      <img src="capturas/descargas.jpg" alt="My downloads with filters" loading="lazy">
+      <img src="capturas/opciones.jpg" alt="Settings with 20 colors" loading="lazy">
+      <img src="capturas/recientes.jpg" alt="Home with recent downloads" loading="lazy">
     </div>
   </div>
 </section>
 
 <section>
   <div class="contenedor">
-    <h2>Todo lo que puede hacer</h2>
+    <h2 data-i18n="tFun">Everything it can do</h2>
     <div class="funciones">
-      <div class="funcion"><div class="icono">🌐</div><b>Más de 1000 sitios</b><p>TikTok, Instagram, Facebook, X y muchos más.</p></div>
-      <div class="funcion"><div class="icono">🎚️</div><b>Elige la calidad</b><p>Y mira cuánto pesará antes de descargar.</p></div>
-      <div class="funcion"><div class="icono">🎵</div><b>Música en MP3</b><p>Con portada, título y artista incluidos.</p></div>
-      <div class="funcion"><div class="icono">📋</div><b>Listas completas</b><p>Cola de descargas y varios enlaces a la vez.</p></div>
-      <div class="funcion"><div class="icono">🔔</div><b>En segundo plano</b><p>Sal de la app y sigue el avance en la notificación.</p></div>
-      <div class="funcion"><div class="icono">📶</div><b>Solo con Wi-Fi</b><p>Opcional, para no gastar tus datos.</p></div>
-      <div class="funcion"><div class="icono">▶️</div><b>Reproductor integrado</b><p>La música sigue sonando con la pantalla apagada.</p></div>
-      <div class="funcion"><div class="icono">🎨</div><b>A tu gusto</b><p>Modo claro u oscuro y 20 colores.</p></div>
-      <div class="funcion"><div class="icono">🔄</div><b>Siempre al día</b><p>El motor se actualiza solo cuando los sitios cambian.</p></div>
+      <div class="funcion"><div class="icono">🌐</div><b data-i18n="f1t">1000+ sites</b><p data-i18n="f1">TikTok, Instagram, Facebook, X and many more.</p></div>
+      <div class="funcion"><div class="icono">📤</div><b data-i18n="f2t">Share → NeonFox</b><p data-i18n="f2">From any app, share a post and choose Video or Audio only.</p></div>
+      <div class="funcion"><div class="icono">🎚️</div><b data-i18n="f3t">Pick the quality</b><p data-i18n="f3">And see the file size before downloading.</p></div>
+      <div class="funcion"><div class="icono">🎵</div><b data-i18n="f4t">Music as MP3</b><p data-i18n="f4">With cover art, title and artist included.</p></div>
+      <div class="funcion"><div class="icono">📋</div><b data-i18n="f5t">Whole playlists</b><p data-i18n="f5">A download queue and several links at once.</p></div>
+      <div class="funcion"><div class="icono">🔔</div><b data-i18n="f6t">In the background</b><p data-i18n="f6">Leave the app and follow the progress in the notification.</p></div>
+      <div class="funcion"><div class="icono">▶️</div><b data-i18n="f7t">Built-in player</b><p data-i18n="f7">Music keeps playing with the screen off.</p></div>
+      <div class="funcion"><div class="icono">🎨</div><b data-i18n="f8t">Make it yours</b><p data-i18n="f8">Light or dark mode, 20 colors and your own site shortcuts.</p></div>
+      <div class="funcion"><div class="icono">🔄</div><b data-i18n="f9t">Always up to date</b><p data-i18n="f9">The app and its engine update themselves when needed.</p></div>
     </div>
   </div>
 </section>
 
 <section id="instalar">
   <div class="contenedor">
-    <h2>Cómo instalarla</h2>
+    <h2 data-i18n="tIns">How to install it</h2>
     <ol class="pasos">
-      <li>Toca <b>Descargar para Android</b>.<small>El archivo pesa unos 38 MB.</small></li>
-      <li>Abre el archivo descargado.<small>Lo encuentras en la notificación o en la carpeta Descargas.</small></li>
-      <li>Permite <b>instalar apps de esta fuente</b>.<small>Android lo pide porque NeonFox no viene de la Play Store. Actívalo solo para tu navegador.</small></li>
-      <li>Si aparece Play Protect, toca <b>Más detalles → Instalar de todas formas</b>.<small>Es un aviso normal para apps fuera de la Play Store.</small></li>
+      <li><span data-i18n="p1">Tap <b>Download for Android</b>.</span><small id="peso" data-i18n="p1s">The file is about 38 MB.</small></li>
+      <li><span data-i18n="p2">Open the downloaded file.</span><small data-i18n="p2s">You'll find it in the notification or in your Downloads folder.</small></li>
+      <li><span data-i18n="p3">Allow <b>installing apps from this source</b>.</span><small data-i18n="p3s">Android asks because NeonFox doesn't come from the Play Store. Allow it only for your browser.</small></li>
+      <li><span data-i18n="p4">If Play Protect shows up, tap <b>More details → Install anyway</b>.</span><small data-i18n="p4s">It's a normal warning for apps outside the Play Store.</small></li>
     </ol>
   </div>
 </section>
 
 <section>
   <div class="contenedor">
-    <h2>Preguntas frecuentes</h2>
+    <h2 data-i18n="tFaq">Frequently asked questions</h2>
     <div class="preguntas">
-      <details><summary>¿Es gratis de verdad?</summary><p>Sí. No tiene anuncios, suscripciones ni compras dentro de la app.</p></details>
-      <details><summary>¿Por qué no está en la Play Store?</summary><p>Google no permite apps que descarguen contenido de ciertos sitios. Por eso NeonFox se distribuye desde aquí, como muchas otras apps.</p></details>
-      <details><summary>¿Es segura?</summary><p>Su código es abierto y cualquiera puede revisarlo en GitHub. No pide cuentas ni recopila tus datos, y cada versión está firmada por su creador.</p></details>
-      <details><summary>¿Cómo la actualizo?</summary><p>Descarga la nueva versión desde esta página e instálala encima. No pierdes tus descargas ni tus ajustes. También puedes usar la app Obtainium para recibir las actualizaciones automáticamente.</p></details>
-      <details><summary>¿Quién la hizo?</summary><p>NeonFox fue creada por Felipe, con ayuda de inteligencia artificial para programarla.</p></details>
+      <details><summary data-i18n="q1">Is it really free?</summary><p data-i18n="a1">Yes. No ads, no subscriptions and no in-app purchases.</p></details>
+      <details><summary data-i18n="q2">Why isn't it on the Play Store?</summary><p data-i18n="a2">Google doesn't allow apps that download content from certain sites. That's why NeonFox is distributed from here, like many other apps.</p></details>
+      <details><summary data-i18n="q3">Is it safe?</summary><p data-i18n="a3">Its code is open and anyone can review it on GitHub. It doesn't ask for accounts or collect your data, and every version is signed by its creator.</p></details>
+      <details><summary data-i18n="q4">How do I update it?</summary><p data-i18n="a4">NeonFox tells you when there's a new version and installs it for you. You can also download it again from this page and install it over the old one; you won't lose your downloads or settings.</p></details>
+      <details><summary data-i18n="q5">Is it in English?</summary><p data-i18n="a5">Yes. The app is in English and Spanish and follows your phone's language. You can change it in Settings → Language.</p></details>
+      <details><summary data-i18n="q6">Who made it?</summary><p data-i18n="a6">NeonFox was created by Felipe, a student teacher from Mexico, with artificial intelligence (Claude) writing the code.</p></details>
     </div>
   </div>
 </section>
 
 <section>
   <div class="contenedor">
-    <p class="aviso"><b>Aviso de uso:</b> NeonFox es una herramienta para descargar contenido al que tienes derecho de acceder. El usuario es el único responsable del uso que le dé y de respetar los derechos de autor y los términos de cada plataforma. Los creadores de NeonFox no se hacen responsables del uso indebido de la aplicación.</p>
+    <p class="aviso" data-i18n="aviso"><b>Usage notice:</b> NeonFox is a tool for downloading content you have the right to access. Users are solely responsible for how they use it and for respecting copyright and each platform's terms. The creators of NeonFox are not responsible for misuse of the app.</p>
   </div>
 </section>
 
 <footer>
   <div class="contenedor">
-    <p>NeonFox · Licencia GPL-3.0 · <a href="https://github.com/mscripst505-sys/Descargador-videos">Código en GitHub</a> · <a href="https://github.com/mscripst505-sys/Descargador-videos/blob/main/PRIVACIDAD.md">Privacidad</a></p>
+    <p><span data-i18n="licencia">NeonFox · GPL-3.0 license</span> · <a href="https://github.com/mscripst505-sys/Descargador-videos" data-i18n="codigo">Code on GitHub</a> · <a href="https://github.com/mscripst505-sys/Descargador-videos/blob/main/PRIVACIDAD.md" data-i18n="privacidad">Privacy</a></p>
   </div>
 </footer>
 
 <script>
-  // Muestra el número de la versión más nueva publicada en GitHub
+  // Textos en español; el HTML ya viene en inglés
+  var ES = {
+    lema: "Pega un enlace y descarga tus videos y música. Así de fácil.",
+    s1: "🚫 Sin anuncios", s2: "💸 Gratis", s3: "💧 Sin marcas de agua", s4: "🔓 Código abierto",
+    boton: "Descargar para Android", ultima: "Última versión", android: "Android 7.0 o superior",
+    antiguo: "¿Celular muy antiguo?", antiguoEnlace: "Descarga esta versión",
+    tSe: "Así se ve", tFun: "Todo lo que puede hacer",
+    f1t: "Más de 1000 sitios", f1: "TikTok, Instagram, Facebook, X y muchos más.",
+    f2t: "Compartir → NeonFox", f2: "Desde cualquier app, comparte una publicación y elige Video o Solo audio.",
+    f3t: "Elige la calidad", f3: "Y mira cuánto pesará antes de descargar.",
+    f4t: "Música en MP3", f4: "Con portada, título y artista incluidos.",
+    f5t: "Listas completas", f5: "Cola de descargas y varios enlaces a la vez.",
+    f6t: "En segundo plano", f6: "Sal de la app y sigue el avance en la notificación.",
+    f7t: "Reproductor integrado", f7: "La música sigue sonando con la pantalla apagada.",
+    f8t: "A tu gusto", f8: "Modo claro u oscuro, 20 colores y tus propios sitios.",
+    f9t: "Siempre al día", f9: "La app y su motor se actualizan solos cuando hace falta.",
+    tIns: "Cómo instalarla",
+    p1: "Toca <b>Descargar para Android</b>.", p1s: "El archivo pesa unos 38 MB.",
+    p2: "Abre el archivo descargado.", p2s: "Lo encuentras en la notificación o en la carpeta Descargas.",
+    p3: "Permite <b>instalar apps de esta fuente</b>.", p3s: "Android lo pide porque NeonFox no viene de la Play Store. Actívalo solo para tu navegador.",
+    p4: "Si aparece Play Protect, toca <b>Más detalles → Instalar de todas formas</b>.", p4s: "Es un aviso normal para apps fuera de la Play Store.",
+    tFaq: "Preguntas frecuentes",
+    q1: "¿Es gratis de verdad?", a1: "Sí. No tiene anuncios, suscripciones ni compras dentro de la app.",
+    q2: "¿Por qué no está en la Play Store?", a2: "Google no permite apps que descarguen contenido de ciertos sitios. Por eso NeonFox se distribuye desde aquí, como muchas otras apps.",
+    q3: "¿Es segura?", a3: "Su código es abierto y cualquiera puede revisarlo en GitHub. No pide cuentas ni recopila tus datos, y cada versión está firmada por su creador.",
+    q4: "¿Cómo la actualizo?", a4: "NeonFox te avisa cuando hay una versión nueva y la instala por ti. También puedes descargarla otra vez desde esta página e instalarla encima; no pierdes tus descargas ni tus ajustes.",
+    q5: "¿Está en español?", a5: "Sí. La app está en español e inglés y usa el idioma de tu teléfono. Puedes cambiarlo en Opciones → Idioma.",
+    q6: "¿Quién la hizo?", a6: "NeonFox fue creada por Felipe, estudiante de docencia en México, con inteligencia artificial (Claude) escribiendo el código.",
+    aviso: "<b>Aviso de uso:</b> NeonFox es una herramienta para descargar contenido al que tienes derecho de acceder. El usuario es el único responsable del uso que le dé y de respetar los derechos de autor y los términos de cada plataforma. Los creadores de NeonFox no se hacen responsables del uso indebido de la aplicación.",
+    licencia: "NeonFox · Licencia GPL-3.0", codigo: "Código en GitHub", privacidad: "Privacidad"
+  };
+  var EN = {};
+  var nodos = document.querySelectorAll("[data-i18n]");
+  nodos.forEach(function (n) { EN[n.getAttribute("data-i18n")] = n.innerHTML; });
+
+  var datos = { version: null, mb: null };
+  var idioma = "en";
+
+  function textoVersion() {
+    if (!datos.version) return;
+    document.getElementById("version").textContent = (idioma === "es" ? "Versión " : "Version ") + datos.version;
+  }
+  function textoPeso() {
+    if (!datos.mb) return;
+    document.getElementById("peso").textContent = idioma === "es"
+      ? "El archivo pesa unos " + datos.mb + " MB." : "The file is about " + datos.mb + " MB.";
+  }
+
+  function ponerIdioma(l) {
+    idioma = l === "es" ? "es" : "en";
+    var dic = idioma === "es" ? ES : EN;
+    nodos.forEach(function (n) {
+      var k = n.getAttribute("data-i18n");
+      if (dic[k] !== undefined) n.innerHTML = dic[k];
+    });
+    document.documentElement.lang = idioma;
+    document.title = idioma === "es" ? "NeonFox · Descarga videos y música sin anuncios" : "NeonFox · Download videos and music, no ads";
+    document.querySelectorAll(".idioma button").forEach(function (b) {
+      b.classList.toggle("activo", b.getAttribute("data-lang") === idioma);
+    });
+    textoVersion(); textoPeso();
+  }
+
+  // Idioma: el que eligió la persona antes, o el del teléfono (español solo si el teléfono está en español)
+  var guardado = null;
+  try { guardado = localStorage.getItem("idioma"); } catch (e) {}
+  var delTelefono = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
+  ponerIdioma(guardado || (delTelefono.indexOf("es") === 0 ? "es" : "en"));
+
+  document.querySelectorAll(".idioma button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var l = b.getAttribute("data-lang");
+      try { localStorage.setItem("idioma", l); } catch (e) {}
+      ponerIdioma(l);
+    });
+  });
+
+  // Número de la versión más nueva publicada en GitHub
   fetch("https://api.github.com/repos/mscripst505-sys/Descargador-videos/releases/latest")
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d || !d.tag_name) return;
-      document.getElementById("version").textContent = "Versión " + d.tag_name.replace(/^v/, "");
+      datos.version = d.tag_name.replace(/^v/, "");
       var apk = (d.assets || []).find(function (a) { return /arm64/.test(a.name); });
-      if (apk) {
-        var mb = Math.round(apk.size / 1048576);
-        document.querySelector(".pasos small").textContent = "El archivo pesa unos " + mb + " MB.";
-      }
+      if (apk) datos.mb = Math.round(apk.size / 1048576);
+      textoVersion(); textoPeso();
     })
     .catch(function () {});
 </script>
