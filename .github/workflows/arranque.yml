@@ -47,8 +47,22 @@ jobs:
             adb logcat -c
             adb shell am start -W -n com.felipe.descargador/.MainActivity
             sleep 25
+            adb exec-out screencap -p > captura_ingles.png || true
+            adb shell cmd locale set-app-locales com.felipe.descargador --locales es || true
+            sleep 6
+            adb exec-out screencap -p > captura_espanol.png || true
+            adb shell cmd locale set-app-locales com.felipe.descargador --locales en || true
+            sleep 4
             echo "=========== ERRORES ==========="
             adb logcat -d -b crash || true
             adb logcat -d -s AndroidRuntime:E || true
             echo "=========== ¿SIGUE ABIERTA? ==========="
             adb shell pidof com.felipe.descargador && echo "ARRANQUE_OK" || (echo "ARRANQUE_FALLO"; exit 1)
+
+      - name: Guardar capturas del teléfono virtual
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: captura_*.png
+          if-no-files-found: ignore
