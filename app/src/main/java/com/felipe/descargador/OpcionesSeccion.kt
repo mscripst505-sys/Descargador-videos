@@ -38,17 +38,17 @@ class OpcionesSeccion(
     private val calidadActual: TextView = raiz.findViewById(R.id.calidadActual)
 
     // Ojo: las listas deben declararse ANTES del bloque init, porque init las usa
-    private val limites = listOf(0L to "Nunca avisar", 100L to "100 MB", 250L to "250 MB",
+    private val limites = listOf(0L to tr("Nunca avisar", "Never warn"), 100L to "100 MB", 250L to "250 MB",
         500L to "500 MB", 1024L to "1 GB", 2048L to "2 GB")
 
     private val calidades = listOf(
-        "mejor" to "Mejor disponible",
+        "mejor" to tr("Mejor disponible", "Best available"),
         "h2160" to "4K (2160p)",
         "h1080" to "1080p",
         "h720" to "720p",
         "h480" to "480p",
         "h360" to "360p",
-        "audio" to "Solo audio (MP3)"
+        "audio" to tr("Solo audio (MP3)", "Audio only (MP3)")
     )
 
     init {
@@ -91,6 +91,8 @@ class OpcionesSeccion(
         // ---- Descargas ----
         mostrarCalidad()
         raiz.findViewById<View>(R.id.filaCalidad).setOnClickListener { elegirCalidad() }
+        refrescarIdioma(raiz)
+        raiz.findViewById<View>(R.id.filaIdioma).setOnClickListener { elegirIdioma() }
         enlazarInterruptor(raiz, R.id.filaPortapapeles, R.id.switchPortapapeles, "portapapeles")
         enlazarInterruptor(raiz, R.id.filaWifi, R.id.switchWifi, "soloWifi", porDefecto = false)
         enlazarInterruptor(raiz, R.id.filaSubtitulos, R.id.switchSubtitulos, "subtitulos")
@@ -107,55 +109,70 @@ class OpcionesSeccion(
         raiz.findViewById<MaterialButton>(R.id.btnActualizarAhora).setOnClickListener { alActualizarMotor() }
         raiz.findViewById<View>(R.id.filaAviso).setOnClickListener {
             MaterialAlertDialogBuilder(act)
-                .setTitle("Aviso de uso")
+                .setTitle(tr("Aviso de uso", "Usage notice"))
                 .setMessage(R.string.aviso_uso)
-                .setPositiveButton("Entendido", null)
+                .setPositiveButton(tr("Entendido", "Got it"), null)
                 .show()
         }
         raiz.findViewById<View>(R.id.filaLicencia).setOnClickListener {
             MaterialAlertDialogBuilder(act)
-                .setTitle("Licencia GPL-3.0")
+                .setTitle(tr("Licencia GPL-3.0", "GPL-3.0 license"))
                 .setMessage(
-                    "NeonFox es software libre. Puedes usarlo, estudiarlo, modificarlo y compartirlo. " +
+                    tr("NeonFox es software libre. Puedes usarlo, estudiarlo, modificarlo y compartirlo. " +
                         "Si distribuyes una versión modificada, debe publicarse también con licencia GPL-3.0 " +
-                        "y con su código disponible.\n\nNeonFox se ofrece sin garantía de ningún tipo."
+                        "y con su código disponible.\n\nNeonFox se ofrece sin garantía de ningún tipo.",
+                        "NeonFox is free software. You can use, study, modify and share it. " +
+                        "If you distribute a modified version, it must also be released under GPL-3.0 " +
+                        "with its source code available.\n\nNeonFox comes with no warranty of any kind.")
                 )
-                .setNeutralButton("Ver texto completo") { _, _ ->
+                .setNeutralButton(tr("Ver texto completo", "Read full text")) { _, _ ->
                     try {
                         act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.gnu.org/licenses/gpl-3.0.html")))
                     } catch (e: Exception) { }
                 }
-                .setPositiveButton("Cerrar", null)
+                .setPositiveButton(tr("Cerrar", "Close"), null)
                 .show()
         }
         val repo = "https://github.com/mscripst505-sys/Descargador-videos"
         raiz.findViewById<View>(R.id.filaPrivacidad).setOnClickListener {
             MaterialAlertDialogBuilder(act)
-                .setTitle("Política de privacidad")
+                .setTitle(tr("Política de privacidad", "Privacy policy"))
                 .setMessage(
-                    "NeonFox no recopila ningún dato: no tiene cuentas, anuncios, rastreadores ni estadísticas.\n\n" +
+                    tr("NeonFox no recopila ningún dato: no tiene cuentas, anuncios, rastreadores ni estadísticas.\n\n" +
                         "Tus descargas, miniaturas y ajustes se guardan solo en tu teléfono.\n\n" +
-                        "NeonFox solo se conecta a internet para descargar lo que tú pides y para actualizar " +
-                        "su motor de descarga desde GitHub."
+                        "NeonFox solo se conecta a internet para descargar lo que tú pides, buscar actualizaciones " +
+                        "en GitHub y mostrar los íconos de los sitios de Inicio.",
+                        "NeonFox collects no data at all: no accounts, ads, trackers or analytics.\n\n" +
+                        "Your downloads, thumbnails and settings are stored only on your phone.\n\n" +
+                        "NeonFox only goes online to download what you ask for, check for updates " +
+                        "on GitHub and show the icons of the sites on Home.")
                 )
-                .setNeutralButton("Leer completa") { _, _ -> abrirEnlace("$repo/blob/main/PRIVACIDAD.md") }
-                .setPositiveButton("Cerrar", null)
+                .setNeutralButton(tr("Leer completa", "Read it all")) { _, _ -> abrirEnlace("$repo/blob/main/PRIVACIDAD.md") }
+                .setPositiveButton(tr("Cerrar", "Close"), null)
                 .show()
         }
         raiz.findViewById<View>(R.id.filaCreditos).setOnClickListener {
             MaterialAlertDialogBuilder(act)
-                .setTitle("Créditos")
+                .setTitle(tr("Créditos", "Credits"))
                 .setMessage(
-                    "NeonFox fue creado por Felipe.\n\n" +
+                    tr("NeonFox fue creado por Felipe.\n\n" +
                         "Hecho con software libre:\n" +
                         "• yt-dlp: motor de descarga\n" +
                         "• youtubedl-android: yt-dlp en Android\n" +
                         "• FFmpeg: unión y conversión de audio y video\n" +
                         "• AndroidX Media3: reproductor\n" +
                         "• Material Components: diseño\n\n" +
-                        "Gracias a todas las personas que mantienen estos proyectos."
+                        "Gracias a todas las personas que mantienen estos proyectos.",
+                        "NeonFox was created by Felipe.\n\n" +
+                        "Built with free software:\n" +
+                        "• yt-dlp: download engine\n" +
+                        "• youtubedl-android: yt-dlp on Android\n" +
+                        "• FFmpeg: merging and converting audio and video\n" +
+                        "• AndroidX Media3: player\n" +
+                        "• Material Components: design\n\n" +
+                        "Thanks to everyone who maintains these projects.")
                 )
-                .setPositiveButton("Cerrar", null)
+                .setPositiveButton(tr("Cerrar", "Close"), null)
                 .show()
         }
         raiz.findViewById<View>(R.id.filaCodigo).setOnClickListener { abrirEnlace(repo) }
@@ -195,7 +212,7 @@ class OpcionesSeccion(
         val mb = prefs.getLong("limiteAviso", 500L)
         val actual = limites.indexOfFirst { it.first == mb }.coerceAtLeast(0)
         MaterialAlertDialogBuilder(act)
-            .setTitle("Avisar si un archivo pesa más de")
+            .setTitle(tr("Avisar si un archivo pesa más de", "Warn me if a file is larger than"))
             .setSingleChoiceItems(limites.map { it.second }.toTypedArray(), actual) { d, i ->
                 prefs.edit().putLong("limiteAviso", limites[i].first).apply()
                 mostrarLimite()
@@ -207,14 +224,39 @@ class OpcionesSeccion(
     private fun mostrarCalidad() {
         val clave = prefs.getString("calidad", "mejor") ?: "mejor"
         calidadActual.text = calidades.firstOrNull { it.first == clave }?.second
-            ?: (if (clave.startsWith("h")) "${clave.drop(1)}p" else "Mejor disponible")
+            ?: (if (clave.startsWith("h")) "${clave.drop(1)}p" else tr("Mejor disponible", "Best available"))
+    }
+
+    private val idiomas = listOf("auto", "es", "en")
+
+    private fun nombreIdioma(clave: String) = when (clave) {
+        "es" -> "Español"
+        "en" -> "English"
+        else -> tr("Automático", "Automatic")
+    }
+
+    private fun refrescarIdioma(raiz: View) {
+        raiz.findViewById<TextView>(R.id.idiomaActual).text = nombreIdioma(Idioma.elegido(act))
+    }
+
+    /** Español, English o el del teléfono. La app se recarga sola en el idioma nuevo */
+    private fun elegirIdioma() {
+        val actual = idiomas.indexOf(Idioma.elegido(act)).coerceAtLeast(0)
+        MaterialAlertDialogBuilder(act)
+            .setTitle(tr("Idioma", "Language"))
+            .setSingleChoiceItems(idiomas.map { nombreIdioma(it) }.toTypedArray(), actual) { d, i ->
+                d.dismiss()
+                if (i != actual) Idioma.cambiar(act, idiomas[i])
+            }
+            .setNegativeButton(tr("Cancelar", "Cancel"), null)
+            .show()
     }
 
     private fun elegirCalidad() {
         val clave = prefs.getString("calidad", "mejor") ?: "mejor"
         val actual = calidades.indexOfFirst { it.first == clave }.coerceAtLeast(0)
         MaterialAlertDialogBuilder(act)
-            .setTitle("Calidad favorita")
+            .setTitle(tr("Calidad favorita", "Favorite quality"))
             .setSingleChoiceItems(calidades.map { it.second }.toTypedArray(), actual) { d, i ->
                 prefs.edit().putString("calidad", calidades[i].first).apply()
                 mostrarCalidad()
@@ -228,7 +270,7 @@ class OpcionesSeccion(
         val tam = (40 * d).toInt()
         val margen = (6 * d).toInt()
         val actual = if (Tema.usaFondo(act)) -1 else Tema.indiceColor(act)
-        nombreColor.text = if (actual >= 0) Paleta.colores[actual].nombre else "Fondo de pantalla"
+        nombreColor.text = if (actual >= 0) Paleta.colores[actual].nombre else tr("Fondo de pantalla", "Wallpaper")
         val punto = puntoColor
         if (actual >= 0) {
             punto.visibility = View.VISIBLE
@@ -281,15 +323,15 @@ class OpcionesSeccion(
             act.packageManager.getPackageInfo(act.packageName, 0).versionName
         } catch (e: Exception) { "" }
         if (ultima == 0L) {
-            infoMotor.text = "Se actualiza solo una vez al día"
-            version.text = "Versión $nombreVersion"
+            infoMotor.text = tr("Se actualiza solo una vez al día", "Updates itself once a day")
+            version.text = tr("Versión $nombreVersion", "Version $nombreVersion")
         } else {
             val cuando = if (DateUtils.isToday(ultima))
-                "hoy " + DateFormat.format("HH:mm", Date(ultima))
+                tr("hoy ", "today ") + DateFormat.format("HH:mm", Date(ultima))
             else DateFormat.format("dd/MM/yyyy HH:mm", Date(ultima)).toString()
-            infoMotor.text = "Actualizado $cuando"
+            infoMotor.text = tr("Actualizado $cuando", "Updated $cuando")
             val alDia = System.currentTimeMillis() - ultima < 24L * 60 * 60 * 1000
-            version.text = "Versión $nombreVersion · " + if (alDia) "Motor al día" else "Motor por actualizar"
+            version.text = tr("Versión $nombreVersion · ", "Version $nombreVersion · ") + if (alDia) tr("Motor al día", "Engine up to date") else tr("Motor por actualizar", "Engine needs update")
         }
     }
 

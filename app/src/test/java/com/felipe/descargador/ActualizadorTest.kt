@@ -29,4 +29,11 @@ class ActualizadorTest {
         val r = Actualizador.limpiarNotas(md)
         assertEquals("• Actualiza sola: ver la página.", r)
     }
+
+    @Test fun notasSegunIdioma() {
+        val md = "Hola\n<!-- en -->\nHello"
+        assertEquals("Hello", Actualizador.notasEnIdioma(md, true).trim())
+        assertEquals("Hola", Actualizador.notasEnIdioma(md, false).trim())
+        assertEquals("Solo", Actualizador.notasEnIdioma("Solo", true))
+    }
 }

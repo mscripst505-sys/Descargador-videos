@@ -36,6 +36,12 @@ object Actualizador {
         return false
     }
 
+    /** Las notas pueden traer las dos versiones separadas por <!-- en -->: español arriba, inglés abajo */
+    fun notasEnIdioma(md: String, ingles: Boolean): String {
+        val partes = md.split("<!-- en -->", limit = 2)
+        return if (partes.size < 2) md else if (ingles) partes[1] else partes[0]
+    }
+
     /** Quita el formato de Markdown de las notas para mostrarlas en una ventana */
     fun limpiarNotas(md: String, maximo: Int = 700): String {
         val limpio = md.lines()

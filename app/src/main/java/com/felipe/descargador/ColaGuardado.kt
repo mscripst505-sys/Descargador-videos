@@ -47,7 +47,7 @@ object ColaGuardado {
                     mensaje = o.optString("mensaje", "")
                 )
                 // Lo que se estaba descargando cuando se cerró la app vuelve a la espera
-                if (estado == Estado.DESCARGANDO) t.copy(estado = Estado.EN_ESPERA, mensaje = "Se reanudará")
+                if (estado == Estado.DESCARGANDO) t.copy(estado = Estado.EN_ESPERA, mensaje = tr("Se reanudará", "Will resume"))
                 else t
             } catch (e: Exception) { null }
         }

@@ -37,21 +37,21 @@ class AvisoActualizacion(private val act: AppCompatActivity) {
         val ahora = System.currentTimeMillis()
         if (!manual && ahora - prefs.getLong("ultimaRevisionApp", 0L) < 3L * 60 * 60 * 1000) return
         buscando = true
-        if (manual) Toast.makeText(act, "Buscando actualizaciones…", Toast.LENGTH_SHORT).show()
+        if (manual) Toast.makeText(act, tr("Buscando actualizaciones…", "Checking for updates…"), Toast.LENGTH_SHORT).show()
         act.lifecycleScope.launch {
             val v = withContext(Dispatchers.IO) { Actualizador.buscar() }
             buscando = false
             if (act.isFinishing || act.isDestroyed) return@launch
             if (v == null) {
-                if (manual) Toast.makeText(act, "No pude revisar. ¿Tienes internet?", Toast.LENGTH_SHORT).show()
+                if (manual) Toast.makeText(act, tr("No pude revisar. ¿Tienes internet?", "Couldn't check. Are you online?"), Toast.LENGTH_SHORT).show()
                 return@launch
             }
             prefs.edit().putLong("ultimaRevisionApp", ahora).apply()
             if (!Actualizador.esMasNueva(v.nombre, versionLocal())) {
-                if (manual) Toast.makeText(act, "Ya tienes la versión más nueva (${versionLocal()}).", Toast.LENGTH_SHORT).show()
+                if (manual) Toast.makeText(act, tr("Ya tienes la versión más nueva (${versionLocal()}).", "You already have the latest version (${versionLocal()})."), Toast.LENGTH_SHORT).show()
                 return@launch
             }
-            // "Ahora no" pospone esa misma versión un día
+            // tr("Ahora no", "Not now") pospone esa misma versión un día
             val omitida = prefs.getString("versionOmitida", "") == v.nombre &&
                 ahora - prefs.getLong("versionOmitidaCuando", 0L) < 24L * 60 * 60 * 1000
             if (!manual && omitida) return@launch
@@ -61,12 +61,12 @@ class AvisoActualizacion(private val act: AppCompatActivity) {
 
     private fun mostrarNovedad(v: VersionNueva) {
         val mb = if (v.bytes > 0) " · ${v.bytes / 1_048_576} MB" else ""
-        val notas = Actualizador.limpiarNotas(v.notas)
+        val notas = Actualizador.limpiarNotas(Actualizador.notasEnIdioma(v.notas, Idioma.ingles))
         MaterialAlertDialogBuilder(act)
-            .setTitle("¡NeonFox ${v.nombre} ya está aquí!")
-            .setMessage("Tienes la ${versionLocal()}$mb\n\n$notas")
-            .setPositiveButton("Actualizar") { _, _ -> empezar(v) }
-            .setNegativeButton("Ahora no") { _, _ ->
+            .setTitle(tr("¡NeonFox ${v.nombre} ya está aquí!", "NeonFox ${v.nombre} is here!"))
+            .setMessage(tr("Tienes la ${versionLocal()}$mb\n\n$notas", "You have ${versionLocal()}$mb\n\n$notas"))
+            .setPositiveButton(tr("Actualizar", "Update")) { _, _ -> empezar(v) }
+            .setNegativeButton(tr("Ahora no", "Not now")) { _, _ ->
                 prefs.edit()
                     .putString("versionOmitida", v.nombre)
                     .putLong("versionOmitidaCuando", System.currentTimeMillis())
@@ -82,9 +82,9 @@ class AvisoActualizacion(private val act: AppCompatActivity) {
         if (puedeInstalar()) { descargar(v); return }
         // Solo la primera vez: Android pide permitir que NeonFox instale actualizaciones
         MaterialAlertDialogBuilder(act)
-            .setTitle("Un permiso, solo una vez")
-            .setMessage("Para que NeonFox pueda instalar sus propias actualizaciones, activa \"Permitir de esta fuente\" en la siguiente pantalla y regresa.")
-            .setPositiveButton("Ir al permiso") { _, _ ->
+            .setTitle(tr("Un permiso, solo una vez", "One permission, just once"))
+            .setMessage(tr("Para que NeonFox pueda instalar sus propias actualizaciones, activa \"Permitir de esta fuente\" en la siguiente pantalla y regresa.", "So NeonFox can install its own updates, turn on \"Allow from this source\" on the next screen and come back."))
+            .setPositiveButton(tr("Ir al permiso", "Go to permission")) { _, _ ->
                 esperandoPermiso = v
                 try {
                     act.startActivity(
@@ -92,10 +92,10 @@ class AvisoActualizacion(private val act: AppCompatActivity) {
                     )
                 } catch (e: Exception) {
                     esperandoPermiso = null
-                    Toast.makeText(act, "No pude abrir los ajustes.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(act, tr("No pude abrir los ajustes.", "Couldn't open settings."), Toast.LENGTH_SHORT).show()
                 }
             }
-            .setNegativeButton("Cancelar", null)
+            .setNegativeButton(tr("Cancelar", "Cancel"), null)
             .show()
     }
 
@@ -104,13 +104,13 @@ class AvisoActualizacion(private val act: AppCompatActivity) {
         val v = esperandoPermiso ?: return
         esperandoPermiso = null
         if (puedeInstalar()) descargar(v)
-        else Toast.makeText(act, "Sin ese permiso no puedo instalar la actualización.", Toast.LENGTH_LONG).show()
+        else Toast.makeText(act, tr("Sin ese permiso no puedo instalar la actualización.", "Without that permission I can't install the update."), Toast.LENGTH_LONG).show()
     }
 
     private fun descargar(v: VersionNueva) {
         val densidad = act.resources.displayMetrics.density
         val barra = LinearProgressIndicator(act).apply { max = 100; isIndeterminate = true }
-        val texto = TextView(act).apply { text = "Descargando…"; alpha = 0.8f }
+        val texto = TextView(act).apply { text = tr("Descargando…", "Downloading…"); alpha = 0.8f }
         val caja = LinearLayout(act).apply {
             orientation = LinearLayout.VERTICAL
             val p = (24 * densidad).toInt()
@@ -120,10 +120,10 @@ class AvisoActualizacion(private val act: AppCompatActivity) {
         }
         var cancelado = false
         val dialogo: AlertDialog = MaterialAlertDialogBuilder(act)
-            .setTitle("Actualizando a ${v.nombre}")
+            .setTitle(tr("Actualizando a ${v.nombre}", "Updating to ${v.nombre}"))
             .setView(caja)
             .setCancelable(false)
-            .setNegativeButton("Cancelar") { _, _ -> cancelado = true }
+            .setNegativeButton(tr("Cancelar", "Cancel")) { _, _ -> cancelado = true }
             .show()
 
         act.lifecycleScope.launch {
@@ -132,23 +132,23 @@ class AvisoActualizacion(private val act: AppCompatActivity) {
                     act.runOnUiThread {
                         barra.isIndeterminate = false
                         barra.setProgressCompat(p, true)
-                        texto.text = "Descargando… $p%"
+                        texto.text = tr("Descargando… $p%", "Downloading… $p%")
                     }
                 }
             }
             if (cancelado) return@launch
             if (apk == null) {
                 dialogo.dismiss()
-                Toast.makeText(act, "La descarga falló. Revisa tu internet e inténtalo de nuevo.", Toast.LENGTH_LONG).show()
+                Toast.makeText(act, tr("La descarga falló. Revisa tu internet e inténtalo de nuevo.", "The download failed. Check your connection and try again."), Toast.LENGTH_LONG).show()
                 return@launch
             }
-            texto.text = "Instalando… NeonFox se cerrará y te avisará cuando esté lista."
+            texto.text = tr("Instalando… NeonFox se cerrará y te avisará cuando esté lista.", "Installing… NeonFox will close and let you know when it's ready.")
             barra.isIndeterminate = true
             try {
                 withContext(Dispatchers.IO) { Actualizador.instalar(act, apk) }
             } catch (e: Exception) {
                 dialogo.dismiss()
-                Toast.makeText(act, "No se pudo iniciar la instalación.", Toast.LENGTH_LONG).show()
+                Toast.makeText(act, tr("No se pudo iniciar la instalación.", "Couldn't start the installation."), Toast.LENGTH_LONG).show()
             }
         }
     }

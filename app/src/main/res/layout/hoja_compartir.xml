@@ -32,7 +32,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="¿Cómo lo quieres?"
+                android:text="@string/hoja_titulo"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -81,7 +81,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Video"
+                    android:text="@string/video"
                     android:textColor="?attr/colorOnPrimaryContainer"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -131,7 +131,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Solo audio"
+                    android:text="@string/solo_audio"
                     android:textColor="?attr/colorOnSecondaryContainer"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -140,7 +140,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:alpha="0.8"
-                    android:text="MP3 con portada"
+                    android:text="@string/mp3_portada"
                     android:textColor="?attr/colorOnSecondaryContainer"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -154,5 +154,5 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="10dp"
-        android:text="Elegir otra calidad en NeonFox" />
+        android:text="@string/hoja_otra_calidad" />
 </LinearLayout>

@@ -45,7 +45,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="¡Bienvenido a NeonFox!"
+                        android:text="@string/bienvenido"
                         android:textColor="?attr/colorOnPrimaryContainer"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -55,7 +55,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:alpha="0.85"
-                        android:text="¿Qué vamos a descargar hoy?"
+                        android:text="@string/que_descargamos"
                         android:textColor="?attr/colorOnPrimaryContainer"
                         android:textSize="14sp" />
 
@@ -99,7 +99,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:hint="Pega un enlace…"
+            android:hint="@string/pega_enlace"
             app:boxCornerRadiusBottomEnd="28dp"
             app:boxCornerRadiusBottomStart="28dp"
             app:boxCornerRadiusTopEnd="28dp"
@@ -114,7 +114,7 @@
                 android:id="@+id/enlace"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Pega un enlace…"
+                android:hint="@string/pega_enlace"
                 android:imeOptions="actionGo"
                 android:inputType="textUri"
                 android:maxLines="1" />
@@ -125,7 +125,7 @@
             android:layout_width="match_parent"
             android:layout_height="58dp"
             android:layout_marginTop="10dp"
-            android:text="Descargar"
+            android:text="@string/descargar"
             android:textSize="16sp"
             app:cornerRadius="29dp"
             app:icon="@drawable/ic_descargar"
@@ -137,7 +137,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:alpha="0.7"
-            android:text="Funciona con"
+            android:text="@string/funciona_con"
             android:textSize="12sp" />
 
         <HorizontalScrollView
@@ -156,7 +156,7 @@
                 <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipInstagram" android:text="Instagram" />
                 <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipFacebook" android:text="Facebook" />
                 <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipX" android:text="X" />
-                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipMas" android:clickable="false" android:text="y más de 1000 sitios" />
+                <com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Assist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/chipMas" android:clickable="false" android:text="@string/mas_sitios" />
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
 
@@ -165,7 +165,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:alpha="0.6"
-            android:text="Toca una red social, comparte la publicación con NeonFox y elige video o audio."
+            android:text="@string/consejo_redes"
             android:textSize="12sp" />
 
         <LinearLayout
@@ -203,14 +203,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="12sp"
-                android:text="La app recuerda la última calidad que elegiste." />
+                android:text="@string/recuerda_calidad" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDescargar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Descargar en esta calidad" />
+                android:text="@string/descargar_calidad" />
         </LinearLayout>
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -246,7 +246,7 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
-                    android:text="Descargas"
+                    android:text="@string/descargas"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -255,7 +255,7 @@
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Cancelar todo"
+                    android:text="@string/cancelar_todo"
                     android:visibility="gone" />
 
                 <com.google.android.material.button.MaterialButton
@@ -263,7 +263,7 @@
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Limpiar" />
+                    android:text="@string/limpiar" />
             </LinearLayout>
 
             <TextView
@@ -299,7 +299,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Recientes"
+                    android:text="@string/recientes"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -308,7 +308,7 @@
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Ver todo" />
+                    android:text="@string/ver_todo" />
             </LinearLayout>
 
             <HorizontalScrollView

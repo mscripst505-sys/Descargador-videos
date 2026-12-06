@@ -9,7 +9,7 @@ object Formatos {
         else "bv*[height<=$altura]+ba/b[height<=$altura]/b"
         val a = mutableListOf("-f", f, "--merge-output-format", "mp4", "--no-playlist", "--embed-chapters")
         // Subtítulos en español (solo los que subió el autor), incrustados en el MP4
-        if (subtitulos) a += listOf("--write-subs", "--sub-langs", "es.*,es", "--embed-subs")
+        if (subtitulos) a += listOf("--write-subs", "--sub-langs", if (Idioma.ingles) "en.*,en" else "es.*,es", "--embed-subs")
         // SponsorBlock: quita segmentos patrocinados (solo YouTube)
         if (sinPatrocinios) a += listOf("--sponsorblock-remove", "sponsor,selfpromo,interaction")
         return a

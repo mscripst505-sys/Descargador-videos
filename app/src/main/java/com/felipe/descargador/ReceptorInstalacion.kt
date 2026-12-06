@@ -28,10 +28,10 @@ class ReceptorInstalacion : BroadcastReceiver() {
             }
             PackageInstaller.STATUS_SUCCESS -> Unit // Android cierra la app; ReceptorActualizado avisa
             PackageInstaller.STATUS_FAILURE_ABORTED ->
-                Toast.makeText(ctx, "Actualización cancelada.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, tr("Actualización cancelada.", "Update cancelled."), Toast.LENGTH_SHORT).show()
             else -> {
                 val msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: ""
-                Toast.makeText(ctx, "No se pudo instalar la actualización. $msg".trim(), Toast.LENGTH_LONG).show()
+                Toast.makeText(ctx, tr("No se pudo instalar la actualización. $msg", "Couldn't install the update. $msg").trim(), Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -44,7 +44,7 @@ class ReceptorActualizado : BroadcastReceiver() {
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= 26) {
             nm.createNotificationChannel(
-                NotificationChannel("actualizacion", "Actualizaciones de NeonFox", NotificationManager.IMPORTANCE_HIGH)
+                NotificationChannel("actualizacion", tr("Actualizaciones de NeonFox", "NeonFox updates"), NotificationManager.IMPORTANCE_HIGH)
             )
         }
         val version = try {
@@ -57,8 +57,8 @@ class ReceptorActualizado : BroadcastReceiver() {
         )
         val n = NotificationCompat.Builder(ctx, "actualizacion")
             .setSmallIcon(R.drawable.ic_descargar)
-            .setContentTitle("NeonFox se actualizó" + if (version.isNotEmpty()) " a la $version" else "")
-            .setContentText("Toca aquí para abrirla.")
+            .setContentTitle(tr("NeonFox se actualizó", "NeonFox was updated") + if (version.isNotEmpty()) tr(" a la $version", " to $version") else "")
+            .setContentText(tr("Toca aquí para abrirla.", "Tap here to open it."))
             .setContentIntent(abrir)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

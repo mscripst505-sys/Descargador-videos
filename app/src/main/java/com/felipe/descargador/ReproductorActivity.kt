@@ -52,6 +52,7 @@ class ReproductorActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Idioma.actualizar(this)
         setContentView(R.layout.activity_reproductor)
         vista = findViewById(R.id.reproductor)
         titulo = findViewById(R.id.tituloReproductor)

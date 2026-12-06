@@ -20,13 +20,14 @@ class CompartirActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Idioma.actualizar(this)
         Tema.aplicarColor(this)
 
         val texto = intent?.getStringExtra(Intent.EXTRA_TEXT)
         val urls = Enlaces.extraer(texto)
         when {
             urls.isEmpty() -> {
-                Toast.makeText(this, "No encontré ningún enlace para descargar.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, tr("No encontré ningún enlace para descargar.", "I didn't find any link to download."), Toast.LENGTH_SHORT).show()
                 finish()
             }
             // Listas y varios enlaces tienen sus propias ventanas dentro de la app
@@ -66,8 +67,8 @@ class CompartirActivity : AppCompatActivity() {
         val args = Formatos.deClave(clave, prefs.getBoolean("subtitulos", true), prefs.getBoolean("patrocinios", false))
         Cola.agregar(Tarea(id = Cola.nuevoId(), url = url, titulo = Enlaces.corto(url), args = args))
         DescargaService.iniciar(this)
-        val tipo = if (clave == "audio") "El audio" else "El video"
-        Toast.makeText(this, "$tipo se está descargando con NeonFox", Toast.LENGTH_SHORT).show()
+        val tipo = if (clave == "audio") tr("El audio", "The audio") else tr("El video", "The video")
+        Toast.makeText(this, tr("$tipo se está descargando con NeonFox", "$tipo is downloading with NeonFox"), Toast.LENGTH_SHORT).show()
     }
 
     /** Pasa el enlace a la pantalla principal para elegir calidad, lista completa, etc. */
@@ -82,7 +83,7 @@ class CompartirActivity : AppCompatActivity() {
     }
 
     private fun nombreCalidad(clave: String) = when {
-        clave.startsWith("h") -> "Calidad ${clave.drop(1)}p"
-        else -> "La mejor calidad disponible"
+        clave.startsWith("h") -> tr("Calidad ${clave.drop(1)}p", "${clave.drop(1)}p quality")
+        else -> tr("La mejor calidad disponible", "The best quality available")
     }
 }

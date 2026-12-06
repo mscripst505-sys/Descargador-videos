@@ -82,6 +82,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Idioma.actualizar(this)
         Tema.aplicarColor(this)
         Efectos.activo = getSharedPreferences("ajustes", MODE_PRIVATE).getBoolean("efectos", true)
         setContentView(R.layout.activity_main)
@@ -115,10 +116,10 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnCancelarTodo).setOnClickListener {
             val n = Cola.tareas.value.count { it.activa }
             MaterialAlertDialogBuilder(this)
-                .setTitle("¿Cancelar todo?")
-                .setMessage("Se cancelarán $n descargas pendientes. Lo que ya terminó no se borra.")
-                .setPositiveButton("Cancelar todo") { _, _ -> DescargaService.cancelarTodas() }
-                .setNegativeButton("Seguir descargando", null)
+                .setTitle(tr("¿Cancelar todo?", "Cancel everything?"))
+                .setMessage(tr("Se cancelarán $n descargas pendientes. Lo que ya terminó no se borra.", "$n pending downloads will be cancelled. Finished files are kept."))
+                .setPositiveButton(tr("Cancelar todo", "Cancel all")) { _, _ -> DescargaService.cancelarTodas() }
+                .setNegativeButton(tr("Seguir descargando", "Keep downloading"), null)
                 .show()
         }
 
@@ -220,17 +221,17 @@ class MainActivity : AppCompatActivity() {
         prefs.edit().putString("ultimoSugerido", juntos).apply()
         // Ventana al centro: así no la tapa el aviso de Android "NeonFox pegó información del portapapeles"
         val (titulo, mensaje) = if (urls.size > 1)
-            "¿Descargar estos enlaces?" to "Copiaste ${urls.size} enlaces."
-        else "¿Descargar este enlace?" to "Copiaste un enlace:\n\n${Enlaces.corto(url, 60)}"
+            tr("¿Descargar estos enlaces?", "Download these links?") to tr("Copiaste ${urls.size} enlaces.", "You copied ${urls.size} links.")
+        else tr("¿Descargar este enlace?", "Download this link?") to tr("Copiaste un enlace:\n\n${Enlaces.corto(url, 60)}", "You copied a link:\n\n${Enlaces.corto(url, 60)}")
         MaterialAlertDialogBuilder(this)
             .setIcon(R.drawable.ic_enlace)
             .setTitle(titulo)
             .setMessage(mensaje)
-            .setPositiveButton("Descargar") { _, _ ->
+            .setPositiveButton(tr("Descargar", "Download")) { _, _ ->
                 enlace.setText(juntos)
                 buscarCalidades()
             }
-            .setNegativeButton("Ahora no", null)
+            .setNegativeButton(tr("Ahora no", "Not now"), null)
             .show()
     }
 
@@ -244,13 +245,13 @@ class MainActivity : AppCompatActivity() {
     private fun mostrarAvisoSiFalta() {
         if (prefs.getBoolean("avisoAceptado", false)) return
         MaterialAlertDialogBuilder(this)
-            .setTitle("Aviso de uso")
+            .setTitle(tr("Aviso de uso", "Usage notice"))
             .setMessage(R.string.aviso_uso)
             .setCancelable(false)
-            .setPositiveButton("Acepto") { _, _ ->
+            .setPositiveButton(tr("Acepto", "I agree")) { _, _ ->
                 prefs.edit().putBoolean("avisoAceptado", true).apply()
             }
-            .setNegativeButton("Salir") { _, _ -> finish() }
+            .setNegativeButton(tr("Salir", "Exit")) { _, _ -> finish() }
             .show()
     }
 
@@ -409,7 +410,7 @@ class MainActivity : AppCompatActivity() {
         construirSitios()
     }
 
-    /** Pone los recuadros propios y el de "＋ Agregar sitio" antes de "y más de 1000 sitios" */
+    /** Pone los recuadros propios y el de tr("＋ Agregar sitio", "＋ Add site") antes de "y más de 1000 sitios" */
     private fun construirSitios() {
         val grupo = findViewById<com.google.android.material.chip.ChipGroup>(R.id.grupoRedes) ?: return
         val mas = findViewById<View>(R.id.chipMas)
@@ -433,7 +434,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         if (lista.size < Sitios.MAXIMO) {
-            nuevoChip("＋ Agregar sitio").setOnClickListener { editarSitio(null) }
+            nuevoChip(tr("＋ Agregar sitio", "＋ Add site")).setOnClickListener { editarSitio(null) }
         }
     }
 
@@ -442,12 +443,12 @@ class MainActivity : AppCompatActivity() {
         MaterialAlertDialogBuilder(this)
             .setTitle(sitio.nombre)
             .setMessage(sitio.url)
-            .setPositiveButton("Editar") { _, _ -> editarSitio(i) }
-            .setNegativeButton("Borrar") { _, _ ->
+            .setPositiveButton(tr("Editar", "Edit")) { _, _ -> editarSitio(i) }
+            .setNegativeButton(tr("Borrar", "Delete")) { _, _ ->
                 guardarSitios(leerSitios().filterIndexed { j, _ -> j != i })
-                estado.text = "Se borró \"${sitio.nombre}\"."
+                estado.text = tr("Se borró \"${sitio.nombre}\".", "\"${sitio.nombre}\" was deleted.")
             }
-            .setNeutralButton("Cancelar", null)
+            .setNeutralButton(tr("Cancelar", "Cancel"), null)
             .show()
     }
 
@@ -462,22 +463,22 @@ class MainActivity : AppCompatActivity() {
         actual?.let { nombre.setText(it.nombre); direccion.setText(it.url) }
 
         val dialogo = MaterialAlertDialogBuilder(this)
-            .setTitle(if (actual == null) "Agregar sitio" else "Editar sitio")
+            .setTitle(if (actual == null) tr("Agregar sitio", "Add site") else tr("Editar sitio", "Edit site"))
             .setView(vista)
-            .setPositiveButton("Guardar", null)
-            .setNegativeButton("Cancelar", null)
+            .setPositiveButton(tr("Guardar", "Save"), null)
+            .setNegativeButton(tr("Cancelar", "Cancel"), null)
             .show()
         // Se valida antes de cerrar para poder mostrar el error en el campo
         dialogo.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val n = nombre.text?.toString()?.trim().orEmpty()
             val u = Enlaces.normalizarSitio(direccion.text?.toString())
-            campoNombre.error = if (n.isEmpty()) "Escribe un nombre" else null
-            campoDireccion.error = if (u == null) "Escribe una dirección válida, como pinterest.com" else null
+            campoNombre.error = if (n.isEmpty()) tr("Escribe un nombre", "Type a name") else null
+            campoDireccion.error = if (u == null) tr("Escribe una dirección válida, como pinterest.com", "Type a valid address, like pinterest.com") else null
             if (n.isEmpty() || u == null) return@setOnClickListener
             val lista = leerSitios().toMutableList()
             if (i != null && i < lista.size) lista[i] = Sitio(n, u) else lista.add(Sitio(n, u))
             guardarSitios(lista)
-            estado.text = if (actual == null) "Listo: \"$n\" ya está en tus sitios. Mantenlo presionado para editarlo." else "Se guardaron los cambios."
+            estado.text = if (actual == null) tr("Listo: \"$n\" ya está en tus sitios. Mantenlo presionado para editarlo.", "Done: \"$n\" is now in your sites. Long-press it to edit.") else tr("Se guardaron los cambios.", "Changes saved.")
             dialogo.dismiss()
         }
     }
@@ -489,11 +490,11 @@ class MainActivity : AppCompatActivity() {
             if (!prefs.getBoolean("consejoCompartir", false)) {
                 prefs.edit().putBoolean("consejoCompartir", true).apply()
                 android.widget.Toast.makeText(this,
-                    "Cuando veas algo que quieras guardar: Compartir → NeonFox",
+                    tr("Cuando veas algo que quieras guardar: Compartir → NeonFox", "When you see something you want to save: Share → NeonFox"),
                     android.widget.Toast.LENGTH_LONG).show()
             }
         } catch (e: Exception) {
-            estado.text = "No pude abrir la app."
+            estado.text = tr("No pude abrir la app.", "Couldn't open the app.")
         }
     }
 
@@ -520,7 +521,7 @@ class MainActivity : AppCompatActivity() {
             enlace.setText(urls.joinToString(" "))
             buscarCalidades()
         } else {
-            estado.text = "No hay ningún enlace copiado."
+            estado.text = tr("No hay ningún enlace copiado.", "There's no copied link.")
         }
     }
 
@@ -530,7 +531,7 @@ class MainActivity : AppCompatActivity() {
         if (ocupado) return
         val url = extraerEnlace(enlace.text?.toString())
         if (url == null) {
-            estado.text = "Escribe o pega un enlace válido (que empiece con http)."
+            estado.text = tr("Escribe o pega un enlace válido (que empiece con http).", "Type or paste a valid link (starting with http).")
             return
         }
         panelVideo.visibility = View.GONE
@@ -545,11 +546,11 @@ class MainActivity : AppCompatActivity() {
     private fun confirmarLote(urls: List<String>) {
         val clave = prefs.getString("calidad", "mejor") ?: "mejor"
         val muestra = urls.take(5).joinToString("\n") { "• " + Enlaces.corto(it) } +
-            if (urls.size > 5) "\n… y ${urls.size - 5} más" else ""
+            if (urls.size > 5) tr("\n… y ${urls.size - 5} más", "\n… and ${urls.size - 5} more") else ""
         MaterialAlertDialogBuilder(this)
-            .setTitle("Encontré ${urls.size} enlaces")
-            .setMessage("Se descargarán con tu calidad favorita: ${nombreCalidad(clave)}.\n\n$muestra")
-            .setPositiveButton("Descargar todos") { _, _ ->
+            .setTitle(tr("Encontré ${urls.size} enlaces", "Found ${urls.size} links"))
+            .setMessage(tr("Se descargarán con tu calidad favorita: ${nombreCalidad(clave)}.\n\n$muestra", "They'll download in your favorite quality: ${nombreCalidad(clave)}.\n\n$muestra"))
+            .setPositiveButton(tr("Descargar todos", "Download all")) { _, _ ->
                 val args = argsDeClave(clave)
                 Cola.agregarVarias(urls.map { u ->
                     Tarea(id = Cola.nuevoId(), url = u, titulo = Enlaces.corto(u), args = args)
@@ -557,9 +558,9 @@ class MainActivity : AppCompatActivity() {
                 DescargaService.iniciar(this)
                 lanzarParticulas(btnBuscar)
                 enlace.setText("")
-                estado.text = "Se agregaron ${urls.size} enlaces a la cola."
+                estado.text = tr("Se agregaron ${urls.size} enlaces a la cola.", "${urls.size} links added to the queue.")
             }
-            .setNegativeButton("Cancelar", null)
+            .setNegativeButton(tr("Cancelar", "Cancel"), null)
             .show()
     }
 
@@ -570,7 +571,7 @@ class MainActivity : AppCompatActivity() {
     private fun pareceLista(url: String) = Enlaces.esLista(url)
 
     private fun revisarLista(url: String) {
-        ponerOcupado(true, "Revisando la lista…")
+        ponerOcupado(true, tr("Revisando la lista…", "Checking the playlist…"))
         lifecycleScope.launch {
             trabajoActualizacion?.join()
             val entradas = withContext(Dispatchers.IO) {
@@ -594,19 +595,19 @@ class MainActivity : AppCompatActivity() {
 
             val clave = prefs.getString("calidad", "mejor") ?: "mejor"
             MaterialAlertDialogBuilder(this@MainActivity)
-                .setTitle("Lista de reproducción")
-                .setMessage("Encontré ${entradas.size} videos.\nSe agregan a la cola con tu calidad favorita: ${nombreCalidad(clave)}.")
-                .setPositiveButton("Toda la lista") { _, _ -> agregarLista(entradas, clave) }
-                .setNeutralButton("Solo este video") { _, _ -> consultarVideo(url) }
-                .setNegativeButton("Cancelar", null)
+                .setTitle(tr("Lista de reproducción", "Playlist"))
+                .setMessage(tr("Encontré ${entradas.size} videos.\nSe agregan a la cola con tu calidad favorita: ${nombreCalidad(clave)}.", "Found ${entradas.size} videos.\nThey'll be queued in your favorite quality: ${nombreCalidad(clave)}."))
+                .setPositiveButton(tr("Toda la lista", "Whole playlist")) { _, _ -> agregarLista(entradas, clave) }
+                .setNeutralButton(tr("Solo este video", "Just this video")) { _, _ -> consultarVideo(url) }
+                .setNegativeButton(tr("Cancelar", "Cancel"), null)
                 .show()
         }
     }
 
     private fun nombreCalidad(clave: String) = when {
-        clave == "audio" -> "solo audio (MP3)"
+        clave == "audio" -> tr("solo audio (MP3)", "audio only (MP3)")
         clave.startsWith("h") -> "${clave.drop(1)}p"
-        else -> "la mejor disponible"
+        else -> tr("la mejor disponible", "the best available")
     }
 
     private fun argsDeClave(clave: String) =
@@ -619,13 +620,13 @@ class MainActivity : AppCompatActivity() {
         })
         DescargaService.iniciar(this)
         enlace.setText("")
-        estado.text = "Se agregaron ${entradas.size} videos a la cola."
+        estado.text = tr("Se agregaron ${entradas.size} videos a la cola.", "${entradas.size} videos added to the queue.")
     }
 
     // ---------- Un solo video ----------
 
     private fun consultarVideo(url: String, reintento: Boolean = false) {
-        ponerOcupado(true, "Buscando el video…")
+        ponerOcupado(true, tr("Buscando el video…", "Looking up the video…"))
         lifecycleScope.launch {
             trabajoActualizacion?.join()
             try {
@@ -659,7 +660,7 @@ class MainActivity : AppCompatActivity() {
                 alturas.forEach { h -> pesoVideo(h).let { b -> opciones.add(Opcion(conPeso("Video ${h}p", b), "h$h", h, argsVideo(h), b)) } }
                 // MP3 a máxima calidad ≈ 256 kbps
                 val pesoMp3 = if (duracion > 0) (256_000 / 8 * duracion).toLong() else 0L
-                opciones.add(Opcion(conPeso("Solo audio (MP3)", pesoMp3), "audio", -1, argsAudio(), pesoMp3))
+                opciones.add(Opcion(conPeso(tr("Solo audio (MP3)", "Audio only (MP3)"), pesoMp3), "audio", -1, argsAudio(), pesoMp3))
 
                 calidades.adapter = ArrayAdapter(
                     this@MainActivity, android.R.layout.simple_spinner_dropdown_item, opciones
@@ -672,18 +673,18 @@ class MainActivity : AppCompatActivity() {
                 panelVideo.visibility = View.VISIBLE
                 miniatura.visibility = View.GONE
                 cargarMiniatura(info.thumbnail)
-                ponerOcupado(false, "Elige la calidad y toca Descargar.")
+                ponerOcupado(false, tr("Elige la calidad y toca Descargar.", "Choose the quality and tap Download."))
             } catch (e: Exception) {
                 enlaceConsultado = null
                 val m = e.message ?: ""
                 if (!reintento && (m.contains("yt-dlp -U") || m.contains("Unable to extract"))) {
                     // El sitio cambió: actualiza el motor y vuelve a intentar una vez
-                    ponerOcupado(false, "Actualizando el motor de descarga…")
+                    ponerOcupado(false, tr("Actualizando el motor de descarga…", "Updating the download engine…"))
                     actualizarMotor(manual = false, forzar = true)
                     trabajoActualizacion?.join()
                     consultarVideo(url, reintento = true)
                 } else {
-                    ponerOcupado(false, "No se pudo leer el video.\n" + resumenError(e))
+                    ponerOcupado(false, tr("No se pudo leer el video.\n", "Couldn't read the video.\n") + resumenError(e))
                 }
             }
         }
@@ -732,13 +733,13 @@ class MainActivity : AppCompatActivity() {
         val limiteMb = prefs.getLong("limiteAviso", 500L)
         if (limiteMb > 0 && opcion.bytes > limiteMb * 1024 * 1024) {
             MaterialAlertDialogBuilder(this)
-                .setTitle("Archivo pesado")
+                .setTitle(tr("Archivo pesado", "Large file"))
                 .setMessage(
-                    "Este archivo pesará aproximadamente ${Archivos.tamano(opcion.bytes)}.\n\n" +
-                        "Asegúrate de tener espacio y, de preferencia, Wi-Fi. ¿Descargar de todas formas?"
+                    tr("Este archivo pesará aproximadamente ${Archivos.tamano(opcion.bytes)}.\n\n", "This file will be about ${Archivos.tamano(opcion.bytes)}.\n\n") +
+                        tr("Asegúrate de tener espacio y, de preferencia, Wi-Fi. ¿Descargar de todas formas?", "Make sure you have space and, ideally, Wi-Fi. Download anyway?")
                 )
-                .setPositiveButton("Descargar") { _, _ -> confirmarDescarga(boton, opcion) }
-                .setNegativeButton("Elegir otra calidad", null)
+                .setPositiveButton(tr("Descargar", "Download")) { _, _ -> confirmarDescarga(boton, opcion) }
+                .setNegativeButton(tr("Elegir otra calidad", "Choose another quality"), null)
                 .show()
         } else {
             confirmarDescarga(boton, opcion)
@@ -764,7 +765,7 @@ class MainActivity : AppCompatActivity() {
         enlaceConsultado = null
         enlace.setText("")
         panelVideo.visibility = View.GONE
-        estado.text = "Agregado a la cola. Puedes pegar otro enlace o salir de la app."
+        estado.text = tr("Agregado a la cola. Puedes pegar otro enlace o salir de la app.", "Added to the queue. You can paste another link or leave the app.")
     }
 
     /** Vistas de la cola que ya están en pantalla, para no redibujarlas en cada % de avance */
@@ -782,12 +783,12 @@ class MainActivity : AppCompatActivity() {
         val terminadas = tareas.filter { !it.activa }
 
         val partes = mutableListOf<String>()
-        if (descargando.isNotEmpty()) partes += "${descargando.size} descargando"
-        if (enEspera.isNotEmpty()) partes += "${enEspera.size} en espera"
+        if (descargando.isNotEmpty()) partes += tr("${descargando.size} descargando", "${descargando.size} downloading")
+        if (enEspera.isNotEmpty()) partes += tr("${enEspera.size} en espera", "${enEspera.size} waiting")
         val listas = terminadas.count { it.estado == Estado.LISTO }
-        if (listas > 0) partes += "$listas listas"
+        if (listas > 0) partes += tr("$listas listas", "$listas done")
         val errores = terminadas.count { it.estado == Estado.ERROR }
-        if (errores > 0) partes += "$errores con error"
+        if (errores > 0) partes += tr("$errores con error", "$errores failed")
         findViewById<TextView>(R.id.resumenCola).text = partes.joinToString(" · ")
         findViewById<View>(R.id.btnCancelarTodo).visibility =
             if (descargando.size + enEspera.size > 1) View.VISIBLE else View.GONE
@@ -815,7 +816,7 @@ class MainActivity : AppCompatActivity() {
             // Después de las que esperan, un aviso de cuántas más hay
             if (ocultas > 0 && indice == descargando.size + enEspera.take(6).size - 1) {
                 listaCola.addView(TextView(this).apply {
-                    text = "… y $ocultas más en espera"
+                    text = tr("… y $ocultas más en espera", "… and $ocultas more waiting")
                     alpha = 0.7f
                     setPadding(0, 8, 0, 16)
                 })
@@ -826,11 +827,11 @@ class MainActivity : AppCompatActivity() {
     private fun llenarFila(v: View, t: Tarea) {
         v.findViewById<TextView>(R.id.colaTitulo).text = t.titulo
         v.findViewById<TextView>(R.id.colaEstado).text = when (t.estado) {
-            Estado.EN_ESPERA -> if (t.mensaje.isNotBlank()) t.mensaje else "En espera"
-            Estado.DESCARGANDO -> "Descargando · ${t.mensaje}"
-            Estado.LISTO -> "✓ Descargado"
+            Estado.EN_ESPERA -> if (t.mensaje.isNotBlank()) t.mensaje else tr("En espera", "Waiting")
+            Estado.DESCARGANDO -> tr("Descargando · ${t.mensaje}", "Downloading · ${t.mensaje}")
+            Estado.LISTO -> tr("✓ Descargado", "✓ Downloaded")
             Estado.ERROR -> "✗ ${t.mensaje}"
-            Estado.CANCELADO -> "Cancelada"
+            Estado.CANCELADO -> tr("Cancelada", "Cancelled")
         }
         val barra = v.findViewById<LinearProgressIndicator>(R.id.colaProgreso)
         barra.visibility = if (t.estado == Estado.DESCARGANDO) View.VISIBLE else View.GONE
@@ -877,10 +878,10 @@ class MainActivity : AppCompatActivity() {
     private fun actualizarMotor(manual: Boolean, forzar: Boolean = false) {
         if (trabajoActualizacion?.isActive == true) return
         if (Cola.hayActivas()) {
-            if (manual) Toast.makeText(this, "Espera a que terminen las descargas.", Toast.LENGTH_SHORT).show()
+            if (manual) Toast.makeText(this, tr("Espera a que terminen las descargas.", "Wait for the downloads to finish."), Toast.LENGTH_SHORT).show()
             return
         }
-        if (manual) opciones.mostrarEstadoMotor("Actualizando…")
+        if (manual) opciones.mostrarEstadoMotor(tr("Actualizando…", "Updating…"))
         trabajoActualizacion = lifecycleScope.launch {
             try {
                 val r = withContext(Dispatchers.IO) {
@@ -893,12 +894,12 @@ class MainActivity : AppCompatActivity() {
                 opciones.refrescarMotor()
                 if (manual) {
                     val msg = if (r == YoutubeDL.UpdateStatus.ALREADY_UP_TO_DATE)
-                        "El motor ya está al día" else "Motor actualizado"
+                        tr("El motor ya está al día", "The engine is up to date") else tr("Motor actualizado", "Engine updated")
                     Toast.makeText(this@MainActivity, msg, Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
                 opciones.refrescarMotor()
-                if (manual) Toast.makeText(this@MainActivity, "No se pudo actualizar", Toast.LENGTH_SHORT).show()
+                if (manual) Toast.makeText(this@MainActivity, tr("No se pudo actualizar", "Couldn't update"), Toast.LENGTH_SHORT).show()
             }
         }
     }

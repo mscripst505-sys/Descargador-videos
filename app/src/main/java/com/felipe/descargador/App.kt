@@ -22,6 +22,7 @@ class App : Application() {
         if (esProcesoDeError()) return
         AtrapaErrores.instalar(this)
         Tema.aplicarModo(this)
+        Idioma.aplicar(this)
         // La cola se guarda en el teléfono y se recupera si Android cerró la app
         ColaGuardado.restaurar(this)
         alcance.launch {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/nav_inicio" android:icon="@drawable/ic_inicio" android:title="Inicio" />
-    <item android:id="@+id/nav_buscar" android:icon="@drawable/ic_buscar" android:title="Buscar" />
-    <item android:id="@+id/nav_opciones" android:icon="@drawable/ic_opciones" android:title="Opciones" />
+    <item android:id="@+id/nav_inicio" android:icon="@drawable/ic_inicio" android:title="@string/nav_inicio" />
+    <item android:id="@+id/nav_buscar" android:icon="@drawable/ic_buscar" android:title="@string/nav_buscar" />
+    <item android:id="@+id/nav_opciones" android:icon="@drawable/ic_opciones" android:title="@string/opciones" />
 </menu>

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## NeonFox 5.9
+- NeonFox ahora está en inglés y español. Por defecto usa el idioma del teléfono; se puede cambiar en Opciones → Idioma · Language.
+- Los subtítulos se descargan en el idioma de la app.
+- Las notas de cada versión se muestran en el idioma de la app.
+
 ## NeonFox 5.8
 - Los recuadros de Inicio muestran el ícono de cada sitio: el de la app instalada o el que publica el propio sitio. Mientras carga, se ve la inicial en un círculo de color.
 

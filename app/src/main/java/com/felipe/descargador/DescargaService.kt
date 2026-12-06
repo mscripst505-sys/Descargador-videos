@@ -49,7 +49,7 @@ class DescargaService : Service() {
             val t = Cola.buscar(id) ?: return
             if (!t.activa) return
             val estabaDescargando = t.estado == Estado.DESCARGANDO
-            Cola.actualizar(id) { it.copy(estado = Estado.CANCELADO, mensaje = "Cancelada") }
+            Cola.actualizar(id) { it.copy(estado = Estado.CANCELADO, mensaje = tr("Cancelada", "Cancelled")) }
             if (estabaDescargando) {
                 Thread {
                     try { YoutubeDL.getInstance().destroyProcessById(id) } catch (e: Exception) { }
@@ -75,7 +75,7 @@ class DescargaService : Service() {
         if (intent?.action == ACCION_CANCELAR) {
             intent.getStringExtra(EXTRA_ID)?.let { cancelar(it) }
         }
-        val notif = notificacionProgreso("Preparando descarga…", 0, true, null)
+        val notif = notificacionProgreso(tr("Preparando descarga…", "Preparing download…"), 0, true, null)
         ServiceCompat.startForeground(
             this, ID_NOTIF, notif,
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
@@ -114,7 +114,7 @@ class DescargaService : Service() {
     }
 
     private fun descargar(t: Tarea) {
-        Cola.actualizar(t.id) { it.copy(estado = Estado.DESCARGANDO, progreso = 0, mensaje = "Iniciando…") }
+        Cola.actualizar(t.id) { it.copy(estado = Estado.DESCARGANDO, progreso = 0, mensaje = tr("Iniciando…", "Starting…")) }
         mostrarProgreso(t.titulo, 0, true, t.id, forzar = true)
 
         val carpeta = Archivos.carpetaPara(Formatos.esSoloAudio(t.args))
@@ -139,8 +139,8 @@ class DescargaService : Service() {
             YoutubeDL.getInstance().execute(request, t.id) { pct, eta, _ ->
                 val p = if (pct >= 0) pct.toInt() else -1
                 val msg = when {
-                    p < 0 -> "Procesando…"
-                    eta > 0 -> "$p% · faltan ${formatoTiempo(eta)}"
+                    p < 0 -> tr("Procesando…", "Processing…")
+                    eta > 0 -> tr("$p% · faltan ${formatoTiempo(eta)}", "$p% · ${formatoTiempo(eta)} left")
                     else -> "$p%"
                 }
                 Cola.actualizar(t.id) {
@@ -162,10 +162,10 @@ class DescargaService : Service() {
                 ?.let { Archivos.nombreBonito(it) } ?: t.titulo
             Cola.actualizar(t.id) {
                 if (it.estado == Estado.DESCARGANDO)
-                    it.copy(estado = Estado.LISTO, progreso = 100, mensaje = "Descargado", titulo = titulo)
+                    it.copy(estado = Estado.LISTO, progreso = 100, mensaje = tr("Descargado", "Downloaded"), titulo = titulo)
                 else it
             }
-            avisoTerminado("Descarga lista", titulo)
+            avisoTerminado(tr("Descarga lista", "Download complete"), titulo)
         } catch (e: Exception) {
             Archivos.limpiarTemporales()
             guardarMiniaturas(carpeta, antes)
@@ -173,7 +173,7 @@ class DescargaService : Service() {
             if (actual?.estado != Estado.CANCELADO) {
                 val error = resumenError(e)
                 Cola.actualizar(t.id) { it.copy(estado = Estado.ERROR, mensaje = error) }
-                avisoTerminado("Falló la descarga", t.titulo)
+                avisoTerminado(tr("Falló la descarga", "Download failed"), t.titulo)
             }
         }
     }
@@ -201,10 +201,10 @@ class DescargaService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val nm = getSystemService(NotificationManager::class.java)
             nm.createNotificationChannel(
-                NotificationChannel(CANAL_PROGRESO, "Progreso de descargas", NotificationManager.IMPORTANCE_LOW)
+                NotificationChannel(CANAL_PROGRESO, tr("Progreso de descargas", "Download progress"), NotificationManager.IMPORTANCE_LOW)
             )
             nm.createNotificationChannel(
-                NotificationChannel(CANAL_LISTO, "Descargas terminadas", NotificationManager.IMPORTANCE_DEFAULT)
+                NotificationChannel(CANAL_LISTO, tr("Descargas terminadas", "Finished downloads"), NotificationManager.IMPORTANCE_DEFAULT)
             )
         }
     }
@@ -226,8 +226,8 @@ class DescargaService : Service() {
             .setSmallIcon(android.R.drawable.stat_sys_download)
             .setContentTitle(titulo)
             .setContentText(
-                (if (indeterminado) "Procesando…" else "$progreso%") +
-                    (if (pendientes > 0) " · $pendientes en espera" else "")
+                (if (indeterminado) tr("Procesando…", "Processing…") else "$progreso%") +
+                    (if (pendientes > 0) tr(" · $pendientes en espera", " · $pendientes waiting") else "")
             )
             .setProgress(100, progreso, indeterminado)
             .setOngoing(true)
@@ -240,7 +240,7 @@ class DescargaService : Service() {
                     .setAction(ACCION_CANCELAR).putExtra(EXTRA_ID, id),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            b.addAction(android.R.drawable.ic_menu_close_clear_cancel, "Cancelar", cancelar)
+            b.addAction(android.R.drawable.ic_menu_close_clear_cancel, tr("Cancelar", "Cancel"), cancelar)
         }
         return b.build()
     }
@@ -291,7 +291,7 @@ class DescargaService : Service() {
                 avisado = true
                 try {
                     NotificationManagerCompat.from(this).notify(
-                        ID_NOTIF, notificacionProgreso("Esperando Wi-Fi para descargar…", 0, true, null)
+                        ID_NOTIF, notificacionProgreso(tr("Esperando Wi-Fi para descargar…", "Waiting for Wi-Fi to download…"), 0, true, null)
                     )
                 } catch (e: SecurityException) { }
             }

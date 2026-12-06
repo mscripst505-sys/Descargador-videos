@@ -29,7 +29,8 @@ class ErrorActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val traza = intent.getStringExtra(EXTRA_TRAZA) ?: "Sin detalles"
+        Idioma.actualizar(this)
+        val traza = intent.getStringExtra(EXTRA_TRAZA) ?: tr("Sin detalles", "No details")
         val d = resources.displayMetrics.density
         val p = (16 * d).toInt()
 
@@ -39,13 +40,13 @@ class ErrorActivity : Activity() {
             setBackgroundColor(Color.parseColor("#121212"))
         }
         raiz.addView(TextView(this).apply {
-            text = "😿 NeonFox tuvo un problema"
+            text = tr("😿 NeonFox tuvo un problema", "😿 NeonFox ran into a problem")
             textSize = 22f
             setTextColor(Color.WHITE)
             setTypeface(typeface, Typeface.BOLD)
         })
         raiz.addView(TextView(this).apply {
-            text = "La app se cerró por un error. Copia el detalle y envíalo para que se pueda corregir."
+            text = tr("La app se cerró por un error. Copia el detalle y envíalo para que se pueda corregir.", "The app closed because of an error. Copy the details and send them so it can be fixed.")
             textSize = 15f
             setTextColor(Color.parseColor("#CCCCCC"))
             setPadding(0, p / 2, 0, p)
@@ -53,24 +54,24 @@ class ErrorActivity : Activity() {
 
         val botones = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         botones.addView(Button(this).apply {
-            text = "Copiar error"
+            text = tr("Copiar error", "Copy error")
             setOnClickListener {
                 val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 cm.setPrimaryClip(ClipData.newPlainText("Error de NeonFox", traza))
-                Toast.makeText(this@ErrorActivity, "Error copiado", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@ErrorActivity, tr("Error copiado", "Error copied"), Toast.LENGTH_SHORT).show()
             }
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         botones.addView(Button(this).apply {
-            text = "Reportar"
+            text = tr("Reportar", "Report")
             setOnClickListener {
-                val cuerpo = Uri.encode("Describe qué estabas haciendo:\n\n\n```\n${traza.take(3000)}\n```")
+                val cuerpo = Uri.encode(tr("Describe qué estabas haciendo:\n\n\n```\n${traza.take(3000)}\n```", "Describe what you were doing:\n\n\n```\n${traza.take(3000)}\n```"))
                 val url = "https://github.com/mscripst505-sys/Descargador-videos/issues/new?title=" +
-                    Uri.encode("La app se cierra") + "&body=" + cuerpo
+                    Uri.encode(tr("La app se cierra", "The app crashes")) + "&body=" + cuerpo
                 try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (e: Exception) { }
             }
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         botones.addView(Button(this).apply {
-            text = "Reabrir"
+            text = tr("Reabrir", "Reopen")
             setOnClickListener {
                 startActivity(Intent(this@ErrorActivity, MainActivity::class.java)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))

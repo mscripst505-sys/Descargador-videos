@@ -63,7 +63,7 @@ class HistorialSeccion(
     private val seleccion = mutableSetOf<String>()
     private val seleccionando get() = seleccion.isNotEmpty()
 
-    private val ordenes = listOf("Más recientes", "Más antiguos", "Más pesados", "Más ligeros", "Nombre (A-Z)")
+    private val ordenes = listOf("Más recientes", "Más antiguos", "Más pesados", "Más ligeros", tr("Nombre (A-Z)", "Name (A-Z)"))
     private val textosBoton = listOf("Recientes ▾", "Antiguos ▾", "Pesados ▾", "Ligeros ▾", "A-Z ▾")
     private var orden = prefs.getInt("orden", 0).coerceIn(0, 4)
 
@@ -123,17 +123,17 @@ class HistorialSeccion(
         val filtrando = n != todos.size
         resumen.text = when {
             todos.isEmpty() -> ""
-            n == 0 -> "Sin resultados"
-            filtrando -> "Mostrando $n de ${todos.size} · ${Archivos.tamano(total)}"
-            n == 1 -> "1 archivo"
-            else -> "$n archivos"
+            n == 0 -> tr("Sin resultados", "No results")
+            filtrando -> tr("Mostrando $n de ${todos.size} · ${Archivos.tamano(total)}", "Showing $n of ${todos.size} · ${Archivos.tamano(total)}")
+            n == 1 -> tr("1 archivo", "1 file")
+            else -> tr("$n archivos", "$n files")
         }
         if (todos.isEmpty()) {
-            vacioTitulo.text = "Aquí aparecerán tus descargas"
-            vacioTexto.text = "Pega un enlace en Inicio y NeonFox se encarga del resto."
+            vacioTitulo.text = tr("Aquí aparecerán tus descargas", "Your downloads will show up here")
+            vacioTexto.text = tr("Pega un enlace en Inicio y NeonFox se encarga del resto.", "Paste a link on Home and NeonFox takes care of the rest.")
         } else {
-            vacioTitulo.text = "Sin resultados"
-            vacioTexto.text = "Prueba con otro nombre o cambia el filtro de fecha."
+            vacioTitulo.text = tr("Sin resultados", "No results")
+            vacioTexto.text = tr("Prueba con otro nombre o cambia el filtro de fecha.", "Try another name or change the date filter.")
         }
         vacio.visibility = if (n == 0) View.VISIBLE else View.GONE
         lista.visibility = if (n == 0) View.GONE else View.VISIBLE
@@ -157,9 +157,9 @@ class HistorialSeccion(
             val intent = Intent(Intent.ACTION_VIEW)
                 .setDataAndType(uriDe(f), Archivos.tipo(f))
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            act.startActivity(Intent.createChooser(intent, "Abrir con"))
+            act.startActivity(Intent.createChooser(intent, tr("Abrir con", "Open with")))
         } catch (e: Exception) {
-            Toast.makeText(act, "No se pudo abrir el archivo", Toast.LENGTH_SHORT).show()
+            Toast.makeText(act, tr("No se pudo abrir el archivo", "Couldn't open the file"), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -169,26 +169,26 @@ class HistorialSeccion(
                 .setType(Archivos.tipo(f))
                 .putExtra(Intent.EXTRA_STREAM, uriDe(f))
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            act.startActivity(Intent.createChooser(intent, "Compartir con"))
+            act.startActivity(Intent.createChooser(intent, tr("Compartir con", "Share with")))
         } catch (e: Exception) {
-            Toast.makeText(act, "No se pudo compartir el archivo", Toast.LENGTH_SHORT).show()
+            Toast.makeText(act, tr("No se pudo compartir el archivo", "Couldn't share the file"), Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun confirmarBorrado(f: File) {
         AlertDialog.Builder(act)
-            .setTitle("¿Eliminar este archivo?")
+            .setTitle(tr("¿Eliminar este archivo?", "Delete this file?"))
             .setMessage(Archivos.nombreBonito(f))
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Eliminar") { _, _ ->
+            .setNegativeButton(tr("Cancelar", "Cancel"), null)
+            .setPositiveButton(tr("Eliminar", "Delete")) { _, _ ->
                 if (f.delete()) {
                     Archivos.borrarMiniatura(act, f)
                     cache.remove(f.absolutePath)
                     MediaScannerConnection.scanFile(act, arrayOf(f.absolutePath), null, null)
-                    Toast.makeText(act, "Archivo eliminado", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(act, tr("Archivo eliminado", "File deleted"), Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(
-                        act, "No se pudo eliminar. Bórralo desde tu galería o tus archivos.",
+                        act, tr("No se pudo eliminar. Bórralo desde tu galería o tus archivos.", "Couldn't delete it. Remove it from your gallery or file manager."),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -227,7 +227,7 @@ class HistorialSeccion(
 
     private fun elegirOrden() {
         MaterialAlertDialogBuilder(act)
-            .setTitle("Ordenar por")
+            .setTitle(tr("Ordenar por", "Sort by"))
             .setSingleChoiceItems(ordenes.toTypedArray(), orden) { d, i ->
                 orden = i
                 prefs.edit().putInt("orden", i).apply()
@@ -269,7 +269,7 @@ class HistorialSeccion(
         barraSeleccion.visibility = if (seleccionando) View.VISIBLE else View.GONE
         val n = seleccion.size
         val peso = archivos.filter { it.absolutePath in seleccion }.sumOf { it.length() }
-        cuentaSeleccion.text = (if (n == 1) "1 seleccionado" else "$n seleccionados") +
+        cuentaSeleccion.text = (if (n == 1) tr("1 seleccionado", "1 selected") else tr("$n seleccionados", "$n selected")) +
             " · ${Archivos.tamano(peso)}"
     }
 
@@ -286,9 +286,9 @@ class HistorialSeccion(
                 .setType(tipo)
                 .putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            act.startActivity(Intent.createChooser(intent, "Compartir ${lista.size} archivos"))
+            act.startActivity(Intent.createChooser(intent, tr("Compartir ${lista.size} archivos", "Share ${lista.size} files")))
         } catch (e: Exception) {
-            Toast.makeText(act, "No se pudieron compartir", Toast.LENGTH_SHORT).show()
+            Toast.makeText(act, tr("No se pudieron compartir", "Couldn't share them"), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -297,10 +297,10 @@ class HistorialSeccion(
         if (lista.isEmpty()) return
         val peso = Archivos.tamano(lista.sumOf { it.length() })
         MaterialAlertDialogBuilder(act)
-            .setTitle("¿Eliminar ${lista.size} archivos?")
-            .setMessage("Se liberarán $peso. Esta acción no se puede deshacer.")
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Eliminar") { _, _ ->
+            .setTitle(tr("¿Eliminar ${lista.size} archivos?", "Delete ${lista.size} files?"))
+            .setMessage(tr("Se liberarán $peso. Esta acción no se puede deshacer.", "This frees up $peso. This can't be undone."))
+            .setNegativeButton(tr("Cancelar", "Cancel"), null)
+            .setPositiveButton(tr("Eliminar", "Delete")) { _, _ ->
                 var fallidos = 0
                 lista.forEach { f ->
                     if (f.delete()) {
@@ -311,7 +311,7 @@ class HistorialSeccion(
                 MediaScannerConnection.scanFile(act, lista.map { it.absolutePath }.toTypedArray(), null, null)
                 Toast.makeText(
                     act,
-                    if (fallidos == 0) "Archivos eliminados" else "No se pudieron eliminar $fallidos",
+                    if (fallidos == 0) tr("Archivos eliminados", "Files deleted") else tr("No se pudieron eliminar $fallidos", "Couldn't delete $fallidos"),
                     Toast.LENGTH_SHORT
                 ).show()
                 seleccion.clear()

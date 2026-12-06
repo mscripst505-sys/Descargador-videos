@@ -15,7 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Opciones"
+            android:text="@string/opciones"
             android:textSize="26sp"
             android:textStyle="bold" />
 
@@ -99,7 +99,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Apariencia"
+                        android:text="@string/apariencia"
                         android:textColor="?attr/colorPrimary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -121,7 +121,7 @@
                         android:layout_weight="1"
                         android:paddingStart="2dp"
                         android:paddingEnd="2dp"
-                        android:text="Auto"
+                        android:text="@string/auto"
                         android:textSize="13sp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -132,7 +132,7 @@
                         android:layout_weight="1"
                         android:paddingStart="4dp"
                         android:paddingEnd="4dp"
-                        android:text="Claro"
+                        android:text="@string/claro"
                         android:textSize="13sp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -143,9 +143,41 @@
                         android:layout_weight="1"
                         android:paddingStart="4dp"
                         android:paddingEnd="4dp"
-                        android:text="Oscuro"
+                        android:text="@string/oscuro"
                         android:textSize="13sp" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                <LinearLayout
+                    android:id="@+id/filaIdioma"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="52dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/idioma"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/idiomaActual"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:alpha="0.8"
+                        android:textSize="14sp" />
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:alpha="0.6"
+                        android:src="@drawable/ic_flecha" />
+                </LinearLayout>
 
                 <!-- Fila compacta: "Color de la app ● Verde ⌄"; al tocarla se despliega la paleta -->
                 <LinearLayout
@@ -162,7 +194,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Color de la app"
+                        android:text="@string/color_app"
                         android:textSize="15sp" />
 
                     <View
@@ -214,7 +246,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Colores de mi fondo de pantalla"
+                            android:text="@string/colores_fondo"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -260,7 +292,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Descargas"
+                        android:text="@string/descargas"
                         android:textColor="?attr/colorPrimary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -284,14 +316,14 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Calidad favorita"
+                            android:text="@string/calidad_favorita"
                             android:textSize="15sp" />
                         <TextView
                             android:id="@+id/calidadActual"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="Mejor disponible"
+                            android:text="@string/mejor_disponible"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -320,14 +352,14 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Detectar enlaces copiados"
+                            android:text="@string/detectar_enlaces"
                             android:textSize="15sp" />
                         <TextView
                             android:id="@+id/subPortapapeles"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="Te pregunta al abrir NeonFox"
+                            android:text="@string/detectar_enlaces_sub"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -356,7 +388,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Descargar solo con Wi-Fi"
+                            android:text="@string/solo_wifi"
                             android:textSize="15sp" />
 
                         <TextView
@@ -364,7 +396,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="Ahorra tus datos móviles"
+                            android:text="@string/solo_wifi_sub"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -392,7 +424,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Subtítulos en español"
+                            android:text="@string/subtitulos"
                             android:textSize="15sp" />
 
                         <TextView
@@ -400,7 +432,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="Se incluyen en el video cuando existen"
+                            android:text="@string/subtitulos_sub"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -428,14 +460,14 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Saltar patrocinios (YouTube)"
+                            android:text="@string/patrocinios"
                             android:textSize="15sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="Quita los anuncios dentro del video; en música, también intros y partes habladas"
+                            android:text="@string/patrocinios_sub"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -463,7 +495,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Avisar si un archivo pesa más de"
+                            android:text="@string/aviso_tamano"
                             android:textSize="15sp" />
 
                         <TextView
@@ -499,14 +531,14 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Carpeta de descargas"
+                            android:text="@string/carpeta"
                             android:textSize="15sp" />
                         <TextView
                             android:id="@+id/carpetaTexto"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="Descargas/NeonFox (Videos y Música)"
+                            android:text="@string/carpeta_sub"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -553,7 +585,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Efectos"
+                        android:text="@string/efectos"
                         android:textColor="?attr/colorPrimary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -578,7 +610,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Pantalla de bienvenida"
+                            android:text="@string/bienvenida"
                             android:textSize="15sp" />
 
                         <TextView
@@ -586,7 +618,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="El zorrito te saluda al abrir NeonFox"
+                            android:text="@string/bienvenida_sub"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -613,7 +645,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Vibración y rebote al tocar"
+                            android:text="@string/vibracion"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -641,7 +673,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Partículas al descargar"
+                            android:text="@string/particulas"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -687,7 +719,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Acerca de"
+                        android:text="@string/acerca"
                         android:textColor="?attr/colorPrimary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -705,13 +737,13 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Buscar actualizaciones de NeonFox"
+                        android:text="@string/buscar_actualizaciones"
                         android:textSize="15sp" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:alpha="0.7"
-                        android:text="Se descarga e instala desde la app"
+                        android:text="@string/buscar_actualizaciones_sub"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -733,14 +765,14 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Motor de descarga"
+                            android:text="@string/motor"
                             android:textSize="15sp" />
                         <TextView
                             android:id="@+id/infoMotor"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.7"
-                            android:text="Se actualiza solo una vez al día"
+                            android:text="@string/motor_sub"
                             android:textSize="12sp" />
                     </LinearLayout>
 
@@ -749,7 +781,7 @@
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Actualizar" />
+                        android:text="@string/actualizar" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -770,7 +802,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Aviso de uso"
+                            android:text="@string/aviso_titulo"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -799,7 +831,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Licencia GPL-3.0"
+                            android:text="@string/licencia"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -823,7 +855,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Política de privacidad"
+                        android:text="@string/privacidad"
                         android:textSize="15sp" />
 
                     <ImageView
@@ -846,7 +878,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Créditos"
+                        android:text="@string/creditos"
                         android:textSize="15sp" />
 
                     <ImageView
@@ -869,7 +901,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Código fuente"
+                        android:text="@string/codigo"
                         android:textSize="15sp" />
 
                     <ImageView
@@ -892,7 +924,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Reportar un problema"
+                        android:text="@string/reportar"
                         android:textSize="15sp" />
 
                     <ImageView

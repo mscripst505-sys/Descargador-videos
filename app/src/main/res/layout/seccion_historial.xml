@@ -13,7 +13,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Mis descargas"
+        android:text="@string/mis_descargas"
         android:textSize="26sp"
         android:textStyle="bold" />
 
@@ -35,17 +35,17 @@
 
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
                 <TextView android:id="@+id/statArchivos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/colorOnPrimaryContainer" android:textSize="20sp" android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:alpha="0.8" android:text="archivos" android:textColor="?attr/colorOnPrimaryContainer" android:textSize="12sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:alpha="0.8" android:text="@string/archivos" android:textColor="?attr/colorOnPrimaryContainer" android:textSize="12sp" />
             </LinearLayout>
 
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
                 <TextView android:id="@+id/statOcupan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 KB" android:textColor="?attr/colorOnPrimaryContainer" android:textSize="20sp" android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:alpha="0.8" android:text="ocupan" android:textColor="?attr/colorOnPrimaryContainer" android:textSize="12sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:alpha="0.8" android:text="@string/ocupan" android:textColor="?attr/colorOnPrimaryContainer" android:textSize="12sp" />
             </LinearLayout>
 
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
                 <TextView android:id="@+id/statLibre" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="?attr/colorOnPrimaryContainer" android:textSize="20sp" android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:alpha="0.8" android:text="libres" android:textColor="?attr/colorOnPrimaryContainer" android:textSize="12sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:alpha="0.8" android:text="@string/libres" android:textColor="?attr/colorOnPrimaryContainer" android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
@@ -68,7 +68,7 @@
             android:id="@+id/busqueda"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Buscar en tus descargas…"
+            android:hint="@string/buscar_descargas"
             android:imeOptions="actionSearch"
             android:inputType="text"
             android:maxLines="1" />
@@ -89,10 +89,10 @@
             app:singleLine="true"
             app:singleSelection="true">
 
-            <com.google.android.material.chip.Chip android:id="@+id/chipTodo" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Todo" />
-            <com.google.android.material.chip.Chip android:id="@+id/chipHoy" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hoy" />
-            <com.google.android.material.chip.Chip android:id="@+id/chipSemana" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Últimos 7 días" />
-            <com.google.android.material.chip.Chip android:id="@+id/chipMes" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Últimos 30 días" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipTodo" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/todo" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipHoy" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hoy" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipSemana" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ultimos_7" />
+            <com.google.android.material.chip.Chip android:id="@+id/chipMes" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ultimos_30" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
@@ -105,9 +105,9 @@
         app:singleLine="true"
         app:singleSelection="true">
 
-        <com.google.android.material.chip.Chip android:id="@+id/chipTipoTodo" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Todo" />
-        <com.google.android.material.chip.Chip android:id="@+id/chipVideos" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Videos" />
-        <com.google.android.material.chip.Chip android:id="@+id/chipMusica" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Música" />
+        <com.google.android.material.chip.Chip android:id="@+id/chipTipoTodo" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/todo" />
+        <com.google.android.material.chip.Chip android:id="@+id/chipVideos" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/videos" />
+        <com.google.android.material.chip.Chip android:id="@+id/chipMusica" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/musica" />
     </com.google.android.material.chip.ChipGroup>
 
     <LinearLayout
@@ -131,7 +131,7 @@
             android:layout_height="40dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
-            android:text="Recientes ▾"
+            android:text="@string/orden_recientes"
             android:textSize="13sp"
             app:cornerRadius="20dp" />
     </LinearLayout>
@@ -162,7 +162,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Seleccionar todo"
+            android:contentDescription="@string/seleccionar_todo"
             android:src="@android:drawable/checkbox_on_background" />
 
         <ImageButton
@@ -170,7 +170,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Compartir"
+            android:contentDescription="@string/compartir"
             android:src="@android:drawable/ic_menu_share" />
 
         <ImageButton
@@ -178,7 +178,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Eliminar"
+            android:contentDescription="@string/eliminar"
             android:src="@android:drawable/ic_menu_delete" />
 
         <ImageButton
@@ -186,7 +186,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Cancelar"
+            android:contentDescription="@string/cancelar"
             android:src="@android:drawable/ic_menu_close_clear_cancel" />
     </LinearLayout>
 
@@ -225,7 +225,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Aquí aparecerán tus descargas"
+            android:text="@string/vacio_titulo"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -236,14 +236,14 @@
             android:layout_marginTop="4dp"
             android:alpha="0.75"
             android:gravity="center"
-            android:text="Pega un enlace en Inicio y NeonFox se encarga del resto." />
+            android:text="@string/vacio_texto" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnIrDescargar"
             android:layout_width="wrap_content"
             android:layout_height="52dp"
             android:layout_marginTop="16dp"
-            android:text="Ir a descargar"
+            android:text="@string/ir_descargar"
             app:cornerRadius="26dp"
             app:icon="@drawable/ic_descargar" />
     </LinearLayout>

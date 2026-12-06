@@ -42,7 +42,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Reintentar"
+        android:contentDescription="@string/reintentar"
         android:src="@drawable/ic_reintentar"
         android:visibility="gone" />
 
@@ -51,6 +51,6 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Cancelar"
+        android:contentDescription="@string/cancelar"
         android:src="@android:drawable/ic_menu_close_clear_cancel" />
 </LinearLayout>
