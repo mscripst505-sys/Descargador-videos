@@ -63,8 +63,10 @@ class HistorialSeccion(
     private val seleccion = mutableSetOf<String>()
     private val seleccionando get() = seleccion.isNotEmpty()
 
-    private val ordenes = listOf("Más recientes", "Más antiguos", "Más pesados", "Más ligeros", tr("Nombre (A-Z)", "Name (A-Z)"))
-    private val textosBoton = listOf("Recientes ▾", "Antiguos ▾", "Pesados ▾", "Ligeros ▾", "A-Z ▾")
+    private val ordenes = listOf(tr("Más recientes", "Newest"), tr("Más antiguos", "Oldest"), tr("Más pesados", "Largest"),
+        tr("Más ligeros", "Smallest"), tr("Nombre (A-Z)", "Name (A-Z)"))
+    private val textosBoton = listOf(tr("Recientes ▾", "Newest ▾"), tr("Antiguos ▾", "Oldest ▾"), tr("Pesados ▾", "Largest ▾"),
+        tr("Ligeros ▾", "Smallest ▾"), "A-Z ▾")
     private var orden = prefs.getInt("orden", 0).coerceIn(0, 4)
 
     private var todos: List<File> = emptyList()

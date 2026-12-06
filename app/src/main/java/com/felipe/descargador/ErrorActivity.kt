@@ -105,7 +105,7 @@ object AtrapaErrores {
                     app.packageManager.getPackageInfo(app.packageName, 0).versionName
                 } catch (x: Exception) { "?" }
                 val traza = "NeonFox $version · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · " +
-                    "${Build.MANUFACTURER} ${Build.MODEL}\nHilo: ${hilo.name}\n\n" +
+                    tr("${Build.MANUFACTURER} ${Build.MODEL}\nHilo: ${hilo.name}\n\n", "${Build.MANUFACTURER} ${Build.MODEL}\nThread: ${hilo.name}\n\n") +
                     android.util.Log.getStackTraceString(e)
                 app.startActivity(
                     Intent(app, ErrorActivity::class.java)

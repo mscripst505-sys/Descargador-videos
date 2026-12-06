@@ -288,7 +288,7 @@ class MainActivity : AppCompatActivity() {
     private fun actualizarInicio() {
         val archivos = Archivos.descargas()
         val n = archivos.size
-        findViewById<TextView>(R.id.statDescargas).text = if (n == 1) "1 descarga" else "$n descargas"
+        findViewById<TextView>(R.id.statDescargas).text = if (n == 1) tr("1 descarga", "1 download") else tr("$n descargas", "$n downloads")
         findViewById<TextView>(R.id.statPeso).text = Archivos.tamano(archivos.sumOf { it.length() })
 
         val panel = findViewById<View>(R.id.panelRecientes)
@@ -654,7 +654,7 @@ class MainActivity : AppCompatActivity() {
 
                 val opciones = mutableListOf(
                     alturas.firstOrNull()?.let { pesoVideo(it) }.let { b ->
-                        Opcion(conPeso("Mejor calidad disponible", b ?: 0L), "mejor", Int.MAX_VALUE, argsVideo(null), b ?: 0L)
+                        Opcion(conPeso(tr("Mejor calidad disponible", "Best quality available"), b ?: 0L), "mejor", Int.MAX_VALUE, argsVideo(null), b ?: 0L)
                     }
                 )
                 alturas.forEach { h -> pesoVideo(h).let { b -> opciones.add(Opcion(conPeso("Video ${h}p", b), "h$h", h, argsVideo(h), b)) } }

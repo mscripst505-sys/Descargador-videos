@@ -1,17 +1,11 @@
-## NeonFox 5.9
+## NeonFox 5.9.1
 
-- **NeonFox ahora habla inglés** 🇺🇸🇲🇽: toda la app está en español e inglés.
-- Usa el idioma de tu teléfono automáticamente, o elige otro en **Opciones → Idioma · Language**.
-- Los subtítulos se descargan en el idioma de la app.
-
-**Instalar:** si tienes la 5.7 o más nueva, toca "Actualizar" en la ventana que aparece al abrir NeonFox. Si no, entra a https://mscripst505-sys.github.io/Descargador-videos/.
+- Se tradujeron al inglés algunos textos que faltaban: el contador de descargas, el orden de Mis descargas y "Mejor calidad disponible".
+- Incluye todo lo de la 5.9: NeonFox en **español e inglés**, con selector en **Opciones → Idioma · Language**.
 
 <!-- en -->
 
-## NeonFox 5.9
+## NeonFox 5.9.1
 
-- **NeonFox now speaks English** 🇺🇸🇲🇽: the whole app is available in English and Spanish.
-- It follows your phone's language automatically, or pick one in **Settings → Language · Idioma**.
-- Subtitles are downloaded in the app's language.
-
-**Install:** if you have 5.7 or newer, tap "Update" in the window that appears when you open NeonFox. Otherwise, go to https://mscripst505-sys.github.io/Descargador-videos/.
+- Translated a few texts that were still in Spanish: the download counter, the sort options in My downloads and "Best quality available".
+- Includes everything from 5.9: NeonFox in **English and Spanish**, with a picker in **Settings → Language · Idioma**.

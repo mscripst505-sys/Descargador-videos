@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## NeonFox 5.9.1
+- Se tradujeron textos que faltaban en inglés: contador de descargas, orden de Mis descargas y "Mejor calidad disponible".
+
 ## NeonFox 5.9
 - NeonFox ahora está en inglés y español. Por defecto usa el idioma del teléfono; se puede cambiar en Opciones → Idioma · Language.
 - Los subtítulos se descargan en el idioma de la app.
