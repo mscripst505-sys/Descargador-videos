@@ -48,6 +48,7 @@
         android:visibility="gone">
 
         <com.google.android.material.imageview.ShapeableImageView
+        android:importantForAccessibility="no"
             android:id="@+id/bienvenidaZorro"
             android:layout_width="160dp"
             android:layout_height="160dp"

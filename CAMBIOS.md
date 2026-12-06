@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## NeonFox 5.11
+- Recortar audio: nueva opción "Solo audio, recortado ✂️" para elegir el inicio y el final (ideal para tonos de llamada).
+- Accesibilidad: los interruptores de Opciones se anuncian con su nombre en TalkBack, los íconos decorativos se omiten y los botones crecen con la letra grande.
+
 ## NeonFox 5.10
 - Pausar y reanudar descargas desde la cola o la notificación; lo descargado se conserva.
 - Varias descargas al mismo tiempo (1, 2 o 3), en Opciones → Descargas a la vez.

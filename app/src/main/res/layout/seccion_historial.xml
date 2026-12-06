@@ -128,7 +128,8 @@
             android:id="@+id/btnOrdenar"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="@string/orden_recientes"
@@ -159,32 +160,32 @@
 
         <ImageButton
             android:id="@+id/selTodo"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/seleccionar_todo"
             android:src="@android:drawable/checkbox_on_background" />
 
         <ImageButton
             android:id="@+id/selCompartir"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/compartir"
             android:src="@android:drawable/ic_menu_share" />
 
         <ImageButton
             android:id="@+id/selBorrar"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/eliminar"
             android:src="@android:drawable/ic_menu_delete" />
 
         <ImageButton
             android:id="@+id/selCerrar"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/cancelar"
             android:src="@android:drawable/ic_menu_close_clear_cancel" />
@@ -214,6 +215,7 @@
         android:visibility="gone">
 
         <com.google.android.material.imageview.ShapeableImageView
+        android:importantForAccessibility="no"
             android:layout_width="120dp"
             android:layout_height="120dp"
             android:scaleType="centerCrop"

@@ -8,6 +8,7 @@
     android:orientation="vertical">
 
     <com.google.android.material.imageview.ShapeableImageView
+        android:importantForAccessibility="no"
         android:id="@+id/recMini"
         android:layout_width="136dp"
         android:layout_height="76dp"

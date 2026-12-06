@@ -1,5 +1,6 @@
 package com.felipe.descargador
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -31,5 +32,11 @@ class FormatosTest {
         assertFalse(Formatos.video(null, false).contains("--sponsorblock-remove"))
         assertTrue(Formatos.video(null, false, sinPatrocinios = true).contains("--sponsorblock-remove"))
         assertTrue(Formatos.audio(sinPatrocinios = true).any { it.contains("music_offtopic") })
+    }
+
+    @Test fun recorteDeAudio() {
+        assertEquals("1:15", Formatos.tiempo(75))
+        assertEquals("1:02:05", Formatos.tiempo(3725))
+        assertEquals(listOf("--download-sections", "*0:10-0:40"), Formatos.recorte(10, 40))
     }
 }

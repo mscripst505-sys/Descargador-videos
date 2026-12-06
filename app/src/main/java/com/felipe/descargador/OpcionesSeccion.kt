@@ -195,7 +195,18 @@ class OpcionesSeccion(
             prefs.edit().putBoolean(clave, si).apply()
             alCambiar(si)
         }
-        raiz.findViewById<View>(filaId).setOnClickListener { sw.toggle() }
+        val fila = raiz.findViewById<View>(filaId)
+        fila.setOnClickListener { sw.toggle() }
+        // TalkBack: el interruptor se anuncia con el nombre de su fila
+        primerTexto(fila)?.let { sw.contentDescription = it }
+    }
+
+    private fun primerTexto(v: View): CharSequence? = when (v) {
+        is TextView -> v.text?.takeIf { it.isNotBlank() }
+        is android.view.ViewGroup -> (0 until v.childCount).asSequence()
+            .filter { v.getChildAt(it) !is MaterialSwitch }
+            .mapNotNull { primerTexto(v.getChildAt(it)) }.firstOrNull()
+        else -> null
     }
 
     private fun abrirEnlace(url: String) {

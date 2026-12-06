@@ -34,5 +34,16 @@ object Formatos {
         else -> video(null, subtitulos, sinPatrocinios)
     }
 
+    /** "75" -> "1:15", "3725" -> "1:02:05" */
+    fun tiempo(seg: Int): String {
+        val h = seg / 3600; val m = (seg % 3600) / 60; val s = seg % 60
+        return if (h > 0) String.format(java.util.Locale.US, "%d:%02d:%02d", h, m, s)
+        else String.format(java.util.Locale.US, "%d:%02d", m, s)
+    }
+
+    /** Descarga solo un tramo (por ejemplo, para un tono de llamada) */
+    fun recorte(inicio: Int, fin: Int): List<String> =
+        listOf("--download-sections", "*${tiempo(inicio)}-${tiempo(fin)}")
+
     fun esSoloAudio(args: List<String>) = args.contains("-x")
 }

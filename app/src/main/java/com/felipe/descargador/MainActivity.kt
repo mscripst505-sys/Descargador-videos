@@ -75,6 +75,7 @@ class MainActivity : AppCompatActivity() {
 
     private var enlaceConsultado: String? = null
     private var tituloConsultado: String = ""
+    private var duracionConsultada: Int = 0
     private var ocupado = false
 
     private val prefs by lazy { getSharedPreferences("ajustes", MODE_PRIVATE) }
@@ -662,6 +663,10 @@ class MainActivity : AppCompatActivity() {
                 // MP3 a máxima calidad ≈ 256 kbps
                 val pesoMp3 = if (duracion > 0) (256_000 / 8 * duracion).toLong() else 0L
                 opciones.add(Opcion(conPeso(tr("Solo audio (MP3)", "Audio only (MP3)"), pesoMp3), "audio", -1, argsAudio(), pesoMp3))
+                duracionConsultada = duracion.toInt()
+                if (duracionConsultada > 5) {
+                    opciones.add(Opcion(tr("Solo audio, recortado ✂️", "Audio only, trimmed ✂️"), "audio_recorte", -1, Formatos.audio(false), 0L))
+                }
 
                 calidades.adapter = ArrayAdapter(
                     this@MainActivity, android.R.layout.simple_spinner_dropdown_item, opciones
@@ -730,6 +735,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun agregarALaCola(boton: View) {
         val opcion = calidades.selectedItem as? Opcion ?: return
+        if (opcion.clave == "audio_recorte") { elegirRecorte(boton, opcion); return }
         // Aviso de archivos pesados (el límite se elige en Opciones; 0 = nunca avisar)
         val limiteMb = prefs.getLong("limiteAviso", 500L)
         if (limiteMb > 0 && opcion.bytes > limiteMb * 1024 * 1024) {
@@ -750,7 +756,7 @@ class MainActivity : AppCompatActivity() {
     private fun confirmarDescarga(boton: View, opcion: Opcion) {
         val url = enlaceConsultado ?: return
         lanzarParticulas(boton)
-        prefs.edit().putString("calidad", opcion.clave).apply()
+        prefs.edit().putString("calidad", if (opcion.clave.startsWith("audio")) "audio" else opcion.clave).apply()
 
         Cola.agregar(
             Tarea(
@@ -767,6 +773,48 @@ class MainActivity : AppCompatActivity() {
         enlace.setText("")
         panelVideo.visibility = View.GONE
         estado.text = tr("Agregado a la cola. Puedes pegar otro enlace o salir de la app.", "Added to the queue. You can paste another link or leave the app.")
+    }
+
+    /** Elegir el tramo del audio con una barra de dos extremos */
+    private fun elegirRecorte(boton: View, opcion: Opcion) {
+        val total = duracionConsultada
+        val d = resources.displayMetrics.density
+        val texto = TextView(this).apply { textSize = 16f; gravity = android.view.Gravity.CENTER }
+        val barra = com.google.android.material.slider.RangeSlider(this).apply {
+            valueFrom = 0f
+            valueTo = total.toFloat()
+            stepSize = 1f
+            values = listOf(0f, minOf(total, 30).toFloat())
+            setLabelFormatter { Formatos.tiempo(it.toInt()) }
+        }
+        fun actualizarTexto() {
+            val (a, b) = barra.values.map { it.toInt() }
+            texto.text = "${Formatos.tiempo(a)} – ${Formatos.tiempo(b)}  ·  " +
+                tr("${b - a} s", "${b - a} s")
+        }
+        barra.addOnChangeListener { _, _, _ -> actualizarTexto() }
+        actualizarTexto()
+        val caja = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            val p = (24 * d).toInt()
+            setPadding(p, (8 * d).toInt(), p, 0)
+            addView(TextView(this@MainActivity).apply {
+                text = tr("Mueve los dos extremos para elegir el inicio y el final.", "Drag both ends to choose the start and the end.")
+                alpha = 0.75f
+            })
+            addView(texto, LinearLayout.LayoutParams(-1, -2).apply { topMargin = (16 * d).toInt() })
+            addView(barra, LinearLayout.LayoutParams(-1, -2).apply { topMargin = (8 * d).toInt() })
+        }
+        MaterialAlertDialogBuilder(this)
+            .setTitle(tr("Recortar audio", "Trim audio"))
+            .setView(caja)
+            .setPositiveButton(tr("Descargar", "Download")) { _, _ ->
+                val (a, b) = barra.values.map { it.toInt() }
+                if (b - a < 1) return@setPositiveButton
+                confirmarDescarga(boton, opcion.copy(args = opcion.args + Formatos.recorte(a, b)))
+            }
+            .setNegativeButton(tr("Cancelar", "Cancel"), null)
+            .show()
     }
 
     /** Vistas de la cola que ya están en pantalla, para no redibujarlas en cada % de avance */
