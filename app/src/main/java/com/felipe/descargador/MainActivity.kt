@@ -377,6 +377,19 @@ class MainActivity : AppCompatActivity() {
             ponerIcono(chip, chip.text.toString(), paquetes, web)
         }
         construirSitios()
+        ponerChipEstados()
+    }
+
+    /** Recuadro fijo al inicio: estados de WhatsApp */
+    private fun ponerChipEstados() {
+        val grupo = findViewById<com.google.android.material.chip.ChipGroup>(R.id.grupoRedes) ?: return
+        if (grupo.findViewWithTag<View>("estados") != null) return
+        val c = layoutInflater.inflate(R.layout.chip_sitio, grupo, false) as com.google.android.material.chip.Chip
+        c.text = tr("Estados de WhatsApp", "WhatsApp statuses")
+        c.tag = "estados"
+        grupo.addView(c, 0)
+        ponerIcono(c, "WhatsApp", listOf("com.whatsapp", "com.whatsapp.w4b"), "https://www.whatsapp.com")
+        c.setOnClickListener { startActivity(Intent(this, EstadosActivity::class.java)) }
     }
 
     /**

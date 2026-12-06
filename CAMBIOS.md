@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## NeonFox 5.12
+- Estados de WhatsApp: nueva sección para ver y guardar los estados que ya viste en WhatsApp o WhatsApp Business. Se guardan en Descargas/NeonFox/Estados.
+
 ## NeonFox 5.11.1
 - Cada versión publica el SHA-256 de sus APK y la huella del certificado de firma.
 - La página de descarga tiene una sección de "Seguridad y verificación" y ya no indica ignorar los avisos de Play Protect.

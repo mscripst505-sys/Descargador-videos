@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/estadoMini"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:background="?attr/colorSurfaceContainerHigh"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        app:shapeAppearanceOverlay="@style/Redondeado" />
+
+    <ImageView
+        android:id="@+id/estadoEsVideo"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="6dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_video"
+        app:tint="#FFFFFF" />
+
+    <ImageButton
+        android:id="@+id/estadoGuardar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="4dp"
+        android:background="@drawable/fondo_circulo_oscuro"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_descargar"
+        app:tint="#FFFFFF" />
+</FrameLayout>

@@ -24,7 +24,9 @@ object Archivos {
             File(descargasSistema, "Kitsu/Música"),
             File(descargasSistema, "Descargador")
         )
-    val carpetas: List<File> get() = listOf(carpetaVideos, carpetaMusica) + carpetasViejas
+    /** Estados de WhatsApp que guardaste */
+    val carpetaEstados: File get() = File(descargasSistema, "NeonFox/Estados")
+    val carpetas: List<File> get() = listOf(carpetaVideos, carpetaMusica, carpetaEstados) + carpetasViejas
 
     fun carpetaPara(soloAudio: Boolean): File = if (soloAudio) carpetaMusica else carpetaVideos
 

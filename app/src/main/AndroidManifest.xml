@@ -29,6 +29,8 @@
         <package android:name="com.instagram.android" />
         <package android:name="com.facebook.katana" />
         <package android:name="com.twitter.android" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
     </queries>
 
     <application
@@ -74,6 +76,10 @@
             android:exported="false"
             android:process=":error"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
+        <activity
+            android:name=".EstadosActivity"
+            android:exported="false" />
 
         <activity
             android:name=".ReproductorActivity"
