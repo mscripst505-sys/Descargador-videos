@@ -66,3 +66,13 @@ jobs:
           name: capturas
           path: captura_*.png
           if-no-files-found: ignore
+
+      - name: Capturas en texto (para revisarlas desde fuera)
+        if: always()
+        run: |
+          for f in captura_*.png; do
+            [ -f "$f" ] || continue
+            echo "CAPTURA_INICIO $f"
+            base64 -w 120 "$f"
+            echo "CAPTURA_FIN $f"
+          done
