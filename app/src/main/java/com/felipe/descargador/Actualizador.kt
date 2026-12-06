@@ -38,7 +38,8 @@ object Actualizador {
 
     /** Las notas pueden traer las dos versiones separadas por <!-- en -->: español arriba, inglés abajo */
     fun notasEnIdioma(md: String, ingles: Boolean): String {
-        val partes = md.split("<!-- en -->", limit = 2)
+        // La tabla de verificación (SHA-256) es para la página de GitHub, no para la ventana de la app
+        val partes = md.substringBefore("<!-- verificacion -->").split("<!-- en -->", limit = 2)
         return if (partes.size < 2) md else if (ingles) partes[1] else partes[0]
     }
 
@@ -46,7 +47,8 @@ object Actualizador {
     fun limpiarNotas(md: String, maximo: Int = 700): String {
         val limpio = md.lines()
             .filterNot { it.trimStart().startsWith("#") }
-            .filterNot { it.contains("**Instalar:**") }
+            .filterNot { it.contains("**Instalar:**") || it.contains("**Install:**") }
+            .filterNot { it.trimStart().startsWith("|") || it.contains("SHA-256") }
             .joinToString("\n") { linea ->
                 linea.replace("**", "").replace("*", "")
                     .replace(Regex("\\[([^\\]]+)]\\([^)]+\\)"), "$1")

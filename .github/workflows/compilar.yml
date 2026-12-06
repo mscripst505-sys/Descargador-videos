@@ -41,10 +41,43 @@ jobs:
           mkdir salida
           cp app/build/outputs/apk/release/*arm64-v8a*.apk salida/NeonFox-arm64.apk
           cp app/build/outputs/apk/release/*armeabi-v7a*.apk salida/NeonFox-armv7.apk
+      - name: Huellas de verificación (SHA-256 y firma)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          cd salida
+          sha256sum NeonFox-*.apk > SHA256SUMS.txt
+          cd ..
+          FIRMA=$(keytool -list -v -keystore app/kitsu.jks -storepass "$KEYSTORE_PASSWORD" -alias kitsu | grep -m1 "SHA256:" | sed 's/.*SHA256: *//')
+          cp NOTAS.md NOTAS_FINAL.md
+          {
+            echo ""
+            echo "<!-- verificacion -->"
+            echo ""
+            echo "### Verificación · Verification"
+            echo ""
+            echo "| Archivo · File | Tamaño · Size | SHA-256 |"
+            echo "|---|---|---|"
+            for f in salida/NeonFox-*.apk; do
+              n=$(basename "$f")
+              mb=$(awk "BEGIN{printf \"%.1f MB\", $(stat -c%s "$f")/1048576}")
+              h=$(sha256sum "$f" | cut -d' ' -f1)
+              echo "| $n | $mb | \`$h\` |"
+            done
+            echo ""
+            echo "Huella del certificado de firma · Signing certificate (SHA-256):"
+            echo ""
+            echo "\`$FIRMA\`"
+            echo ""
+            echo "Publicado el · Published on $(date -u +%Y-%m-%d)"
+          } >> NOTAS_FINAL.md
+
       - name: Publicar
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.nombre }}
           name: NeonFox ${{ steps.version.outputs.nombre }}
-          body_path: NOTAS.md
-          files: salida/*.apk
+          body_path: NOTAS_FINAL.md
+          files: |
+            salida/*.apk
+            salida/SHA256SUMS.txt

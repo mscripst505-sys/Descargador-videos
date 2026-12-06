@@ -1,13 +1,13 @@
-## NeonFox 5.11
+## NeonFox 5.11.1
 
-- ✂️ **Recortar audio:** al elegir la calidad aparece **"Solo audio, recortado"**. Mueves los dos extremos de la barra y descargas solo ese tramo en MP3, ideal para tonos de llamada o alarmas.
-- ♿ **Más accesible:** funciona mejor con TalkBack (el lector de pantalla) y con letra grande.
-- Incluye lo de la 5.10: pausar y reanudar, varias descargas a la vez y botón en el panel rápido.
+- 🔐 **Verificación:** cada versión publica ahora el **SHA-256** de sus APK y la huella del certificado de firma, para comprobar que el archivo es el original.
+- La página de descarga tiene una nueva sección de **Seguridad y verificación**.
+- Incluye lo de la 5.11: recortar audio y mejoras de accesibilidad.
 
 <!-- en -->
 
-## NeonFox 5.11
+## NeonFox 5.11.1
 
-- ✂️ **Trim audio:** when choosing the quality you'll see **"Audio only, trimmed"**. Drag both ends of the bar and download just that part as MP3, perfect for ringtones or alarms.
-- ♿ **More accessible:** works better with TalkBack (the screen reader) and large text.
-- Includes everything from 5.10: pause and resume, several downloads at once and a quick settings button.
+- 🔐 **Verification:** every release now lists the **SHA-256** of its APKs and the signing certificate fingerprint, so you can check the file is the original.
+- The download page has a new **Security and verification** section.
+- Includes everything from 5.11: audio trimming and accessibility improvements.

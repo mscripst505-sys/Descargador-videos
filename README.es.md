@@ -54,7 +54,7 @@
 - **Detecta enlaces copiados** y los que compartes desde otras apps.
 - **Personalización:** modo claro u oscuro y 20 colores.
 - **Motor siempre al día:** se actualiza solo para seguir funcionando cuando los sitios cambian.
-- **Actualizaciones desde la app:** te avisa cuando hay versión nueva y la instala encima.
+- **Actualizaciones desde la app:** te avisa cuando hay versión nueva y la instala encima cuando tú lo confirmas.
 - **Español e inglés**, según el idioma de tu teléfono o el que elijas.
 
 ## Instalar
@@ -63,7 +63,7 @@
 
 1. Ve a [**Releases**](https://github.com/mscripst505-sys/Descargador-videos/releases/latest) y descarga **NeonFox-arm64.apk** (sirve en casi todos los celulares actuales; si no instala, usa **NeonFox-armv7.apk**).
 2. Ábrelo. Como NeonFox no viene de la Play Store, Android te pedirá **permitir instalar apps de esta fuente**: acéptalo solo para tu navegador o tu app de archivos.
-3. Si aparece un aviso de Play Protect, toca **Más detalles → Instalar de todas formas**.
+3. Si Play Protect muestra un aviso, léelo antes de continuar: puede aparecer porque NeonFox no viene de Google Play. Instálala solo si la descargaste de este repositorio o de la página oficial. Cada versión publica el **SHA-256** de cada APK y la huella del certificado de firma para que puedas verificarla.
 
 Las actualizaciones se instalan encima de la versión anterior, sin perder nada.
 

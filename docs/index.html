@@ -131,6 +131,8 @@
   }
   footer a { color: var(--suave); }
 
+  .detalle-seg { color: var(--suave); margin-bottom: 12px; }
+  code { word-break: break-all; font-size: .8rem; color: var(--texto); }
   .idioma {
     position: absolute; top: 16px; right: 16px; z-index: 2;
     display: flex; border: 1px solid var(--borde); border-radius: 999px; overflow: hidden;
@@ -195,7 +197,7 @@
       <div class="funcion"><div class="icono">🔔</div><b data-i18n="f6t">In the background</b><p data-i18n="f6">Leave the app and follow the progress in the notification.</p></div>
       <div class="funcion"><div class="icono">▶️</div><b data-i18n="f7t">Built-in player</b><p data-i18n="f7">Music keeps playing with the screen off.</p></div>
       <div class="funcion"><div class="icono">🎨</div><b data-i18n="f8t">Make it yours</b><p data-i18n="f8">Light or dark mode, 20 colors and your own site shortcuts.</p></div>
-      <div class="funcion"><div class="icono">🔄</div><b data-i18n="f9t">Always up to date</b><p data-i18n="f9">The app and its engine update themselves when needed.</p></div>
+      <div class="funcion"><div class="icono">🔄</div><b data-i18n="f9t">Always up to date</b><p data-i18n="f9">The engine updates itself, and the app tells you about new versions and installs them when you agree.</p></div>
     </div>
   </div>
 </section>
@@ -207,7 +209,7 @@
       <li><span data-i18n="p1">Tap <b>Download for Android</b>.</span><small id="peso" data-i18n="p1s">The file is about 38 MB.</small></li>
       <li><span data-i18n="p2">Open the downloaded file.</span><small data-i18n="p2s">You'll find it in the notification or in your Downloads folder.</small></li>
       <li><span data-i18n="p3">Allow <b>installing apps from this source</b>.</span><small data-i18n="p3s">Android asks because NeonFox doesn't come from the Play Store. Allow it only for your browser.</small></li>
-      <li><span data-i18n="p4">If Play Protect shows up, tap <b>More details → Install anyway</b>.</span><small data-i18n="p4s">It's a normal warning for apps outside the Play Store.</small></li>
+      <li><span data-i18n="p4">If Play Protect shows a warning, read it before continuing.</span><small data-i18n="p4s">It can appear because NeonFox doesn't come from Google Play. Make sure you downloaded it from this page; if anything looks wrong, don't install it. See "Security and verification" below.</small></li>
     </ol>
   </div>
 </section>
@@ -219,9 +221,25 @@
       <details><summary data-i18n="q1">Is it really free?</summary><p data-i18n="a1">Yes. No ads, no subscriptions and no in-app purchases.</p></details>
       <details><summary data-i18n="q2">Why isn't it on the Play Store?</summary><p data-i18n="a2">Google doesn't allow apps that download content from certain sites. That's why NeonFox is distributed from here, like many other apps.</p></details>
       <details><summary data-i18n="q3">Is it safe?</summary><p data-i18n="a3">Its code is open and anyone can review it on GitHub. It doesn't ask for accounts or collect your data, and every version is signed by its creator.</p></details>
-      <details><summary data-i18n="q4">How do I update it?</summary><p data-i18n="a4">NeonFox tells you when there's a new version and installs it for you. You can also download it again from this page and install it over the old one; you won't lose your downloads or settings.</p></details>
+      <details><summary data-i18n="q4">How do I update it?</summary><p data-i18n="a4">When there's a new version, NeonFox shows a window with an "Update" button; Android will ask you to confirm the installation. You can also download it again from this page and install it over the old one. You won't lose your downloads or settings.</p></details>
       <details><summary data-i18n="q5">Is it in English?</summary><p data-i18n="a5">Yes. The app is in English and Spanish and follows your phone's language. You can change it in Settings → Language.</p></details>
       <details><summary data-i18n="q6">Who made it?</summary><p data-i18n="a6">NeonFox was created by Felipe, a student teacher from Mexico, with artificial intelligence (Claude) writing the code.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="seguridad">
+  <div class="contenedor">
+    <h2 data-i18n="tSeg">Security and verification</h2>
+    <div class="preguntas">
+      <p class="detalle-seg" data-i18n="seg1">Only download NeonFox from this page or from its <a href="https://github.com/mscripst505-sys/Descargador-videos/releases">GitHub releases</a>. Copies from other sites could be modified.</p>
+      <p class="detalle-seg" data-i18n="seg2">Every version is signed with the same key. Android only installs an update over NeonFox if the signature matches, so a modified copy can't replace the real one.</p>
+      <details><summary data-i18n="segTec">Technical details (SHA-256)</summary>
+        <p><span data-i18n="segApk">SHA-256 of the current APK (ARM64):</span><br><code id="hashApk">—</code></p>
+        <p><span data-i18n="segApk7">SHA-256 of the current APK (ARMv7):</span><br><code id="hashApk7">—</code></p>
+        <p><span data-i18n="segFirma">Signing certificate (SHA-256):</span><br><code id="huellaFirma">—</code></p>
+      </details>
+      <p class="detalle-seg" data-i18n="seg3">If a warning or file doesn't look right, don't install it and <a href="https://github.com/mscripst505-sys/Descargador-videos/issues/new">let us know on GitHub</a>.</p>
     </div>
   </div>
 </section>
@@ -254,17 +272,23 @@
     f6t: "En segundo plano", f6: "Sal de la app y sigue el avance en la notificación.",
     f7t: "Reproductor integrado", f7: "La música sigue sonando con la pantalla apagada.",
     f8t: "A tu gusto", f8: "Modo claro u oscuro, 20 colores y tus propios sitios.",
-    f9t: "Siempre al día", f9: "La app y su motor se actualizan solos cuando hace falta.",
+    f9t: "Siempre al día", f9: "El motor se actualiza solo, y la app te avisa de las versiones nuevas y las instala cuando tú aceptas.",
     tIns: "Cómo instalarla",
     p1: "Toca <b>Descargar para Android</b>.", p1s: "El archivo pesa unos 38 MB.",
     p2: "Abre el archivo descargado.", p2s: "Lo encuentras en la notificación o en la carpeta Descargas.",
     p3: "Permite <b>instalar apps de esta fuente</b>.", p3s: "Android lo pide porque NeonFox no viene de la Play Store. Actívalo solo para tu navegador.",
-    p4: "Si aparece Play Protect, toca <b>Más detalles → Instalar de todas formas</b>.", p4s: "Es un aviso normal para apps fuera de la Play Store.",
+    p4: "Si Play Protect muestra un aviso, léelo antes de continuar.", p4s: "Puede aparecer porque NeonFox no viene de Google Play. Asegúrate de haberla descargado desde esta página; si algo no te parece bien, no la instales. Mira \"Seguridad y verificación\" más abajo.",
     tFaq: "Preguntas frecuentes",
     q1: "¿Es gratis de verdad?", a1: "Sí. No tiene anuncios, suscripciones ni compras dentro de la app.",
     q2: "¿Por qué no está en la Play Store?", a2: "Google no permite apps que descarguen contenido de ciertos sitios. Por eso NeonFox se distribuye desde aquí, como muchas otras apps.",
     q3: "¿Es segura?", a3: "Su código es abierto y cualquiera puede revisarlo en GitHub. No pide cuentas ni recopila tus datos, y cada versión está firmada por su creador.",
-    q4: "¿Cómo la actualizo?", a4: "NeonFox te avisa cuando hay una versión nueva y la instala por ti. También puedes descargarla otra vez desde esta página e instalarla encima; no pierdes tus descargas ni tus ajustes.",
+    q4: "¿Cómo la actualizo?", a4: "Cuando hay una versión nueva, NeonFox muestra una ventana con el botón \"Actualizar\"; Android te pedirá confirmar la instalación. También puedes descargarla otra vez desde esta página e instalarla encima. No pierdes tus descargas ni tus ajustes.",
+    tSeg: "Seguridad y verificación",
+    seg1: "Descarga NeonFox solo desde esta página o desde sus <a href=\"https://github.com/mscripst505-sys/Descargador-videos/releases\">versiones en GitHub</a>. Las copias de otros sitios podrían estar modificadas.",
+    seg2: "Todas las versiones están firmadas con la misma clave. Android solo instala una actualización encima de NeonFox si la firma coincide, así que una copia modificada no puede reemplazar a la original.",
+    segTec: "Detalles técnicos (SHA-256)",
+    segApk: "SHA-256 del APK actual (ARM64):", segApk7: "SHA-256 del APK actual (ARMv7):", segFirma: "Certificado de firma (SHA-256):",
+    seg3: "Si un aviso o un archivo no te parece bien, no lo instales y <a href=\"https://github.com/mscripst505-sys/Descargador-videos/issues/new\">avísanos en GitHub</a>.",
     q5: "¿Está en español?", a5: "Sí. La app está en español e inglés y usa el idioma de tu teléfono. Puedes cambiarlo en Opciones → Idioma.",
     q6: "¿Quién la hizo?", a6: "NeonFox fue creada por Felipe, estudiante de docencia en México, con inteligencia artificial (Claude) escribiendo el código.",
     aviso: "<b>Aviso de uso:</b> NeonFox es una herramienta para descargar contenido al que tienes derecho de acceder. El usuario es el único responsable del uso que le dé y de respetar los derechos de autor y los términos de cada plataforma. Los creadores de NeonFox no se hacen responsables del uso indebido de la aplicación.",
@@ -324,6 +348,12 @@
       datos.version = d.tag_name.replace(/^v/, "");
       var apk = (d.assets || []).find(function (a) { return /arm64/.test(a.name); });
       if (apk) datos.mb = Math.round(apk.size / 1048576);
+      var apk7 = (d.assets || []).find(function (a) { return /armv7/.test(a.name); });
+      function hash(a) { return a && a.digest ? a.digest.replace(/^sha256:/, "") : null; }
+      if (hash(apk)) document.getElementById("hashApk").textContent = hash(apk);
+      if (hash(apk7)) document.getElementById("hashApk7").textContent = hash(apk7);
+      var m = (d.body || "").match(/`([0-9A-F]{2}(?::[0-9A-F]{2}){31})`/);
+      if (m) document.getElementById("huellaFirma").textContent = m[1];
       textoVersion(); textoPeso();
     })
     .catch(function () {});

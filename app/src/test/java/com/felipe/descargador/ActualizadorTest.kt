@@ -36,4 +36,9 @@ class ActualizadorTest {
         assertEquals("Hola", Actualizador.notasEnIdioma(md, false).trim())
         assertEquals("Solo", Actualizador.notasEnIdioma("Solo", true))
     }
+
+    @Test fun sinTablaDeVerificacion() {
+        val md = "Hola\n<!-- en -->\nHello\n\n<!-- verificacion -->\n| a | b |"
+        assertEquals("Hello", Actualizador.notasEnIdioma(md, true).trim())
+    }
 }

@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## NeonFox 5.11.1
+- Cada versión publica el SHA-256 de sus APK y la huella del certificado de firma.
+- La página de descarga tiene una sección de "Seguridad y verificación" y ya no indica ignorar los avisos de Play Protect.
+- Textos más precisos sobre cómo se actualiza la app.
+
 ## NeonFox 5.11
 - Recortar audio: nueva opción "Solo audio, recortado ✂️" para elegir el inicio y el final (ideal para tonos de llamada).
 - Accesibilidad: los interruptores de Opciones se anuncian con su nombre en TalkBack, los íconos decorativos se omiten y los botones crecen con la letra grande.
