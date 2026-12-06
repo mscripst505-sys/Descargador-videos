@@ -83,4 +83,6 @@
     <string name="vibracion">Vibración y rebote al tocar</string>
     <string name="video">Video</string>
     <string name="videos">Videos</string>
+    <string name="pausar">Pausar</string>
+    <string name="simultaneas">Descargas a la vez</string>
 </resources>

@@ -16,6 +16,10 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
  */
 class CompartirActivity : AppCompatActivity() {
 
+    companion object {
+        const val ACCION_PORTAPAPELES = "com.felipe.descargador.PORTAPAPELES"
+    }
+
     private val prefs by lazy { getSharedPreferences("ajustes", Context.MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,7 +27,28 @@ class CompartirActivity : AppCompatActivity() {
         Idioma.actualizar(this)
         Tema.aplicarColor(this)
 
-        val texto = intent?.getStringExtra(Intent.EXTRA_TEXT)
+        // Desde el botón del panel rápido: el portapapeles solo se puede leer cuando esta pantalla ya tiene el foco
+        if (intent?.action == ACCION_PORTAPAPELES) return
+        procesar(intent?.getStringExtra(Intent.EXTRA_TEXT))
+    }
+
+    private var portapapelesLeido = false
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus || portapapelesLeido || intent?.action != ACCION_PORTAPAPELES) return
+        portapapelesLeido = true
+        val cm = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+        val texto = try { cm.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString() } catch (e: Exception) { null }
+        if (Enlaces.extraer(texto).isEmpty()) {
+            Toast.makeText(this, tr("Copia primero el enlace de un video.", "Copy a video link first."), Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+        procesar(texto)
+    }
+
+    private fun procesar(texto: String?) {
         val urls = Enlaces.extraer(texto)
         when {
             urls.isEmpty() -> {

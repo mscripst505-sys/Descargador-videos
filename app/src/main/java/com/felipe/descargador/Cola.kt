@@ -4,7 +4,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 
-enum class Estado { EN_ESPERA, DESCARGANDO, LISTO, ERROR, CANCELADO }
+enum class Estado { EN_ESPERA, DESCARGANDO, PAUSADO, LISTO, ERROR, CANCELADO }
 
 data class Tarea(
     val id: String,
@@ -15,7 +15,8 @@ data class Tarea(
     val progreso: Int = 0,
     val mensaje: String = ""
 ) {
-    val activa: Boolean get() = estado == Estado.EN_ESPERA || estado == Estado.DESCARGANDO
+    /** Todavía no termina: en espera, descargando o en pausa */
+    val activa: Boolean get() = estado == Estado.EN_ESPERA || estado == Estado.DESCARGANDO || estado == Estado.PAUSADO
 }
 
 /** Lista de descargas compartida entre la pantalla y el servicio */
@@ -40,7 +41,35 @@ object Cola {
 
     fun siguiente(): Tarea? = _tareas.value.firstOrNull { it.estado == Estado.EN_ESPERA }
 
-    fun hayActivas(): Boolean = _tareas.value.any { it.activa }
+    /** Hay algo descargando o esperando turno (las pausadas no cuentan) */
+    fun hayActivas(): Boolean = _tareas.value.any { it.estado == Estado.EN_ESPERA || it.estado == Estado.DESCARGANDO }
+
+    /** Toma la siguiente en espera y la marca como descargando, sin que otra descarga la tome a la vez */
+    @Synchronized
+    fun tomarSiguiente(): Tarea? {
+        var tomada: Tarea? = null
+        _tareas.update { lista ->
+            val i = lista.indexOfFirst { it.estado == Estado.EN_ESPERA }
+            if (i < 0) lista
+            else lista.toMutableList().also {
+                tomada = it[i].copy(estado = Estado.DESCARGANDO, mensaje = tr("Iniciando…", "Starting…"))
+                it[i] = tomada!!
+            }
+        }
+        return tomada
+    }
+
+    /** Pone en pausa (si estaba descargando, el servicio detiene el proceso) */
+    fun pausar(id: String) = actualizar(id) {
+        if (it.estado == Estado.EN_ESPERA || it.estado == Estado.DESCARGANDO)
+            it.copy(estado = Estado.PAUSADO, mensaje = "")
+        else it
+    }
+
+    /** Sigue desde donde se quedó */
+    fun reanudar(id: String) = actualizar(id) {
+        if (it.estado == Estado.PAUSADO) it.copy(estado = Estado.EN_ESPERA, mensaje = "") else it
+    }
 
     fun limpiarTerminadas() = _tareas.update { lista -> lista.filter { it.activa } }
 

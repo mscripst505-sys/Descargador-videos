@@ -56,8 +56,24 @@ object Archivos {
             .filter { it.isFile && !it.name.startsWith(".") && !esTemporal(it) && esMedia(it) }
             .sortedByDescending { it.lastModified() }
 
-    fun limpiarTemporales() {
-        carpetas.forEach { c -> c.listFiles()?.filter { it.isFile && esTemporal(it) }?.forEach { it.delete() } }
+    /** Carpeta oculta donde se descarga cada tarea; así varias descargas a la vez no se mezclan y se pueden reanudar */
+    fun carpetaTemporal(id: String, soloAudio: Boolean): File = File(carpetaPara(soloAudio), ".neonfox-$id")
+
+    fun borrarTemporal(id: String) {
+        listOf(true, false).forEach { carpetaTemporal(id, it).deleteRecursively() }
+    }
+
+    /** Borra restos de descargas viejas; conserva las carpetas de las tareas que siguen pendientes o en pausa */
+    fun limpiarTemporales(conservar: Set<String> = emptySet()) {
+        carpetas.forEach { c ->
+            c.listFiles()?.forEach { f ->
+                when {
+                    f.isFile && esTemporal(f) -> f.delete()
+                    f.isDirectory && f.name.startsWith(".neonfox-") &&
+                        f.name.removePrefix(".neonfox-") !in conservar -> f.deleteRecursively()
+                }
+            }
+        }
     }
 
     /** Quita la extensión y el código [id] del nombre */

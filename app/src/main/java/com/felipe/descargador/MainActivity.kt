@@ -141,7 +141,8 @@ class MainActivity : AppCompatActivity() {
 
         pedirPermisos()
         // Si quedaron descargas pendientes de antes (Android cerró la app), se retoman
-        if (Cola.hayActivas()) DescargaService.iniciar(this) else Archivos.limpiarTemporales()
+        if (Cola.hayActivas()) DescargaService.iniciar(this)
+        else Archivos.limpiarTemporales(Cola.tareas.value.filter { it.activa }.map { it.id }.toSet())
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -780,21 +781,23 @@ class MainActivity : AppCompatActivity() {
         panelCola.visibility = if (tareas.isEmpty()) View.GONE else View.VISIBLE
         val descargando = tareas.filter { it.estado == Estado.DESCARGANDO }
         val enEspera = tareas.filter { it.estado == Estado.EN_ESPERA }
+        val pausadas = tareas.filter { it.estado == Estado.PAUSADO }
         val terminadas = tareas.filter { !it.activa }
 
         val partes = mutableListOf<String>()
         if (descargando.isNotEmpty()) partes += tr("${descargando.size} descargando", "${descargando.size} downloading")
         if (enEspera.isNotEmpty()) partes += tr("${enEspera.size} en espera", "${enEspera.size} waiting")
+        if (pausadas.isNotEmpty()) partes += tr("${pausadas.size} en pausa", "${pausadas.size} paused")
         val listas = terminadas.count { it.estado == Estado.LISTO }
         if (listas > 0) partes += tr("$listas listas", "$listas done")
         val errores = terminadas.count { it.estado == Estado.ERROR }
         if (errores > 0) partes += tr("$errores con error", "$errores failed")
         findViewById<TextView>(R.id.resumenCola).text = partes.joinToString(" · ")
         findViewById<View>(R.id.btnCancelarTodo).visibility =
-            if (descargando.size + enEspera.size > 1) View.VISIBLE else View.GONE
+            if (descargando.size + enEspera.size + pausadas.size > 1) View.VISIBLE else View.GONE
 
         // Qué filas se muestran (máximo ~13)
-        val visibles = descargando + enEspera.take(6) +
+        val visibles = descargando + pausadas.take(6) + enEspera.take(6) +
             terminadas.takeLast(6).asReversed()
         val ocultas = enEspera.size - enEspera.take(6).size
         val firma = visibles.joinToString("|") { it.id + it.estado } + "#$ocultas"
@@ -829,12 +832,21 @@ class MainActivity : AppCompatActivity() {
         v.findViewById<TextView>(R.id.colaEstado).text = when (t.estado) {
             Estado.EN_ESPERA -> if (t.mensaje.isNotBlank()) t.mensaje else tr("En espera", "Waiting")
             Estado.DESCARGANDO -> tr("Descargando · ${t.mensaje}", "Downloading · ${t.mensaje}")
+            Estado.PAUSADO -> if (t.progreso > 0) tr("En pausa · ${t.progreso}%", "Paused · ${t.progreso}%") else tr("En pausa", "Paused")
             Estado.LISTO -> tr("✓ Descargado", "✓ Downloaded")
             Estado.ERROR -> "✗ ${t.mensaje}"
             Estado.CANCELADO -> tr("Cancelada", "Cancelled")
         }
         val barra = v.findViewById<LinearProgressIndicator>(R.id.colaProgreso)
-        barra.visibility = if (t.estado == Estado.DESCARGANDO) View.VISIBLE else View.GONE
+        barra.visibility = if (t.estado == Estado.DESCARGANDO || (t.estado == Estado.PAUSADO && t.progreso > 0)) View.VISIBLE else View.GONE
+        val pausa = v.findViewById<ImageButton>(R.id.colaPausa)
+        pausa.visibility = if (t.activa) View.VISIBLE else View.GONE
+        val enPausa = t.estado == Estado.PAUSADO
+        pausa.setImageResource(if (enPausa) R.drawable.ic_reanudar else R.drawable.ic_pausa)
+        pausa.contentDescription = if (enPausa) tr("Reanudar", "Resume") else tr("Pausar", "Pause")
+        pausa.setOnClickListener {
+            if (enPausa) DescargaService.reanudar(this, t.id) else DescargaService.pausar(t.id)
+        }
         barra.progress = t.progreso
         val reintentar = v.findViewById<ImageButton>(R.id.colaReintentar)
         reintentar.visibility =
@@ -849,6 +861,7 @@ class MainActivity : AppCompatActivity() {
         if (v.getTag(R.id.colaTitulo) == null) {
             v.setTag(R.id.colaTitulo, true)
             Efectos.rebote(reintentar)
+            Efectos.rebote(pausa)
             Efectos.rebote(cancelar)
         }
         v.setOnClickListener(if (t.estado == Estado.LISTO) View.OnClickListener {

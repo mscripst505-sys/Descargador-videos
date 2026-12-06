@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## NeonFox 5.10
+- Pausar y reanudar descargas desde la cola o la notificación; lo descargado se conserva.
+- Varias descargas al mismo tiempo (1, 2 o 3), en Opciones → Descargas a la vez.
+- "Reintentar" continúa donde se quedó una descarga que falló.
+- Botón de NeonFox en el panel rápido de Android para descargar el enlace copiado.
+
 ## NeonFox 5.9.1
 - Se tradujeron textos que faltaban en inglés: contador de descargas, orden de Mis descargas y "Mejor calidad disponible".
 

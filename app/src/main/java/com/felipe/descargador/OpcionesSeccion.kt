@@ -99,6 +99,8 @@ class OpcionesSeccion(
         enlazarInterruptor(raiz, R.id.filaPatrocinios, R.id.switchPatrocinios, "patrocinios", porDefecto = false)
         mostrarLimite()
         raiz.findViewById<View>(R.id.filaLimite).setOnClickListener { elegirLimite() }
+        raiz.findViewById<TextView>(R.id.simultaneasActual).text = DescargaService.simultaneas(act).toString()
+        raiz.findViewById<View>(R.id.filaSimultaneas).setOnClickListener { elegirSimultaneas(raiz) }
 
         // ---- Efectos ----
         enlazarInterruptor(raiz, R.id.filaEfectos, R.id.switchEfectos, "efectos") { Efectos.activo = it }
@@ -206,6 +208,24 @@ class OpcionesSeccion(
         val mb = prefs.getLong("limiteAviso", 500L)
         act.findViewById<TextView>(R.id.limiteActual).text =
             limites.firstOrNull { it.first == mb }?.second ?: "$mb MB"
+    }
+
+    /** 1, 2 o 3 descargas al mismo tiempo */
+    private fun elegirSimultaneas(raiz: View) {
+        val opciones = arrayOf(
+            tr("1 (una por una)", "1 (one at a time)"),
+            tr("2 (recomendado)", "2 (recommended)"),
+            tr("3 (más rápido con buen internet)", "3 (faster on good internet)")
+        )
+        MaterialAlertDialogBuilder(act)
+            .setTitle(tr("Descargas a la vez", "Simultaneous downloads"))
+            .setSingleChoiceItems(opciones, DescargaService.simultaneas(act) - 1) { d, i ->
+                prefs.edit().putInt("simultaneas", i + 1).apply()
+                raiz.findViewById<TextView>(R.id.simultaneasActual).text = (i + 1).toString()
+                if (Cola.hayActivas()) DescargaService.iniciar(act)
+                d.dismiss()
+            }
+            .show()
     }
 
     private fun elegirLimite() {

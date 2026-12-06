@@ -84,4 +84,6 @@
     <string name="vibracion">Vibration and bounce on tap</string>
     <string name="video">Video</string>
     <string name="videos">Videos</string>
+    <string name="pausar">Pause</string>
+    <string name="simultaneas">Simultaneous downloads</string>
 </resources>

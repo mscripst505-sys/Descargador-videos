@@ -1,11 +1,15 @@
-## NeonFox 5.9.1
+## NeonFox 5.10
 
-- Se tradujeron al inglés algunos textos que faltaban: el contador de descargas, el orden de Mis descargas y "Mejor calidad disponible".
-- Incluye todo lo de la 5.9: NeonFox en **español e inglés**, con selector en **Opciones → Idioma · Language**.
+- ⏸️ **Pausar y reanudar:** cada descarga de la cola tiene su botón de pausa, y la notificación también. Al reanudar sigue donde se quedó.
+- ⚡ **Varias descargas a la vez:** ahora se bajan 2 al mismo tiempo. Puedes elegir 1, 2 o 3 en **Opciones → Descargas a la vez**.
+- 🔁 **Reintentar continúa:** si una descarga falla, "Reintentar" sigue desde donde iba.
+- 🦊 **Botón en el panel rápido:** desliza el panel de Android, toca el lápiz ✏️ para editar y agrega **NeonFox**. Copias un enlace, tocas el botón y eliges Video o Solo audio.
 
 <!-- en -->
 
-## NeonFox 5.9.1
+## NeonFox 5.10
 
-- Translated a few texts that were still in Spanish: the download counter, the sort options in My downloads and "Best quality available".
-- Includes everything from 5.9: NeonFox in **English and Spanish**, with a picker in **Settings → Language · Idioma**.
+- ⏸️ **Pause and resume:** every download in the queue has a pause button, and so does the notification. Resuming picks up where it left off.
+- ⚡ **Several downloads at once:** 2 now download at the same time. Choose 1, 2 or 3 in **Settings → Simultaneous downloads**.
+- 🔁 **Retry resumes:** if a download fails, "Retry" continues from where it was.
+- 🦊 **Quick settings button:** pull down Android's quick settings, tap the pencil ✏️ to edit and add **NeonFox**. Copy a link, tap the button and choose Video or Audio only.
