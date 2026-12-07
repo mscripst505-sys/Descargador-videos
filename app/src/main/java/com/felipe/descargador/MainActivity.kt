@@ -369,7 +369,8 @@ class MainActivity : AppCompatActivity() {
             Triple(R.id.chipYoutube, listOf("com.google.android.youtube"), "https://m.youtube.com"),
             Triple(R.id.chipInstagram, listOf("com.instagram.android"), "https://www.instagram.com"),
             Triple(R.id.chipFacebook, listOf("com.facebook.katana"), "https://m.facebook.com"),
-            Triple(R.id.chipX, listOf("com.twitter.android"), "https://x.com")
+            Triple(R.id.chipX, listOf("com.twitter.android"), "https://x.com"),
+            Triple(R.id.chipReddit, listOf("com.reddit.frontpage"), "https://www.reddit.com")
         )
         for ((id, paquetes, web) in redes) {
             val chip = findViewById<com.google.android.material.chip.Chip>(id) ?: continue

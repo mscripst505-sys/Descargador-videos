@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## NeonFox 5.12.1
+- Nuevo recuadro de Reddit en Inicio (abre la app de Reddit o su página web).
+
 ## NeonFox 5.12
 - Estados de WhatsApp: nueva sección para ver y guardar los estados que ya viste en WhatsApp o WhatsApp Business. Se guardan en Descargas/NeonFox/Estados.
 

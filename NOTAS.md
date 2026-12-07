@@ -1,15 +1,11 @@
-## NeonFox 5.12
+## NeonFox 5.12.1
 
-- 📱 **Estados de WhatsApp:** en Inicio, toca **"Estados de WhatsApp"** para ver los estados que ya viste (fotos y videos) y guardarlos con un toque en **Descargas/NeonFox/Estados**.
-- Funciona con WhatsApp y WhatsApp Business.
-- En Android 11 o más nuevo, la primera vez se te pedirá permiso para la carpeta de estados: solo toca **"Usar esta carpeta"** y **"Permitir"**.
-- Si un estado no aparece, ábrelo primero en WhatsApp.
+- 🟠 **Reddit en Inicio:** nuevo recuadro que abre la app de Reddit (o su página web). Desde un post con video, toca **Compartir → NeonFox** y elige Video o Solo audio. El video se guarda con su sonido.
+- Incluye lo de la 5.12: estados de WhatsApp.
 
 <!-- en -->
 
-## NeonFox 5.12
+## NeonFox 5.12.1
 
-- 📱 **WhatsApp statuses:** on Home, tap **"WhatsApp statuses"** to see the statuses you've already viewed (photos and videos) and save them with one tap to **Download/NeonFox/Estados**.
-- Works with WhatsApp and WhatsApp Business.
-- On Android 11 or newer, the first time you'll be asked for access to the statuses folder: just tap **"Use this folder"** and **"Allow"**.
-- If a status is missing, open it in WhatsApp first.
+- 🟠 **Reddit on Home:** a new shortcut that opens the Reddit app (or its website). From a post with a video, tap **Share → NeonFox** and choose Video or Audio only. The video is saved with its sound.
+- Includes everything from 5.12: WhatsApp statuses.
