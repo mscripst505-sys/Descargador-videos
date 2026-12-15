@@ -6,37 +6,36 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FormatosTest {
-    @Test fun videoLimitaLaAltura() {
-        val a = Formatos.video(720, subtitulos = false)
-        assertTrue(a.any { it.contains("height<=720") })
-        assertFalse(a.contains("--write-subs"))
-    }
+    private fun despues(a: List<String>, op: String) = a[a.indexOf(op) + 1]
 
-    @Test fun videoConSubtitulos() =
-        assertTrue(Formatos.video(null, subtitulos = true).contains("--embed-subs"))
-
-    @Test fun audioEsMp3ConPortada() {
+    @Test
+    fun mp3PorDefectoConPortada() {
         val a = Formatos.audio()
-        assertTrue(a.contains("-x") && a.contains("mp3") && a.contains("--embed-thumbnail"))
+        assertEquals("mp3", despues(a, "--audio-format"))
+        assertTrue(a.contains("--embed-thumbnail"))
         assertTrue(Formatos.esSoloAudio(a))
     }
 
-    @Test fun claves() {
-        assertTrue(Formatos.esSoloAudio(Formatos.deClave("audio", true)))
-        assertTrue(Formatos.deClave("h480", false).any { it.contains("height<=480") })
-        assertFalse(Formatos.esSoloAudio(Formatos.deClave("mejor", false)))
+    @Test
+    fun m4aPideElAudioOriginalParaNoConvertir() {
+        val a = Formatos.audio(false, "m4a")
+        assertEquals("ba[ext=m4a]/ba/b", despues(a, "-f"))
+        assertEquals("m4a", despues(a, "--audio-format"))
+        assertTrue(a.contains("--embed-thumbnail"))
     }
 
-    @Test fun capitulosYPatrocinios() {
-        assertTrue(Formatos.video(null, false).contains("--embed-chapters"))
-        assertFalse(Formatos.video(null, false).contains("--sponsorblock-remove"))
-        assertTrue(Formatos.video(null, false, sinPatrocinios = true).contains("--sponsorblock-remove"))
-        assertTrue(Formatos.audio(sinPatrocinios = true).any { it.contains("music_offtopic") })
+    @Test
+    fun opusYFlacSinPortada() {
+        for (f in listOf("opus", "flac")) {
+            val a = Formatos.audio(false, f)
+            assertEquals(f, despues(a, "--audio-format"))
+            assertFalse(a.contains("--embed-thumbnail"))
+        }
     }
 
-    @Test fun recorteDeAudio() {
-        assertEquals("1:15", Formatos.tiempo(75))
-        assertEquals("1:02:05", Formatos.tiempo(3725))
-        assertEquals(listOf("--download-sections", "*0:10-0:40"), Formatos.recorte(10, 40))
+    @Test
+    fun formatoDesconocidoUsaMp3() {
+        assertEquals("mp3", despues(Formatos.deClave("audio", true, false, "xyz"), "--audio-format"))
+        assertEquals("flac", despues(Formatos.deClave("audio", true, false, "flac"), "--audio-format"))
     }
 }

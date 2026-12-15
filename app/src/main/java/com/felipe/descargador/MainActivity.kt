@@ -627,7 +627,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun argsDeClave(clave: String) =
-        Formatos.deClave(clave, prefs.getBoolean("subtitulos", true), prefs.getBoolean("patrocinios", false))
+        Formatos.deClave(clave, prefs.getBoolean("subtitulos", true), prefs.getBoolean("patrocinios", false), prefs.getString("formatoAudio", "mp3") ?: "mp3")
 
     private fun agregarLista(entradas: List<Entrada>, clave: String) {
         val args = argsDeClave(clave)
@@ -674,12 +674,13 @@ class MainActivity : AppCompatActivity() {
                     }
                 )
                 alturas.forEach { h -> pesoVideo(h).let { b -> opciones.add(Opcion(conPeso("Video ${h}p", b), "h$h", h, argsVideo(h), b)) } }
-                // MP3 a máxima calidad ≈ 256 kbps
-                val pesoMp3 = if (duracion > 0) (256_000 / 8 * duracion).toLong() else 0L
-                opciones.add(Opcion(conPeso(tr("Solo audio (MP3)", "Audio only (MP3)"), pesoMp3), "audio", -1, argsAudio(), pesoMp3))
+                // Peso aproximado según el formato de audio elegido en Opciones
+                val fa = Formatos.formatoAudio(prefs.getString("formatoAudio", "mp3"))
+                val pesoMp3 = if (duracion > 0) (fa.kbps * 1000L / 8 * duracion).toLong() else 0L
+                opciones.add(Opcion(conPeso(tr("Solo audio (${fa.nombre})", "Audio only (${fa.nombre})"), pesoMp3), "audio", -1, argsAudio(), pesoMp3))
                 duracionConsultada = duracion.toInt()
                 if (duracionConsultada > 5) {
-                    opciones.add(Opcion(tr("Solo audio, recortado ✂️", "Audio only, trimmed ✂️"), "audio_recorte", -1, Formatos.audio(false), 0L))
+                    opciones.add(Opcion(tr("Solo audio, recortado ✂️", "Audio only, trimmed ✂️"), "audio_recorte", -1, Formatos.audio(false, prefs.getString("formatoAudio", "mp3") ?: "mp3"), 0L))
                 }
 
                 calidades.adapter = ArrayAdapter(
@@ -743,7 +744,7 @@ class MainActivity : AppCompatActivity() {
     private fun argsVideo(altura: Int?) =
         Formatos.video(altura, prefs.getBoolean("subtitulos", true), prefs.getBoolean("patrocinios", false))
 
-    private fun argsAudio() = Formatos.audio(prefs.getBoolean("patrocinios", false))
+    private fun argsAudio() = Formatos.audio(prefs.getBoolean("patrocinios", false), prefs.getString("formatoAudio", "mp3") ?: "mp3")
 
     // ---------- Cola ----------
 

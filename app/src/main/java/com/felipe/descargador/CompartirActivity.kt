@@ -89,7 +89,7 @@ class CompartirActivity : AppCompatActivity() {
     }
 
     private fun agregar(url: String, clave: String) {
-        val args = Formatos.deClave(clave, prefs.getBoolean("subtitulos", true), prefs.getBoolean("patrocinios", false))
+        val args = Formatos.deClave(clave, prefs.getBoolean("subtitulos", true), prefs.getBoolean("patrocinios", false), prefs.getString("formatoAudio", "mp3") ?: "mp3")
         Cola.agregar(Tarea(id = Cola.nuevoId(), url = url, titulo = Enlaces.corto(url), args = args))
         DescargaService.iniciar(this)
         val tipo = if (clave == "audio") tr("El audio", "The audio") else tr("El video", "The video")

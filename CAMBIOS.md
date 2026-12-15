@@ -1,5 +1,8 @@
 # Historial de cambios
 
+## NeonFox 5.13
+- Formato de audio a elegir en Opciones: MP3, M4A, Opus o FLAC.
+
 ## NeonFox 5.12.1
 - Nuevo recuadro de Reddit en Inicio (abre la app de Reddit o su página web).
 

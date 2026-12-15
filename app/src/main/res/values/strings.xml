@@ -86,4 +86,6 @@
     <string name="videos">Videos</string>
     <string name="pausar">Pause</string>
     <string name="simultaneas">Simultaneous downloads</string>
+    <string name="formato_audio">Audio format</string>
+    <string name="formato_mp3" translatable="false">MP3</string>
 </resources>

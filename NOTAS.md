@@ -1,11 +1,19 @@
-## NeonFox 5.12.1
+## NeonFox 5.13
 
-- 🟠 **Reddit en Inicio:** nuevo recuadro que abre la app de Reddit (o su página web). Desde un post con video, toca **Compartir → NeonFox** y elige Video o Solo audio. El video se guarda con su sonido.
-- Incluye lo de la 5.12: estados de WhatsApp.
+- 🎵 **Elige el formato del audio:** en **Opciones → Formato de audio** escoge MP3, M4A, Opus o FLAC para tus descargas de "Solo audio".
+  - **MP3:** funciona en cualquier bocina, carro o tele (es el de siempre).
+  - **M4A:** misma calidad y pesa menos. En YouTube se guarda tal cual, sin convertir.
+  - **Opus:** el más ligero (sin portada).
+  - **FLAC:** para editar. Pesa mucho y no mejora el sonido, porque la canción original ya viene comprimida.
+- El peso aproximado de "Solo audio" ahora se calcula según el formato que elegiste.
 
 <!-- en -->
 
-## NeonFox 5.12.1
+## NeonFox 5.13
 
-- 🟠 **Reddit on Home:** a new shortcut that opens the Reddit app (or its website). From a post with a video, tap **Share → NeonFox** and choose Video or Audio only. The video is saved with its sound.
-- Includes everything from 5.12: WhatsApp statuses.
+- 🎵 **Choose the audio format:** in **Options → Audio format**, pick MP3, M4A, Opus or FLAC for your "Audio only" downloads.
+  - **MP3:** plays on any speaker, car or TV (same as before).
+  - **M4A:** same quality and smaller. On YouTube it's saved as is, without re-encoding.
+  - **Opus:** the smallest (no cover art).
+  - **FLAC:** for editing. Very large and it doesn't improve the sound, because the original song is already compressed.
+- The estimated size of "Audio only" now depends on the format you chose.

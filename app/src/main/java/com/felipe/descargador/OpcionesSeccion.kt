@@ -91,6 +91,8 @@ class OpcionesSeccion(
         // ---- Descargas ----
         mostrarCalidad()
         raiz.findViewById<View>(R.id.filaCalidad).setOnClickListener { elegirCalidad() }
+        mostrarFormatoAudio(raiz)
+        raiz.findViewById<View>(R.id.filaFormatoAudio).setOnClickListener { elegirFormatoAudio(raiz) }
         refrescarIdioma(raiz)
         raiz.findViewById<View>(R.id.filaIdioma).setOnClickListener { elegirIdioma() }
         enlazarInterruptor(raiz, R.id.filaPortapapeles, R.id.switchPortapapeles, "portapapeles")
@@ -278,6 +280,25 @@ class OpcionesSeccion(
             .setSingleChoiceItems(idiomas.map { nombreIdioma(it) }.toTypedArray(), actual) { d, i ->
                 d.dismiss()
                 if (i != actual) Idioma.cambiar(act, idiomas[i])
+            }
+            .setNegativeButton(tr("Cancelar", "Cancel"), null)
+            .show()
+    }
+
+    private fun mostrarFormatoAudio(raiz: View) {
+        raiz.findViewById<TextView>(R.id.formatoAudioActual).text =
+            Formatos.formatoAudio(prefs.getString("formatoAudio", "mp3")).nombre
+    }
+
+    /** MP3, M4A, Opus o FLAC para "Solo audio" */
+    private fun elegirFormatoAudio(raiz: View) {
+        val actual = Formatos.formatosAudio.indexOf(Formatos.formatoAudio(prefs.getString("formatoAudio", "mp3")))
+        MaterialAlertDialogBuilder(act)
+            .setTitle(tr("Formato de audio", "Audio format"))
+            .setSingleChoiceItems(Formatos.formatosAudio.map { tr(it.es, it.en) }.toTypedArray(), actual) { d, i ->
+                prefs.edit().putString("formatoAudio", Formatos.formatosAudio[i].clave).apply()
+                mostrarFormatoAudio(raiz)
+                d.dismiss()
             }
             .setNegativeButton(tr("Cancelar", "Cancel"), null)
             .show()

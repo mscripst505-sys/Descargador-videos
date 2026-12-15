@@ -85,4 +85,5 @@
     <string name="videos">Videos</string>
     <string name="pausar">Pausar</string>
     <string name="simultaneas">Descargas a la vez</string>
+    <string name="formato_audio">Formato de audio</string>
 </resources>

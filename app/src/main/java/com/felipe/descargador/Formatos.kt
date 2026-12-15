@@ -15,21 +15,44 @@ object Formatos {
         return a
     }
 
-    /** MP3 con portada, título y artista incrustados */
-    fun audio(sinPatrocinios: Boolean = false): List<String> {
-        val a = mutableListOf(
-            "-f", "ba/b", "-x", "--audio-format", "mp3", "--audio-quality", "0",
-            "--embed-thumbnail", "--convert-thumbnails", "jpg",
-            "--embed-metadata", "--no-playlist"
-        )
+    /** Formatos de audio que se pueden elegir en Opciones */
+    data class FormatoAudio(val clave: String, val nombre: String, val es: String, val en: String, val kbps: Int)
+
+    val formatosAudio = listOf(
+        FormatoAudio("mp3", "MP3", "MP3 · funciona en cualquier bocina, carro o tele", "MP3 · plays on any speaker, car or TV", 256),
+        FormatoAudio("m4a", "M4A", "M4A · misma calidad, pesa menos (en YouTube no se convierte)", "M4A · same quality, smaller (not re-encoded on YouTube)", 160),
+        FormatoAudio("opus", "Opus", "Opus · el más ligero, sin portada", "Opus · smallest, no cover art", 140),
+        FormatoAudio("flac", "FLAC", "FLAC · para editar; pesa mucho y no mejora el sonido", "FLAC · for editing; very large and doesn't improve the sound", 900)
+    )
+
+    fun formatoAudio(clave: String?) = formatosAudio.firstOrNull { it.clave == clave } ?: formatosAudio[0]
+
+    /** Audio con título y artista incrustados (y portada en MP3 y M4A) */
+    fun audio(sinPatrocinios: Boolean = false, formato: String = "mp3"): List<String> {
+        val f = formatoAudio(formato).clave
+        // Pedir de entrada el audio que ya viene en ese formato evita convertirlo (y perder calidad)
+        val origen = when (f) {
+            "m4a" -> "ba[ext=m4a]/ba/b"
+            "opus" -> "ba[acodec=opus]/ba/b"
+            else -> "ba/b"
+        }
+        val a = mutableListOf("-f", origen, "-x", "--audio-format", f)
+        when (f) {
+            "mp3" -> a += listOf("--audio-quality", "0")
+            "m4a" -> a += listOf("--audio-quality", "256K")
+            "opus" -> a += listOf("--audio-quality", "160K")
+        }
+        // La portada solo se puede incrustar con FFmpeg en MP3 y M4A (Opus y FLAC necesitan otra librería)
+        if (f == "mp3" || f == "m4a") a += listOf("--embed-thumbnail", "--convert-thumbnails", "jpg")
+        a += listOf("--embed-metadata", "--no-playlist")
         // En música, también quita intros, partes habladas y segmentos sin música
         if (sinPatrocinios) a += listOf("--sponsorblock-remove", "sponsor,selfpromo,interaction,intro,outro,music_offtopic")
         return a
     }
 
     /** Argumentos a partir de la clave de calidad guardada ("mejor", "h720", "audio"…) */
-    fun deClave(clave: String, subtitulos: Boolean, sinPatrocinios: Boolean = false): List<String> = when {
-        clave == "audio" -> audio(sinPatrocinios)
+    fun deClave(clave: String, subtitulos: Boolean, sinPatrocinios: Boolean = false, formatoAudio: String = "mp3"): List<String> = when {
+        clave == "audio" -> audio(sinPatrocinios, formatoAudio)
         clave.startsWith("h") -> video(clave.drop(1).toIntOrNull(), subtitulos, sinPatrocinios)
         else -> video(null, subtitulos, sinPatrocinios)
     }

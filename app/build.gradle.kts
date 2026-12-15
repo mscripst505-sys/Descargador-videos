@@ -11,8 +11,8 @@ android {
         applicationId = "com.felipe.descargador"
         minSdk = 24
         targetSdk = 34
-        versionCode = 34
-        versionName = "5.12.1"
+        versionCode = 35
+        versionName = "5.13"
     }
 
     // La llave de firma NO está en el proyecto: GitHub la recrea en cada compilación

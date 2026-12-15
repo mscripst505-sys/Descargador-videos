@@ -341,6 +341,43 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/filaFormatoAudio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="52dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/formato_audio"
+                            android:textSize="15sp" />
+                        <TextView
+                            android:id="@+id/formatoAudioActual"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:alpha="0.7"
+                            android:text="@string/formato_mp3"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageView
+        android:importantForAccessibility="no"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:alpha="0.6"
+                        android:src="@drawable/ic_flecha" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/filaPortapapeles"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
